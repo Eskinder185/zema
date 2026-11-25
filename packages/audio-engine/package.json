@@ -1,0 +1,15 @@
+{
+  "name": "@zema/audio-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ZEMA browser audio engine: capture lifecycle, timebase, capability detection and DSP primitives",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worklets/frame-processor": "./src/worklets/frame-processor.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

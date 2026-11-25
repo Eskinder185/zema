@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build output
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Environment & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local data: databases, recordings, private media, uploads
+.data/
+.storage/
+media/
+uploads/
+recordings/
+content/private/
+*.sqlite
+*.db
+
+# Personal / large audio (only small synthetic fixtures under content/fixtures/synthetic are allowed)
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.aac
+*.webm
+!content/fixtures/synthetic/**
+
+# Model weights
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+models/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

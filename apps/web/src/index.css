@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@zema/ui/styles.css';
+
+@source '../../../packages/ui/src';
+
+/* Map semantic tokens to Tailwind utilities (bg-surface, text-fg, border-border, …). */
+@theme inline {
+  --color-bg: var(--zema-bg);
+  --color-surface: var(--zema-surface);
+  --color-surface-2: var(--zema-surface-2);
+  --color-surface-3: var(--zema-surface-3);
+  --color-border: var(--zema-border);
+  --color-border-strong: var(--zema-border-strong);
+  --color-fg: var(--zema-fg);
+  --color-muted: var(--zema-muted);
+  --color-primary: var(--zema-primary);
+  --color-primary-hover: var(--zema-primary-hover);
+  --color-primary-fg: var(--zema-primary-fg);
+  --color-accent: var(--zema-accent);
+  --color-accent-strong: var(--zema-accent-strong);
+  --color-accent-soft: var(--zema-accent-soft);
+  --color-success: var(--zema-success);
+  --color-success-soft: var(--zema-success-soft);
+  --color-warning: var(--zema-warning);
+  --color-warning-soft: var(--zema-warning-soft);
+  --color-danger: var(--zema-danger);
+  --color-danger-soft: var(--zema-danger-soft);
+  --color-focus: var(--zema-focus);
+  --font-sans: 'Inter Variable', 'Noto Sans Ethiopic Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Source Serif 4 Variable', 'Noto Serif Ethiopic Variable', Georgia, serif;
+  --font-ethiopic: 'Noto Sans Ethiopic Variable', 'Nyala', 'Abyssinica SIL', sans-serif;
+  --font-ethiopic-serif: 'Noto Serif Ethiopic Variable', 'Abyssinica SIL', serif;
+}
+
+@layer base {
+  html {
+    font-size: calc(100% * var(--zema-font-scale));
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    min-height: 100dvh;
+  }
+  /* Ethiopic script reads better slightly larger with more leading. */
+  :lang(am),
+  :lang(gez) {
+    line-height: 1.7;
+  }
+  :lang(am) {
+    font-family: var(--font-ethiopic), var(--font-sans);
+  }
+  .font-display:lang(am),
+  :lang(gez) {
+    font-family: var(--font-ethiopic-serif), var(--font-display);
+  }
+  :focus-visible {
+    outline: 3px solid var(--zema-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--zema-accent-soft);
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed top-3 left-3 z-50 rounded-lg bg-primary px-4 py-2 text-primary-fg;
+  }
+  .choice {
+    @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-left transition-colors hover:border-border-strong;
+  }
+  .choice:has(input:checked) {
+    @apply border-primary bg-accent-soft;
+  }
+  .choice:has(input:focus-visible) {
+    outline: 3px solid var(--zema-focus);
+    outline-offset: 2px;
+  }
+  .field-select {
+    @apply min-h-11 w-full rounded-lg border border-border-strong bg-surface px-3 text-fg;
+  }
+}

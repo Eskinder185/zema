@@ -1,0 +1,17 @@
+{
+  "name": "@zema/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API contracts: OpenAPI schema exported from FastAPI and generated TypeScript types + typed client",
+  "exports": {
+    ".": "./src/index.ts",
+    "./openapi.json": "./openapi.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

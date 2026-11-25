@@ -1,0 +1,86 @@
+# Architecture
+
+## 1. System overview
+
+```
+ Browser (React SPA, Cloudflare Pages)                    Hosted services (Linux containers)
+ ┌──────────────────────────────────────────┐            ┌───────────────────────────────┐
+ │ UI shell · routes · i18n (en/am/gez)      │  HTTPS     │ FastAPI (services/api)        │
+ │ @zema/audio-engine                        │──/api/───▶ │  auth (Supabase JWT | dev)    │
+ │  getUserMedia → AudioWorklet (frames,     │            │  RLS-scoped SQLAlchemy        │
+ │  sample-clock timestamps) → YIN, levels   │            │  enqueue jobs ───────┐        │
+ │  AnalyserNode → canvas visualisations     │            └──────────┬───────────┼────────┘
+ │ @zema/music-engine (scoring, ranges)      │                       │           ▼
+ │ local profile (localStorage, guest mode)  │            ┌──────────▼──┐  ┌─────────────┐
+ └──────────────────────────────────────────┘            │ PostgreSQL  │  │ Redis Streams│
+                                                          │ (RLS, audit)│  │ job ids      │
+                                                          └──────▲──────┘  └──────┬──────┘
+                                                                 │                │
+                                                          ┌──────┴────────────────▼──────┐
+                                                          │ Worker (services/worker)      │
+                                                          │ zema_audio: librosa pYIN, …   │
+                                                          │ S3/R2 media (storage adapter) │
+                                                          └───────────────────────────────┘
+```
+
+Live practice feedback runs **entirely in the browser** (low latency, private).
+The server handles accounts, persistence, catalog content and heavy offline
+analysis (reference recordings, imports) in the worker.
+
+## 2. Components
+
+| Component | Technology | Responsibility |
+| --- | --- | --- |
+| `apps/web` | React 19, TS 5.9, Vite 8, Tailwind 4, React Router 8, i18next, zustand, Radix primitives, lucide | Shell, routing, onboarding, settings, audio setup UI |
+| `packages/audio-engine` (TS) | Web Audio, AudioWorklet | Capture lifecycle, capability detection, timebase, DSP (levels, YIN, FFT, resample, quality), recorder, analysis contracts |
+| `packages/audio-engine` (Python `py/zema_audio`) | NumPy, SciPy, librosa | Offline analysis (pYIN, stats) with the same timebase contract |
+| `packages/music-engine` | TS | Pitch theory, qenet data, vocal-range guardrails, versioned scoring |
+| `packages/ui` | React, Tailwind | Tokens, accessible components, canvas meter/waveform/spectrum |
+| `packages/i18n` | TS | en/am resources (type-enforced parity), Ethiopic utilities |
+| `packages/contracts` | openapi-typescript | Generated API types + typed fetch client |
+| `content` | JSON | Catalog source of truth for web and API seed |
+| `services/api` | FastAPI 0.165, SQLAlchemy 2.1, Alembic, psycopg 3, PyJWT | REST API, auth, RLS context, migrations, seed |
+| `services/worker` | Redis Streams | Durable job execution with retries and reclaim |
+
+## 3. Environments
+
+| Env | Frontend | API/worker | Auth | Data |
+| --- | --- | --- | --- | --- |
+| development | Vite dev server (proxy `/api`) | uvicorn / Docker Compose | dev identity allowed | local Postgres (Docker or `pnpm db:local`), optional Redis, local storage |
+| test | Vitest/jsdom, Playwright | TestClient, uvicorn | dev identity allowed | disposable `zema_test` DB, fakeredis |
+| staging | Cloudflare Pages preview | hosted containers | Supabase only | managed Postgres + Redis + R2 |
+| production | Cloudflare Pages | hosted containers | Supabase only | managed Postgres + Redis + R2 |
+
+Settings validation refuses dev auth, wildcard CORS and default DB credentials
+outside development/test. Static hosting never runs Python: the SPA calls a
+separately hosted API through `VITE_API_BASE_URL`.
+
+## 4. Decision log
+
+| # | Decision | Rationale / trade-offs |
+| --- | --- | --- |
+| AD-01 | pnpm workspaces + uv workspace in one repo | Single source of truth, shared CI; two package managers is the cost of best-in-class TS and Python audio tooling |
+| AD-02 | TypeScript 5.9 (not 7.0) and ESLint 9 | typescript-eslint and openapi-typescript do not yet support TS 7; jsx-a11y does not support ESLint 10 |
+| AD-03 | Python 3.13 | NumPy 2.5 / SciPy 1.18 / librosa 1.0 require ≥3.12 |
+| AD-04 | Source-first internal TS packages (no build step) | Vite and tsc consume `src/` directly; faster iteration, no stale builds |
+| AD-05 | Live analysis in the browser; server only for offline jobs | Latency and privacy; works without an account or network |
+| AD-06 | AudioWorklet + sample-clock timestamps | Glitch-free capture off the main thread; deterministic timing independent of rendering |
+| AD-07 | YIN in TS, pYIN in Python | YIN is cheap enough per block in JS; pYIN gives better offline accuracy for references |
+| AD-08 | PostgreSQL RLS with FORCE + per-transaction settings | Defence in depth beyond API checks; requires non-superuser role (documented, asserted in tests) |
+| AD-09 | Redis Streams + Postgres as job source of truth | At-least-once delivery, reclaim of stalled work, no extra broker dependency; handlers must be idempotent |
+| AD-10 | String + CHECK constraints instead of PG enums | Easier, transactional migrations when vocabularies grow |
+| AD-11 | Immutable analysis artifacts + algorithm registry | Historic scores remain interpretable when algorithms or references change |
+| AD-12 | Supabase JWT verification server-side; browser sign-in later | Hosted auth without vendor lock-in in the API; UI flow deferred until a project exists |
+| AD-13 | Local Postgres cluster script as Docker alternative | Windows machines without a running Docker engine can still develop and run integration tests |
+| AD-14 | Self-hosted OFL fonts via Fontsource | Ethiopic rendering without system fonts; redistribution permitted |
+| AD-15 | Route-level code splitting | Initial JS 275 kB (87 kB gzip); audio pages load on demand |
+| AD-16 | Generated API contracts with CI drift check | Frontend types always match the API |
+
+## 5. Request flow (authenticated)
+
+1. Browser sends `Authorization: Bearer <supabase-jwt>` (or `X-Zema-Dev-User` in development).
+2. `get_principal` verifies; `provision_user` upserts the user under a system RLS context.
+3. `set_user_context` stores the user id in `session.info`; an `after_begin`
+   listener applies `zema.user_id`/`zema.system` with `set_config(..., true)` on every transaction.
+4. Queries see only rows allowed by RLS; writes are checked by `WITH CHECK`.
+5. Mutations append audit events (no read-back: users cannot read the audit log).

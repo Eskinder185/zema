@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="ZEMA (ዜማ) — learn Ethiopian Orthodox mezmur, kebero, tsenatsil, begena and krar with real-time feedback." />
+    <meta name="theme-color" content="#14254a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ZEMA · ዜማ</title>
+    <script>
+      // Apply stored theme/accessibility attributes before first paint (no flash).
+      try {
+        var s = JSON.parse(localStorage.getItem('zema.preferences') || '{}').state || {};
+        var r = document.documentElement;
+        if (s.theme === 'light' || s.theme === 'dark') r.setAttribute('data-theme', s.theme);
+        if (s.highContrast) r.setAttribute('data-contrast', 'high');
+        if (s.reducedMotion) r.setAttribute('data-motion', 'reduced');
+        if (s.largeText) r.setAttribute('data-text-size', 'large');
+        if (s.language === 'am') r.setAttribute('lang', 'am');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>ZEMA requires JavaScript for audio analysis.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

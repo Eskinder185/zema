@@ -1,0 +1,37 @@
+import type { RouteObject } from 'react-router';
+import { AppShell } from '../layout/AppShell';
+import HomePage from '../pages/HomePage';
+import NotFoundPage from '../pages/NotFoundPage';
+import { APP_ROUTES } from './routes';
+
+/** Route-level code splitting: the audio engine and secondary pages load on demand. */
+const page = (load: () => Promise<{ default: React.ComponentType }>): Pick<RouteObject, 'lazy'> => ({
+  lazy: async () => ({ Component: (await load()).default }),
+});
+
+const pendingRoutes: RouteObject[] = APP_ROUTES.filter((r) => r.pendingId).map((r) => ({
+  path: r.path,
+  lazy: async () => {
+    const { default: PendingPage } = await import('../pages/PendingPage');
+    return { element: <PendingPage routeId={r.id} /> };
+  },
+}));
+
+export const routes: RouteObject[] = [
+  {
+    element: <AppShell />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'onboarding', ...page(() => import('../features/onboarding/OnboardingPage')) },
+      { path: 'pathways', ...page(() => import('../pages/PathwaysPage')) },
+      { path: 'academies/:academyId', ...page(() => import('../pages/AcademyPage')) },
+      { path: 'voice-discovery', ...page(() => import('../pages/VoiceDiscoveryPage')) },
+      { path: 'account', ...page(() => import('../pages/AccountPage')) },
+      { path: 'settings', ...page(() => import('../pages/SettingsPage')) },
+      { path: 'settings/audio', ...page(() => import('../pages/AudioSetupPage')) },
+      { path: 'help', ...page(() => import('../pages/HelpPage')) },
+      ...pendingRoutes,
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+];

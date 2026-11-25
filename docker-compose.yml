@@ -1,0 +1,62 @@
+# Local development stack. Credentials are development-only placeholders.
+#   pnpm docker:up     → Postgres, Redis, migrations, API (:8000) and worker
+#   pnpm dev:web       → frontend on :5173 (proxies /api to :8000)
+name: zema
+
+x-python-env: &python-env
+  ZEMA_ENV: development
+  ZEMA_DATABASE_URL: postgresql+psycopg://zema_app:zema@postgres:5432/zema
+  ZEMA_REDIS_URL: redis://redis:6379/0
+  ZEMA_AUTH_DEV_ENABLED: "true"
+  ZEMA_CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173"]'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres-dev-only
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init-app-role.sql:/docker-entrypoint-initdb.d/10-app-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d zema"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    build: { context: ., dockerfile: infrastructure/docker/python.Dockerfile, target: api }
+    environment: *python-env
+    command: ["sh", "-c", "alembic -c services/api/alembic.ini upgrade head && python -m zema_api.cli seed"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    build: { context: ., dockerfile: infrastructure/docker/python.Dockerfile, target: api }
+    environment: *python-env
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: { context: ., dockerfile: infrastructure/docker/python.Dockerfile, target: worker }
+    environment: *python-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  redisdata:

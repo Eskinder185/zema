@@ -1,0 +1,12 @@
+{
+  "name": "@zema/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reviewed catalog data (academies, instruments, pathways) shared by web and API seeds",
+  "exports": {
+    ".": "./src/index.ts",
+    "./catalog/*": "./catalog/*"
+  },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" }
+}

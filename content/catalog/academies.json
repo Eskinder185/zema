@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "academies": [
+    {
+      "id": "mezmur",
+      "order": 1,
+      "instrumentId": "voice",
+      "name": { "en": "Mezmur Academy", "am": "የመዝሙር አካዳሚ", "native": "መዝሙር" },
+      "tagline": {
+        "en": "Sing Orthodox mezmur with confidence, accurate pitch and steady breath.",
+        "am": "የኦርቶዶክስ መዝሙርን በልበ ሙሉነት፣ በትክክለኛ ድምፅና በተረጋጋ ትንፋሽ ይዘምሩ።"
+      },
+      "focusAreas": [
+        { "en": "Breath and posture", "am": "ትንፋሽና አቋም" },
+        { "en": "Pitch accuracy", "am": "የድምፅ ትክክለኛነት" },
+        { "en": "Melody and phrasing", "am": "ዜማና አገላለጽ" },
+        { "en": "Lyrics in Amharic and Ge'ez", "am": "ግጥም በአማርኛና በግዕዝ" },
+        { "en": "Choir blending", "am": "በመዘምራን ውስጥ መዋሐድ" }
+      ],
+      "levels": ["foundation", "developing", "choir", "advanced"],
+      "lessonsPlannedPhase": 3,
+      "practicePlannedPhase": 2,
+      "curriculumStatus": "pending-instructor-review"
+    },
+    {
+      "id": "kebero",
+      "order": 2,
+      "instrumentId": "kebero",
+      "name": { "en": "Kebero Academy", "am": "የከበሮ አካዳሚ", "native": "ከበሮ" },
+      "tagline": {
+        "en": "Learn the strokes, patterns and tempo control of the liturgical drum.",
+        "am": "የሥርዓተ አምልኮ ከበሮ አመታትን፣ ስልቶችንና የፍጥነት ቁጥጥርን ይማሩ።"
+      },
+      "focusAreas": [
+        { "en": "Hand technique", "am": "የእጅ አመታት" },
+        { "en": "Steady tempo", "am": "የተረጋጋ ፍጥነት" },
+        { "en": "Rhythmic patterns", "am": "የምት ስልቶች" },
+        { "en": "Accompanying mezmur", "am": "መዝሙርን ማጀብ" }
+      ],
+      "levels": ["foundation", "developing", "choir", "advanced"],
+      "lessonsPlannedPhase": 4,
+      "practicePlannedPhase": 4,
+      "curriculumStatus": "pending-instructor-review"
+    },
+    {
+      "id": "tsenatsil",
+      "order": 3,
+      "instrumentId": "tsenatsil",
+      "name": { "en": "Tsenatsil Academy", "am": "የጸናጽል አካዳሚ", "native": "ጸናጽል" },
+      "tagline": {
+        "en": "Keep time with the sistrum: grip, motion and synchrony with the choir.",
+        "am": "በጸናጽል ምት ይጠብቁ፦ አያያዝ፣ እንቅስቃሴና ከመዘምራን ጋር መጣጣም።"
+      },
+      "focusAreas": [
+        { "en": "Grip and motion", "am": "አያያዝና እንቅስቃሴ" },
+        { "en": "Pulse and subdivision", "am": "ምትና ክፍፍሉ" },
+        { "en": "Ensemble synchrony", "am": "ከቡድን ጋር መጣጣም" }
+      ],
+      "levels": ["foundation", "developing", "choir"],
+      "lessonsPlannedPhase": 4,
+      "practicePlannedPhase": 4,
+      "curriculumStatus": "pending-instructor-review"
+    },
+    {
+      "id": "begena",
+      "order": 4,
+      "instrumentId": "begena",
+      "name": { "en": "Begena Academy", "am": "የበገና አካዳሚ", "native": "በገና" },
+      "tagline": {
+        "en": "Tune and play the ten-string lyre of prayer and meditation.",
+        "am": "የጸሎትና የተመስጦ ባለ ዐሥር አውታር በገናን ይቃኙ፤ ይደርድሩ።"
+      },
+      "focusAreas": [
+        { "en": "Tuning the strings", "am": "አውታሮችን መቃኘት" },
+        { "en": "Plucking technique", "am": "የመደርደር ዘዴ" },
+        { "en": "Singing with begena", "am": "ከበገና ጋር መዘመር" }
+      ],
+      "levels": ["foundation", "developing", "advanced"],
+      "lessonsPlannedPhase": 4,
+      "practicePlannedPhase": 2,
+      "curriculumStatus": "pending-instructor-review"
+    },
+    {
+      "id": "krar",
+      "order": 5,
+      "instrumentId": "krar",
+      "name": { "en": "Krar Academy", "am": "የክራር አካዳሚ", "native": "ክራር" },
+      "tagline": {
+        "en": "Learn krar tuning in the qenet modes and play spiritual melodies.",
+        "am": "የክራርን ቅኝት በቅኝቶቹ ይማሩ፤ መንፈሳዊ ዜማዎችን ይጫወቱ።"
+      },
+      "focusAreas": [
+        { "en": "Qenet tuning", "am": "የቅኝት አቃኘት" },
+        { "en": "Strumming and plucking", "am": "መምታትና መቆንጠጥ" },
+        { "en": "Melody playing", "am": "ዜማ መጫወት" }
+      ],
+      "levels": ["foundation", "developing", "advanced"],
+      "lessonsPlannedPhase": 4,
+      "practicePlannedPhase": 2,
+      "curriculumStatus": "pending-instructor-review"
+    }
+  ]
+}

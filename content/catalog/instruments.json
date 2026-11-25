@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "instruments": [
+    {
+      "id": "voice",
+      "family": "voice",
+      "name": { "en": "Voice", "am": "ድምፅ" },
+      "analysis": ["pitch", "voicing", "onset", "dynamics"],
+      "tuningProfiles": []
+    },
+    {
+      "id": "kebero",
+      "family": "membranophone",
+      "name": { "en": "Kebero", "am": "ከበሮ" },
+      "description": {
+        "en": "Double-headed hand drum with a larger and a smaller head, used in liturgical chant.",
+        "am": "ትልቅና ትንሽ ገጽ ያለው፣ በእጅ የሚመታ፣ በሥርዓተ ማኅሌት የሚያገለግል ከበሮ።"
+      },
+      "analysis": ["onset", "tempo", "stroke-classification"],
+      "tuningProfiles": []
+    },
+    {
+      "id": "tsenatsil",
+      "family": "idiophone",
+      "name": { "en": "Tsenatsil", "am": "ጸናጽል" },
+      "description": {
+        "en": "Liturgical sistrum: a metal frame with loose discs that sound when shaken.",
+        "am": "ሲወዘወዝ የሚንሿሿ ተንጠልጣይ ብረቶች ያሉት የሥርዓተ አምልኮ መሣሪያ።"
+      },
+      "analysis": ["onset", "tempo"],
+      "tuningProfiles": []
+    },
+    {
+      "id": "begena",
+      "family": "chordophone",
+      "name": { "en": "Begena", "am": "በገና" },
+      "description": {
+        "en": "Large ten-string box lyre with a characteristic buzzing timbre, played for prayer and meditation.",
+        "am": "ለጸሎትና ለተመስጦ የሚደረደር፣ ልዩ የሚርገበገብ ድምፅ ያለው ባለ ዐሥር አውታር መሣሪያ።"
+      },
+      "strings": 10,
+      "analysis": ["pitch", "onset", "tuning"],
+      "tuningProfiles": [
+        {
+          "id": "begena-provisional",
+          "qenet": null,
+          "status": "requires-expert-definition",
+          "note": "Begena tuning practice varies; per-string targets will be defined with instructors (Phase 4)."
+        }
+      ]
+    },
+    {
+      "id": "krar",
+      "family": "chordophone",
+      "name": { "en": "Krar", "am": "ክራር" },
+      "description": {
+        "en": "Five- or six-string bowl lyre tuned to one of the qenet modes.",
+        "am": "በአንዱ ቅኝት የሚቃኝ ባለ አምስት ወይም ስድስት አውታር መሣሪያ።"
+      },
+      "strings": 6,
+      "analysis": ["pitch", "onset", "tuning"],
+      "tuningProfiles": [
+        { "id": "krar-tezeta-major", "qenet": "tezeta-major", "status": "approximation-published" },
+        { "id": "krar-tezeta-minor", "qenet": "tezeta-minor", "status": "approximation-published" },
+        { "id": "krar-bati-major", "qenet": "bati-major", "status": "approximation-published" },
+        { "id": "krar-ambassel", "qenet": "ambassel", "status": "approximation-published" },
+        { "id": "krar-anchihoye", "qenet": "anchihoye", "status": "approximation-published" }
+      ]
+    }
+  ]
+}

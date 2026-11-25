@@ -1,0 +1,63 @@
+[project]
+name = "zema-workspace"
+version = "0.1.0"
+description = "ZEMA Python workspace root (API, worker, audio engine). Not a distributable package."
+requires-python = ">=3.13,<3.14"
+dependencies = ["zema-api", "zema-worker", "zema-audio-engine"]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2,<10",
+  "ruff>=0.17,<0.18",
+  "mypy>=2.4,<3",
+  "fakeredis>=2.41,<3",
+  "httpx2>=2.16,<3",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["services/api", "services/worker", "packages/audio-engine"]
+
+[tool.uv.sources]
+zema-api = { workspace = true }
+zema-worker = { workspace = true }
+zema-audio-engine = { workspace = true }
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["node_modules", ".venv", "dist", "apps", "packages/*/src", "content"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "N", "ASYNC", "PT"]
+ignore = ["S101", "RUF012", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["zema_api", "zema_worker", "zema_audio"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S311"]
+"**/migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+packages = ["zema_api", "zema_worker", "zema_audio"]
+mypy_path = ["services/api/src", "services/worker/src", "packages/audio-engine/py"]
+explicit_package_bases = true
+strict = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["librosa", "librosa.*", "soundfile", "scipy", "scipy.*", "boto3", "botocore.*", "fakeredis"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["services/api/tests", "services/worker/tests", "packages/audio-engine/tests"]
+addopts = "-ra --strict-markers --import-mode=importlib"
+markers = [
+  "integration: requires PostgreSQL (ZEMA_TEST_DATABASE_URL) and optionally Redis (ZEMA_TEST_REDIS_URL)",
+]
+filterwarnings = ["error::DeprecationWarning:zema_.*"]

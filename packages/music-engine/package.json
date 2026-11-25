@@ -1,0 +1,9 @@
+{
+  "name": "@zema/music-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Music theory, Ethiopian mode data, vocal range estimation and versioned scoring",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json", "test": "vitest run" }
+}

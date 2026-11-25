@@ -1,0 +1,132 @@
+/*
+ * ZEMA design tokens. Semantic CSS variables are the single source of truth;
+ * Tailwind utilities (bg-surface, text-fg, …) map onto them via @theme in the
+ * app stylesheet. See docs/DESIGN_SYSTEM.md.
+ */
+
+:root {
+  color-scheme: light;
+  /* Palette — light */
+  --zema-bg: #f8f4ec;            /* warm ivory */
+  --zema-surface: #fffdf8;
+  --zema-surface-2: #f1ebdf;
+  --zema-surface-3: #e8dfcf;
+  --zema-border: #ddd2bd;
+  --zema-border-strong: #b9aa8d;
+  --zema-fg: #16203a;            /* deep navy ink */
+  --zema-muted: #59607a;
+  --zema-primary: #14254a;       /* deep navy */
+  --zema-primary-hover: #0e1b38;
+  --zema-primary-fg: #fbf7ef;
+  --zema-accent: #b4862b;        /* antique gold (decorative / large) */
+  --zema-accent-strong: #855f14; /* gold for text & thin strokes (≥4.5:1 on ivory) */
+  --zema-accent-soft: #f2e5c6;
+  --zema-success: #19734e;       /* emerald */
+  --zema-success-soft: #dcefe5;
+  --zema-warning: #9a4a05;
+  --zema-warning-soft: #fbead6;
+  --zema-danger: #b42318;
+  --zema-danger-soft: #fbe2df;
+  --zema-focus: #1f4fd1;
+  --zema-meter-low: #19734e;
+  --zema-meter-mid: #b4862b;
+  --zema-meter-high: #b42318;
+  --zema-viz-line: #14254a;
+  --zema-viz-grid: rgba(22, 32, 58, 0.1);
+  --zema-shadow: 0 1px 2px rgba(22, 32, 58, 0.06), 0 4px 16px rgba(22, 32, 58, 0.06);
+  --zema-radius: 0.75rem;
+  --zema-font-scale: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --zema-bg: #0a1020;
+    --zema-surface: #111a2e;
+    --zema-surface-2: #17223a;
+    --zema-surface-3: #1f2c48;
+    --zema-border: #27344f;
+    --zema-border-strong: #415173;
+    --zema-fg: #f3ecdf;
+    --zema-muted: #a9b0c3;
+    --zema-primary: #d8ac52;
+    --zema-primary-hover: #e6bf6c;
+    --zema-primary-fg: #0d1426;
+    --zema-accent: #d8ac52;
+    --zema-accent-strong: #e8c27a;
+    --zema-accent-soft: #2c2a26;
+    --zema-success: #43c08c;
+    --zema-success-soft: #13332a;
+    --zema-warning: #f5b453;
+    --zema-warning-soft: #3a2a12;
+    --zema-danger: #f88379;
+    --zema-danger-soft: #3d1a1a;
+    --zema-focus: #8fb3ff;
+    --zema-meter-low: #43c08c;
+    --zema-meter-mid: #d8ac52;
+    --zema-meter-high: #f88379;
+    --zema-viz-line: #e8c27a;
+    --zema-viz-grid: rgba(243, 236, 223, 0.09);
+    --zema-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --zema-bg: #0a1020;
+  --zema-surface: #111a2e;
+  --zema-surface-2: #17223a;
+  --zema-surface-3: #1f2c48;
+  --zema-border: #27344f;
+  --zema-border-strong: #415173;
+  --zema-fg: #f3ecdf;
+  --zema-muted: #a9b0c3;
+  --zema-primary: #d8ac52;
+  --zema-primary-hover: #e6bf6c;
+  --zema-primary-fg: #0d1426;
+  --zema-accent: #d8ac52;
+  --zema-accent-strong: #e8c27a;
+  --zema-accent-soft: #2c2a26;
+  --zema-success: #43c08c;
+  --zema-success-soft: #13332a;
+  --zema-warning: #f5b453;
+  --zema-warning-soft: #3a2a12;
+  --zema-danger: #f88379;
+  --zema-danger-soft: #3d1a1a;
+  --zema-focus: #8fb3ff;
+  --zema-meter-low: #43c08c;
+  --zema-meter-mid: #d8ac52;
+  --zema-meter-high: #f88379;
+  --zema-viz-line: #e8c27a;
+  --zema-viz-grid: rgba(243, 236, 223, 0.09);
+  --zema-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* High contrast: strengthen borders and muted text in either theme. */
+:root[data-contrast='high'] {
+  --zema-border: var(--zema-fg);
+  --zema-border-strong: var(--zema-fg);
+  --zema-muted: var(--zema-fg);
+}
+
+:root[data-text-size='large'] {
+  --zema-font-scale: 1.15;
+}
+
+/* Reduced motion: honour both the OS setting and the in-app preference. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

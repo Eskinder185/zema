@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "pathways": [
+    {
+      "id": "first-steps",
+      "audience": "beginner",
+      "name": { "en": "First steps in sacred music", "am": "በመንፈሳዊ ዜማ የመጀመሪያ እርምጃዎች" },
+      "summary": {
+        "en": "For learners with no musical background: set up your microphone, discover your voice, and learn to match pitch.",
+        "am": "የሙዚቃ ዕውቀት ለሌላቸው ጀማሪዎች፦ ማይክሮፎንዎን ያዘጋጁ፣ ድምፅዎን ይወቁ፣ ድምፅ ማዛመድ ይማሩ።"
+      },
+      "steps": [
+        { "id": "audio-setup", "route": "/settings/audio", "availableInPhase": 1 },
+        { "id": "voice-discovery", "route": "/voice-discovery", "availableInPhase": 2 },
+        { "id": "daily-warmup", "route": "/warm-up", "availableInPhase": 2 },
+        { "id": "first-mezmur", "route": "/academies/mezmur", "availableInPhase": 3 }
+      ]
+    },
+    {
+      "id": "choir-member",
+      "audience": "choir",
+      "name": { "en": "Choir member", "am": "የመዘምራን አባል" },
+      "summary": {
+        "en": "Strengthen pitch, timing and blending for singing with a church choir.",
+        "am": "ከቤተ ክርስቲያን መዘምራን ጋር ለመዘመር የድምፅ፣ የጊዜና የመዋሐድ ችሎታዎን ያጠናክሩ።"
+      },
+      "steps": [
+        { "id": "audio-setup", "route": "/settings/audio", "availableInPhase": 1 },
+        { "id": "voice-discovery", "route": "/voice-discovery", "availableInPhase": 2 },
+        { "id": "mezmur-library", "route": "/library", "availableInPhase": 3 },
+        { "id": "rhythm-studio", "route": "/rhythm", "availableInPhase": 4 }
+      ]
+    },
+    {
+      "id": "instrument-starter",
+      "audience": "beginner",
+      "name": { "en": "Instrument starter", "am": "የመሣሪያ ጀማሪ" },
+      "summary": {
+        "en": "Begin with kebero, tsenatsil, begena or krar: tuning, posture and first patterns.",
+        "am": "በከበሮ፣ በጸናጽል፣ በበገና ወይም በክራር ይጀምሩ፦ ቅኝት፣ አቋምና የመጀመሪያ ስልቶች።"
+      },
+      "steps": [
+        { "id": "audio-setup", "route": "/settings/audio", "availableInPhase": 1 },
+        { "id": "tuner", "route": "/tuner", "availableInPhase": 2 },
+        { "id": "rhythm-studio", "route": "/rhythm", "availableInPhase": 4 }
+      ]
+    }
+  ]
+}

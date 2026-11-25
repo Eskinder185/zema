@@ -1,0 +1,53 @@
+{
+  "name": "zema",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ZEMA (ዜማ) — Ethiopian Orthodox music education platform",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "pnpm --filter @zema/web dev",
+    "dev:api": "uv run --package zema-api uvicorn zema_api.main:app --reload --port 8000 --app-dir services/api/src",
+    "dev:worker": "uv run --package zema-worker python -m zema_worker",
+    "build": "pnpm -r --filter ./apps/* build",
+    "typecheck": "pnpm -r typecheck && pnpm typecheck:py",
+    "typecheck:py": "uv run mypy",
+    "lint": "eslint . && pnpm lint:py && node scripts/check-registry.mjs",
+    "lint:py": "uv run ruff check . && uv run ruff format --check .",
+    "format": "prettier --write . && uv run ruff format .",
+    "test": "pnpm test:web && pnpm test:py",
+    "test:web": "vitest run",
+    "test:py": "uv run pytest -m \"not integration\"",
+    "test:integration": "uv run pytest -m integration",
+    "test:e2e": "playwright test",
+    "db:local": "node scripts/local-db.mjs",
+    "db:migrate": "uv run --package zema-api alembic -c services/api/alembic.ini upgrade head",
+    "db:seed": "uv run --package zema-api python -m zema_api.cli seed",
+    "contracts:generate": "node scripts/generate-contracts.mjs",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "registry:check": "node scripts/check-registry.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "5.1.2"
+  }
+}

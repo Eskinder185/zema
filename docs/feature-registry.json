@@ -1,0 +1,908 @@
+{
+  "schemaVersion": 1,
+  "statuses": [
+    "implemented",
+    "partial",
+    "pending",
+    "blocked"
+  ],
+  "requirements": [
+    {
+      "id": "FND-001",
+      "title": "Reproducible monorepo (pnpm + uv workspaces, lockfiles)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        "pyproject.toml",
+        "pnpm-lock.yaml",
+        "uv.lock"
+      ],
+      "tests": [
+        "scripts/check-registry.mjs"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "FND-002",
+      "title": "Continuous integration (lint, types, unit, integration, e2e, contract drift)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Workflow authored but not yet executed on GitHub (no remote configured)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "FND-003",
+      "title": "Cross-platform developer scripts",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "scripts/dev.mjs",
+        "scripts/bootstrap.mjs",
+        "scripts/bootstrap.ps1",
+        "scripts/bootstrap.sh",
+        "scripts/local-db.mjs"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "No automated tests; db:local and contracts:generate were exercised manually on Windows in Phase 1. Shell variants not run on Linux yet."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "ARC-001",
+      "title": "Shared audio architecture interfaces (analysers, scorers, sync, jobs)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/analysis/interfaces.ts",
+        "packages/audio-engine/src/types.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/platform.test.ts"
+      ],
+      "knownLimitations": [
+        "Onset, beat, reference sync and instrument evaluators are interfaces only (Phases 3–4)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-TB-001",
+      "title": "Documented audio timebase (sample clock authoritative)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/clock.ts",
+        "packages/audio-engine/src/worklets/frame-processor.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/dsp.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-CAP-001",
+      "title": "Capability detection (secure context, worklet, recorder, permissions, iOS/mobile)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/capabilities.ts",
+        "apps/web/src/features/audio/CapabilityPanel.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/platform.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-MIC-001",
+      "title": "Microphone acquisition, lifecycle and automatic release",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/microphone.ts",
+        "apps/web/src/features/audio/useMicrophone.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/platform.test.ts",
+        "tests/e2e/microphone.spec.ts"
+      ],
+      "knownLimitations": [
+        "Verified with Chrome's fake capture device and unit fakes; not yet manually verified with a physical microphone on Safari/iOS."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-DEV-001",
+      "title": "Device enumeration, selection, hot-plug, Bluetooth heuristics",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/devices.ts",
+        "apps/web/src/features/audio/MicrophonePanel.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/platform.test.ts"
+      ],
+      "knownLimitations": [
+        "Bluetooth detection is a label heuristic only."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-LVL-001",
+      "title": "Level metering, waveform and spectrum canvas visualisations",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/dsp/level.ts",
+        "packages/ui/src/viz/LevelMeter.tsx",
+        "packages/ui/src/viz/AnalyserViews.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/dsp.test.ts",
+        "packages/ui/test/ui.test.tsx",
+        "tests/e2e/microphone.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-QC-001",
+      "title": "Two-phase microphone quality check",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/dsp/quality.ts",
+        "apps/web/src/features/audio/QualityCheck.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/dsp.test.ts",
+        "tests/e2e/microphone.spec.ts"
+      ],
+      "knownLimitations": [
+        "Thresholds are initial engineering values; calibrate with real-device data in Phase 2."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-REC-001",
+      "title": "Local test recording and playback",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/recorder.ts",
+        "apps/web/src/features/audio/TestRecording.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "No automated test (MediaRecorder output is browser-specific); manual verification pending."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-PITCH-001",
+      "title": "YIN pitch estimation (browser) and pYIN (server)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/dsp/pitch-yin.ts",
+        "packages/audio-engine/py/zema_audio/analysis.py"
+      ],
+      "tests": [
+        "packages/audio-engine/test/dsp.test.ts",
+        "packages/audio-engine/tests/test_zema_audio.py"
+      ],
+      "knownLimitations": [
+        "No temporal smoothing/tracking yet (Phase 2)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-RS-001",
+      "title": "Sample-rate conversion and FFT utilities",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/dsp/resample.ts",
+        "packages/audio-engine/src/dsp/fft.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/dsp.test.ts"
+      ],
+      "knownLimitations": [
+        "Linear resampler is not band-limited (analysis use only)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-LAT-001",
+      "title": "Browser-reported latency estimate",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/latency.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/platform.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-LAT-002",
+      "title": "Active latency calibration (click-train loopback)",
+      "phase": 2,
+      "status": "pending",
+      "sourceFiles": [
+        "packages/audio-engine/src/latency.ts"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Interface only."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "MUS-001",
+      "title": "Pitch theory utilities (Hz/MIDI/cents)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/pitch.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/music.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "MUS-002",
+      "title": "Ethiopian modes: qenet approximations; liturgical modes pending expert definition",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "packages/music-engine/src/modes.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/music.test.ts"
+      ],
+      "knownLimitations": [
+        "Qenet intervals are 12-TET approximations; Ge'ez/Ezel/Araray intervals intentionally not encoded."
+      ],
+      "dependencies": [
+        "Qualified church musician review"
+      ]
+    },
+    {
+      "id": "MUS-003",
+      "title": "Guarded vocal range estimation (never a definitive classification)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/vocal-range.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/music.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "MUS-004",
+      "title": "Versioned deterministic scoring (pitch accuracy, onset timing)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/scoring.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/music.test.ts"
+      ],
+      "knownLimitations": [
+        "v0.1.0 baseline; not yet used by any UI."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "UX-NAV-001",
+      "title": "Complete route map with honest status labels",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/app/routes.ts",
+        "apps/web/src/app/router.tsx",
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx",
+        "tests/e2e/navigation.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "UX-SHELL-001",
+      "title": "Desktop shell with grouped sidebar",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/layout/AppShell.tsx",
+        "apps/web/src/layout/NavItems.tsx"
+      ],
+      "tests": [
+        "tests/e2e/navigation.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "UX-SHELL-002",
+      "title": "Mobile shell with bottom navigation and More sheet",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/layout/AppShell.tsx"
+      ],
+      "tests": [
+        "tests/e2e/mobile.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "UX-THEME-001",
+      "title": "Design tokens, light/dark/system themes, high contrast",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/ui/src/styles/tokens.css",
+        "apps/web/src/index.css",
+        "apps/web/src/app/PreferenceEffects.tsx"
+      ],
+      "tests": [
+        "tests/e2e/navigation.spec.ts"
+      ],
+      "knownLimitations": [
+        "No automated contrast audit yet (planned: axe in Phase 5)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "UX-A11Y-001",
+      "title": "Accessibility: keyboard, skip link, focus management, reduced motion, larger text",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/pages/SettingsPage.tsx",
+        "apps/web/src/pages/HelpPage.tsx",
+        "apps/web/src/layout/AppShell.tsx"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx",
+        "tests/e2e/navigation.spec.ts"
+      ],
+      "knownLimitations": [
+        "Screen-reader testing with NVDA/VoiceOver not yet performed."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "I18N-001",
+      "title": "English/Amharic switching with key parity",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/i18n/src/index.ts",
+        "packages/i18n/src/locales/en.ts",
+        "packages/i18n/src/locales/am.ts"
+      ],
+      "tests": [
+        "packages/i18n/test/i18n.test.ts",
+        "apps/web/src/app.test.tsx",
+        "tests/e2e/navigation.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "I18N-002",
+      "title": "Native-speaker review of Amharic strings",
+      "phase": 1,
+      "status": "pending",
+      "sourceFiles": [
+        "packages/i18n/src/locales/am.ts"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Draft translations; require fluent reviewer before release."
+      ],
+      "dependencies": [
+        "Amharic reviewer"
+      ]
+    },
+    {
+      "id": "I18N-003",
+      "title": "Ethiopic fonts (OFL) and Ge'ez text utilities",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/i18n/src/ethiopic.ts",
+        "apps/web/src/main.tsx"
+      ],
+      "tests": [
+        "packages/i18n/test/i18n.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "ONB-001",
+      "title": "Onboarding: language, experience, goals, academy, accessibility, microphone",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/features/onboarding/OnboardingPage.tsx",
+        "apps/web/src/app/store.ts"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx",
+        "tests/e2e/onboarding.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "ONB-002",
+      "title": "Guest practice without registration (local profile)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/app/store.ts"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "ACAD-001",
+      "title": "Five independent academy foundations",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "content/catalog/academies.json",
+        "apps/web/src/pages/AcademyPage.tsx"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx",
+        "tests/e2e/navigation.spec.ts"
+      ],
+      "knownLimitations": [
+        "Curricula are outlines pending instructor review; lessons arrive in Phases 3–4."
+      ],
+      "dependencies": [
+        "Instructor content review"
+      ]
+    },
+    {
+      "id": "LRN-PATH-001",
+      "title": "Learning pathways",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "content/catalog/pathways.json",
+        "apps/web/src/pages/PathwaysPage.tsx"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx"
+      ],
+      "knownLimitations": [
+        "Only Phase-1 steps are actionable."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "VOICE-001",
+      "title": "Voice Discovery flow foundation (environment check live)",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "apps/web/src/pages/VoiceDiscoveryPage.tsx"
+      ],
+      "tests": [
+        "apps/web/src/app.test.tsx"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "VOICE-002",
+      "title": "Live range test connected to the pitch engine",
+      "phase": 2,
+      "status": "pending",
+      "sourceFiles": [
+        "packages/music-engine/src/vocal-range.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/music.test.ts"
+      ],
+      "knownLimitations": [
+        "Estimator and guardrails exist; UI connection pending."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "API-001",
+      "title": "Health, readiness and UI status endpoints",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/routers/health.py"
+      ],
+      "tests": [
+        "services/api/tests/test_unit.py",
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUTH-001",
+      "title": "Isolated local development authentication",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/auth.py",
+        "services/api/src/zema_api/config.py",
+        "apps/web/src/pages/AccountPage.tsx"
+      ],
+      "tests": [
+        "services/api/tests/test_unit.py",
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUTH-002",
+      "title": "Supabase hosted accounts",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "services/api/src/zema_api/auth.py"
+      ],
+      "tests": [
+        "services/api/tests/test_unit.py"
+      ],
+      "knownLimitations": [
+        "Server-side JWT verification implemented and tested (HS256/JWKS); browser sign-in UI not implemented; not verified against a real Supabase project."
+      ],
+      "dependencies": [
+        "Supabase project credentials"
+      ]
+    },
+    {
+      "id": "API-003",
+      "title": "User preferences persistence",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/routers/me.py"
+      ],
+      "tests": [
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "API-004",
+      "title": "Academy catalog API",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/routers/academies.py",
+        "services/api/src/zema_api/seed.py"
+      ],
+      "tests": [
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "DB-001",
+      "title": "Versioned schema migrations for all Phase-1 entities",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/migrations/versions/20261125_0001_initial_schema.py",
+        "services/api/src/zema_api/models/__init__.py"
+      ],
+      "tests": [
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "DB-002",
+      "title": "Row-level security and immutability of historic results",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/migrations/versions/20261125_0002_row_level_security.py",
+        "services/api/src/zema_api/db.py"
+      ],
+      "tests": [
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "DB-003",
+      "title": "Idempotent catalog seed and algorithm registry",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/seed.py",
+        "services/api/src/zema_api/cli.py"
+      ],
+      "tests": [
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "JOB-001",
+      "title": "Durable Redis Streams job queue and worker",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/jobs/queue.py",
+        "services/worker/src/zema_worker/worker.py",
+        "services/api/src/zema_api/routers/jobs.py"
+      ],
+      "tests": [
+        "services/api/tests/test_unit.py",
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [
+        "Verified with fakeredis (Streams emulation) only; real Redis unavailable in the Phase-1 environment."
+      ],
+      "dependencies": [
+        "Redis"
+      ]
+    },
+    {
+      "id": "JOB-002",
+      "title": "Synthetic audio self-test job (real pYIN)",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/worker/src/zema_worker/handlers.py"
+      ],
+      "tests": [
+        "services/worker/tests/test_handlers.py",
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "STO-001",
+      "title": "Media storage abstraction (local + S3/R2)",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "services/api/src/zema_api/storage/__init__.py"
+      ],
+      "tests": [
+        "services/api/tests/test_unit.py"
+      ],
+      "knownLimitations": [
+        "S3/R2 adapter not exercised against a real bucket."
+      ],
+      "dependencies": [
+        "R2 bucket + credentials"
+      ]
+    },
+    {
+      "id": "CON-001",
+      "title": "Generated TypeScript API contracts with drift check",
+      "phase": 1,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/contracts/src/index.ts",
+        "scripts/generate-contracts.mjs"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Verified by `generate-contracts --check` (run locally; runs in CI backend job)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "DEP-001",
+      "title": "Docker Compose local stack and production images",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "docker-compose.yml",
+        "infrastructure/docker/python.Dockerfile"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Not built/run in the Phase-1 environment (Docker engine unavailable)."
+      ],
+      "dependencies": [
+        "Docker"
+      ]
+    },
+    {
+      "id": "DEP-002",
+      "title": "Cloudflare Pages + R2 deployment adapters",
+      "phase": 1,
+      "status": "partial",
+      "sourceFiles": [
+        "infrastructure/cloudflare/README.md",
+        "apps/web/public/_headers",
+        "apps/web/public/_redirects"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Nothing deployed (requires explicit authorisation)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "WARM-001",
+      "title": "Daily Warm-up",
+      "phase": 2,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "STUDIO-001",
+      "title": "Practice Studio",
+      "phase": 2,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "TUNER-001",
+      "title": "Instrument Tuner",
+      "phase": 2,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "LIB-001",
+      "title": "Mezmur Library",
+      "phase": 3,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": [
+        "Rights-cleared content"
+      ]
+    },
+    {
+      "id": "IMP-001",
+      "title": "My Audio Imports",
+      "phase": 3,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "FAV-001",
+      "title": "Favorites",
+      "phase": 3,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "RHY-001",
+      "title": "Rhythm Studio (kebero/tsenatsil onset detection)",
+      "phase": 4,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "HIST-001",
+      "title": "Performance History",
+      "phase": 5,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "ACH-001",
+      "title": "Achievements",
+      "phase": 5,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "INS-001",
+      "title": "Instructor Workspace",
+      "phase": 5,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "CMS-001",
+      "title": "Content Management and publication workflow",
+      "phase": 5,
+      "status": "pending",
+      "sourceFiles": [
+        "apps/web/src/pages/PendingPage.tsx"
+      ],
+      "tests": [],
+      "knownLimitations": [],
+      "dependencies": []
+    }
+  ]
+}

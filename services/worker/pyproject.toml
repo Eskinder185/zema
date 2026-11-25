@@ -1,0 +1,17 @@
+[project]
+name = "zema-worker"
+version = "0.1.0"
+description = "ZEMA asynchronous audio processing worker"
+requires-python = ">=3.13,<3.14"
+dependencies = ["zema-api", "zema-audio-engine"]
+
+[tool.uv.sources]
+zema-api = { workspace = true }
+zema-audio-engine = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zema_worker"]

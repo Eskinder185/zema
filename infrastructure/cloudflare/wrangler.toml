@@ -1,0 +1,5 @@
+# Template — copy values per environment. Deploy only with explicit authorisation:
+#   pnpm build && npx wrangler pages deploy apps/web/dist --project-name zema-web --branch <env>
+name = "zema-web"
+pages_build_output_dir = "../../apps/web/dist"
+compatibility_date = "2026-11-01"

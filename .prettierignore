@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+uv.lock
+dist
+coverage
+packages/contracts/src/generated
+packages/contracts/openapi.json
+*.md
