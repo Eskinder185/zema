@@ -17,6 +17,17 @@ export type PreferencesUpdate = Schemas['PreferencesUpdate'];
 export type AcademyRead = Schemas['AcademyRead'];
 export type JobCreate = Schemas['JobCreate'];
 export type JobRead = Schemas['JobRead'];
+export type LibraryItemMeta = Schemas['LibraryItemMeta'];
+export type LibraryItemPatch = Schemas['LibraryItemPatch'];
+export type LibraryItemRead = Schemas['LibraryItemRead'];
+export type MediaUrl = Schemas['MediaUrl'];
+export type AnalysisRead = Schemas['AnalysisRead'];
+export type MelodyVersionCreate = Schemas['MelodyVersionCreate'];
+export type MelodyVersionRead = Schemas['MelodyVersionRead'];
+export type VocalProfileCreate = Schemas['VocalProfileCreate'];
+export type VocalProfileRead = Schemas['VocalProfileRead'];
+export type PracticeSessionCreate = Schemas['PracticeSessionCreate'];
+export type PracticeSessionRead = Schemas['PracticeSessionRead'];
 
 export class ApiError extends Error {
   constructor(
@@ -72,6 +83,27 @@ export function createApiClient({ baseUrl, getHeaders, timeoutMs = 5000, fetchIm
     updatePreferences: (body: PreferencesUpdate) => request<PreferencesRead>('PUT', '/api/v1/me/preferences', body),
     createJob: (body: JobCreate) => request<JobRead>('POST', '/api/v1/jobs', body),
     getJob: (id: string) => request<JobRead>('GET', `/api/v1/jobs/${encodeURIComponent(id)}`),
+    cancelJob: (id: string) => request<JobRead>('POST', `/api/v1/jobs/${encodeURIComponent(id)}/cancel`),
+    libraryItems: () => request<LibraryItemRead[]>('GET', '/api/v1/library/items'),
+    libraryItem: (id: string) => request<LibraryItemRead>('GET', `/api/v1/library/items/${encodeURIComponent(id)}`),
+    createLinkItem: (body: LibraryItemMeta) => request<LibraryItemRead>('POST', '/api/v1/library/items', body),
+    updateLibraryItem: (id: string, body: LibraryItemPatch) => request<LibraryItemRead>('PATCH', `/api/v1/library/items/${encodeURIComponent(id)}`, body),
+    reanalyze: (id: string) => request<LibraryItemRead>('POST', `/api/v1/library/items/${encodeURIComponent(id)}/reanalyze`),
+    deleteLibraryItem: (id: string) => request<null>('DELETE', `/api/v1/library/items/${encodeURIComponent(id)}`),
+    mediaUrl: (assetId: string) => request<MediaUrl>('GET', `/api/v1/media/${encodeURIComponent(assetId)}/url`),
+    analysis: (id: string) => request<AnalysisRead>('GET', `/api/v1/analyses/${encodeURIComponent(id)}`),
+    melody: (id: string) => request<unknown>('GET', `/api/v1/analyses/${encodeURIComponent(id)}/melody`),
+    waveform: (id: string) => request<{ bins: number; duration_s: number; min: number[]; max: number[] }>('GET', `/api/v1/analyses/${encodeURIComponent(id)}/waveform`),
+    melodyVersions: (id: string) => request<MelodyVersionRead[]>('GET', `/api/v1/analyses/${encodeURIComponent(id)}/versions`),
+    createMelodyVersion: (id: string, body: MelodyVersionCreate) => request<MelodyVersionRead>('POST', `/api/v1/analyses/${encodeURIComponent(id)}/versions`, body),
+    approveMelodyVersion: (id: string, version: number) => request<MelodyVersionRead>('POST', `/api/v1/analyses/${encodeURIComponent(id)}/versions/${version}/approve`),
+    vocalProfiles: () => request<VocalProfileRead[]>('GET', '/api/v1/me/vocal-profiles'),
+    createVocalProfile: (body: VocalProfileCreate) => request<VocalProfileRead>('POST', '/api/v1/me/vocal-profiles', body),
+    practiceSessions: (query: { library_item_id?: string; exercise_key?: string } = {}) => {
+      const qs = new URLSearchParams(Object.entries(query).filter(([, v]) => v) as [string, string][]).toString();
+      return request<PracticeSessionRead[]>('GET', `/api/v1/practice/sessions${qs ? `?${qs}` : ''}`);
+    },
+    createPracticeSession: (body: PracticeSessionCreate) => request<PracticeSessionRead>('POST', '/api/v1/practice/sessions', body),
   };
 }
 

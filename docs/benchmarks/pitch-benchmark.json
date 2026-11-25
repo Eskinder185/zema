@@ -1,0 +1,242 @@
+{
+  "generatedAt": "2026-11-25T22:55:01.937Z",
+  "algorithmVersion": {
+    "id": "zema.pitch-tracker",
+    "version": "1.0.0"
+  },
+  "conditions": {
+    "runtime": "Node v22.18.0",
+    "os": "win32 10.0.22631",
+    "cpu": "Intel(R) Core(TM) i7-14700F",
+    "frame": "2048 samples at 48 kHz (≈42.7 ms; scaled per sample rate)",
+    "hop": "512 samples at 48 kHz (≈10.7 ms)",
+    "decimation": "→ ~16 kHz (integer factor, windowed-sinc FIR)",
+    "note": "Synthetic, noise-free unless stated. Not a measure of real-world singing accuracy."
+  },
+  "results": {
+    "yin": {
+      "pure tone": {
+        "frames": 2430,
+        "medianCentsError": 0.2,
+        "p90CentsError": 1.9,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.211,
+        "processingMsP95": 0.311
+      },
+      "harmonic tone": {
+        "frames": 2430,
+        "medianCentsError": 0.1,
+        "p90CentsError": 2.8,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.211,
+        "processingMsP95": 0.305
+      },
+      "vibrato": {
+        "frames": 1233,
+        "medianCentsError": 19,
+        "p90CentsError": 28,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.216,
+        "processingMsP95": 0.594
+      },
+      "sweep": {
+        "frames": 834,
+        "medianCentsError": 20.4,
+        "p90CentsError": 21.2,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.214,
+        "processingMsP95": 0.327
+      },
+      "noise SNR 20 dB": {
+        "frames": 411,
+        "medianCentsError": 0.3,
+        "p90CentsError": 0.8,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.216,
+        "processingMsP95": 0.32
+      },
+      "noise SNR 10 dB": {
+        "frames": 411,
+        "medianCentsError": 2.7,
+        "p90CentsError": 1898.2,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0.1314,
+        "processingMsMedian": 0.212,
+        "processingMsP95": 0.299
+      },
+      "noise SNR 0 dB": {
+        "frames": 411,
+        "medianCentsError": null,
+        "p90CentsError": null,
+        "voicingRecall": 0,
+        "falsePositiveRate": null,
+        "octaveErrorRate": null,
+        "processingMsMedian": 0.011,
+        "processingMsP95": 0.02
+      },
+      "clipping": {
+        "frames": 270,
+        "medianCentsError": 0,
+        "p90CentsError": 0,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.207,
+        "processingMsP95": 0.308
+      },
+      "silence": {
+        "frames": 270,
+        "medianCentsError": null,
+        "p90CentsError": null,
+        "voicingRecall": null,
+        "falsePositiveRate": 0,
+        "octaveErrorRate": null,
+        "processingMsMedian": 0.003,
+        "processingMsP95": 0.005
+      },
+      "broadband noise": {
+        "frames": 270,
+        "medianCentsError": null,
+        "p90CentsError": null,
+        "voicingRecall": null,
+        "falsePositiveRate": 0,
+        "octaveErrorRate": null,
+        "processingMsMedian": 0.006,
+        "processingMsP95": 0.012
+      },
+      "onset/offset": {
+        "frames": 389,
+        "medianCentsError": 0.1,
+        "p90CentsError": 0.2,
+        "voicingRecall": 1,
+        "falsePositiveRate": 0,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.197,
+        "processingMsP95": 0.3
+      }
+    },
+    "mpm": {
+      "pure tone": {
+        "frames": 2430,
+        "medianCentsError": 0,
+        "p90CentsError": 0.1,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.291,
+        "processingMsP95": 0.396
+      },
+      "harmonic tone": {
+        "frames": 2430,
+        "medianCentsError": 0.1,
+        "p90CentsError": 1,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.29,
+        "processingMsP95": 0.392
+      },
+      "vibrato": {
+        "frames": 1233,
+        "medianCentsError": 12.5,
+        "p90CentsError": 17.8,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.293,
+        "processingMsP95": 0.425
+      },
+      "sweep": {
+        "frames": 834,
+        "medianCentsError": 12.6,
+        "p90CentsError": 13,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.287,
+        "processingMsP95": 0.392
+      },
+      "noise SNR 20 dB": {
+        "frames": 411,
+        "medianCentsError": 0.2,
+        "p90CentsError": 0.6,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.29,
+        "processingMsP95": 0.381
+      },
+      "noise SNR 10 dB": {
+        "frames": 411,
+        "medianCentsError": 1.8,
+        "p90CentsError": 8.3,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.291,
+        "processingMsP95": 0.416
+      },
+      "noise SNR 0 dB": {
+        "frames": 411,
+        "medianCentsError": null,
+        "p90CentsError": null,
+        "voicingRecall": 0,
+        "falsePositiveRate": null,
+        "octaveErrorRate": null,
+        "processingMsMedian": 0.009,
+        "processingMsP95": 0.019
+      },
+      "clipping": {
+        "frames": 270,
+        "medianCentsError": 0,
+        "p90CentsError": 0.1,
+        "voicingRecall": 1,
+        "falsePositiveRate": null,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.29,
+        "processingMsP95": 0.494
+      },
+      "silence": {
+        "frames": 270,
+        "medianCentsError": null,
+        "p90CentsError": null,
+        "voicingRecall": null,
+        "falsePositiveRate": 0,
+        "octaveErrorRate": null,
+        "processingMsMedian": 0.003,
+        "processingMsP95": 0.004
+      },
+      "broadband noise": {
+        "frames": 270,
+        "medianCentsError": null,
+        "p90CentsError": null,
+        "voicingRecall": null,
+        "falsePositiveRate": 0,
+        "octaveErrorRate": null,
+        "processingMsMedian": 0.006,
+        "processingMsP95": 0.013
+      },
+      "onset/offset": {
+        "frames": 389,
+        "medianCentsError": 0,
+        "p90CentsError": 0.1,
+        "voicingRecall": 1,
+        "falsePositiveRate": 0,
+        "octaveErrorRate": 0,
+        "processingMsMedian": 0.253,
+        "processingMsP95": 0.479
+      }
+    }
+  }
+}

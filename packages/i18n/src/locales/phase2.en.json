@@ -1,0 +1,229 @@
+{
+  "practice": {
+    "speed": "Speed",
+    "tryAgain": "Try again",
+    "enableAudio": "Enable audio",
+    "laneLabel": "Pitch lane: target melody and your voice",
+    "headphoneTip": "Tip: headphones prevent the reference from being heard by the microphone.",
+    "quietHint": "We can barely hear you — move closer or sing a little louder.",
+    "feedback": { "waiting": "Waiting for the next note…", "noVoice": "No voice detected", "onTarget": "On target", "low": "A little low — aim higher", "high": "A little high — aim lower" },
+    "profile": { "beginner": "Beginner tolerance", "intermediate": "Intermediate tolerance", "advanced": "Advanced tolerance" },
+    "dim": {
+      "pitchAccuracy": "Pitch accuracy", "startNote": "Starting note", "direction": "Melodic direction", "stability": "Stability", "timing": "Timing", "completion": "Phrase completion",
+      "notMeasured": "Not measured",
+      "advanced": "Median pitch error {{cents}} cents · mean onset error {{ms}} ms · coverage {{coverage}}%"
+    },
+    "result": {
+      "title": "Your result", "insufficientTitle": "Not enough evidence to score",
+      "insufficientBody": "We could only hear clear singing for {{coverage}}% of the expected passage, so no score is given.",
+      "scoreAria": "Score {{score}} out of 100",
+      "comparison": "Previous compatible attempt: {{previous}} → now {{current}} ({{delta}})",
+      "coachingTitle": "What to work on", "noIssues": "No significant measurable issues in this attempt.",
+      "listenHere": "Listen here", "practiceThis": "Practise this part", "yourTake": "Your recording"
+    }
+  },
+  "coach": {
+    "startLow": "Phrase {{phrase}}: your starting note was about {{cents}} cents lower than the target.",
+    "startHigh": "Phrase {{phrase}}: your starting note was about {{cents}} cents higher than the target.",
+    "flatContour": "Phrase {{phrase}}: your pitch stayed nearly constant while the melody moved about {{refCents}} cents.",
+    "notSustained": "Phrase {{phrase}}: you reached the correct pitch but held it for only {{percent}}% of the note.",
+    "earlyStart": "Phrase {{phrase}}: you began about {{ms}} ms before the reference.",
+    "lateStart": "Phrase {{phrase}}: you began about {{ms}} ms after the reference.",
+    "flat": "Phrase {{phrase}}: on average you sang about {{cents}} cents below the melody.",
+    "sharp": "Phrase {{phrase}}: on average you sang about {{cents}} cents above the melody.",
+    "incomplete": "Phrase {{phrase}}: we heard singing for only {{percent}}% of the phrase.",
+    "unstable": "Phrase {{phrase}}: sustained notes wavered by about ±{{cents}} cents.",
+    "insufficient": {
+      "no-reference": "This passage has no reference melody to compare with.",
+      "insufficient-coverage": "We heard clear singing for only {{coverage}}% of the passage.",
+      "too-little-voicing": "Less than a second of clear singing was detected.",
+      "humming-suspected": "This lyric assessment sounded hummed. Humming is great practice, but sing the words to be assessed.",
+      "reference-leakage": "The microphone seems to hear the reference playback, so we cannot tell your voice apart."
+    },
+    "suggest": {
+      "start-note-drill": "Listen to the starting tone, hum it, then sing the phrase.",
+      "repeat-phrase": "Repeat this phrase more slowly.",
+      "sustain-drill": "Practise holding this note steadily on one vowel.",
+      "listen-then-sing": "Listen to the phrase once more, follow its shape with your hand, then sing it.",
+      "check-setup": "Check your microphone, sing a little closer, and try again.",
+      "use-headphones": "Use headphones, or choose Listen then sing."
+    }
+  },
+  "exercise": {
+    "originalTechnique": "Original technique exercise",
+    "notAssessed": "This is a guided activity and is not assessed.",
+    "modeLabel": "Practice mode",
+    "mode": { "learn": "Learn", "listen": "Listen", "imitate": "Imitate", "assess": "Assess" },
+    "modeHelp": {
+      "learn": "Read the instructions and hear a demonstration.",
+      "listen": "Listen to the pattern without singing.",
+      "imitate": "Listen, then sing it back with live feedback (practice — no score).",
+      "assess": "Listen, then sing it back for a scored, saved assessment."
+    },
+    "go": { "learn": "Play demonstration", "listen": "Play", "imitate": "Start practice", "assess": "Start assessment" },
+    "evaluation": { "pitch": "Evaluated by pitch analysis", "rhythm": "Evaluated by onset timing", "answer": "Evaluated by your answers", "guided-only": "Guided — not assessed" },
+    "startNote": "Starting note", "lower": "Lower starting note", "higher": "Higher starting note",
+    "personalised": "Pitch personalised to your comfortable range", "notPersonalised": "Complete Voice Discovery to personalise the pitch",
+    "level": "Level {{level}}",
+    "ear": { "play": "Play the two tones", "higher": "Second is higher", "lower": "Second is lower", "correct": "Correct!", "wrong": "Not quite — listen again", "tally": "{{right}} of {{total}} correct" },
+    "breath": { "inhale": "Breathe in", "exhale": "Breathe out on “sss”" },
+    "rhythm": { "title": "Timing", "summary": "{{hits}} on time · {{missed}} missed · {{extra}} extra · average offset {{ms}} ms" },
+    "kind": {
+      "hum": "Humming", "start-note": "Starting note", "pitch-match": "Pitch matching", "sustain": "Sustained note", "interval": "Intervals",
+      "glide": "Smooth transitions", "phrase-imitation": "Phrase imitation", "call-response": "Call and response", "stability": "Pitch stability",
+      "register": "Gentle register exploration", "rhythm": "Rhythm and timing", "ear-training": "Ear training", "breath": "Breath planning", "vowel": "Vowel exercise"
+    },
+    "instructions": {
+      "hum": "Listen to the tone, then hum it gently on “mmm” with relaxed lips.",
+      "start-note": "Listen to the first note, hum it quietly, then sing it on “ah”.",
+      "pitch-match": "Sing each tone back after you hear it. Take your time.",
+      "sustain": "Hold the note steadily on “ah” for its full length.",
+      "interval": "Sing the steps of the pattern, moving cleanly from note to note.",
+      "glide": "Slide smoothly between the notes, like a gentle siren.",
+      "phrase-imitation": "Listen to the short phrase, then sing it back exactly.",
+      "call-response": "The guide sings a call; you sing the answer.",
+      "stability": "Hold each note without wavering. Stay relaxed.",
+      "register": "Explore gently upward and back. Never push or strain.",
+      "rhythm": "Sing “ta” in time with the beat.",
+      "ear-training": "Listen to two tones and decide whether the second is higher or lower.",
+      "breath": "Breathe in for 4 counts, then breathe out on “sss” for 8 counts. Shoulders relaxed.",
+      "vowel": "Sing the same note on each vowel — a, e, i, o, u — keeping the pitch steady."
+    },
+    "title": {
+      "hum-tonic": "Hum the home note", "start-note-find": "Find the starting note", "pitch-match-three": "Match three tones", "sustain-4": "Hold a steady note",
+      "steps-up-down": "Steps up and down", "thirds": "Thirds", "fifth-leap": "Fifth leap", "octave-leap": "Octave leap", "glide-third": "Glide a third",
+      "glide-fifth": "Glide a fifth", "phrase-echo-1": "Echo phrase 1", "phrase-echo-2": "Echo phrase 2", "call-answer-1": "Call and answer 1",
+      "call-answer-2": "Call and answer 2", "steady-hold": "Two steady notes", "gentle-register": "Gentle register arc", "pulse-ta": "Keep the pulse",
+      "higher-lower": "Higher or lower?", "breath-plan": "Breath plan", "vowels-on-one": "Vowels on one note"
+    }
+  },
+  "warmup": {
+    "intro": "A personalised daily routine. It starts gently and includes exercises you recently found difficult.",
+    "plan": "Today's plan", "minutes": "Available time", "minuteOption": "{{m}} minutes",
+    "deterministic": "The plan is generated from your measured results — no AI service is used.",
+    "markDone": "Done — next"
+  },
+  "voice": {
+    "safety": "Stop if anything feels uncomfortable. Only slide as far as is easy — never strain or push for painful notes."
+  },
+  "voiceTest": {
+    "task": {
+      "speaking": { "title": "Comfortable speaking pitch", "how": "Count slowly from one to ten in your normal speaking voice." },
+      "hum": { "title": "Gentle humming", "how": "Hum on “mmm” at a relaxed, easy pitch." },
+      "sustain": { "title": "Sustained comfortable note", "how": "Sing “ah” on one comfortable note and hold it." },
+      "descend": { "title": "Gradual descending notes", "how": "Start at a comfortable note and slide slowly down. Stop where it stays easy." },
+      "ascend": { "title": "Gradual ascending notes", "how": "Start at a comfortable note and slide slowly up. Stop where it stays easy." },
+      "match": { "title": "Pitch matching", "how": "You will hear three tones starting near {{note}}. Sing each one back." },
+      "melody": { "title": "Short melodic exercise", "how": "Listen to four notes, then sing them back in order." }
+    },
+    "listening": "Listening… {{s}} s",
+    "redo": "Redo", "analyse": "Analyse my voice", "reset": "Start over",
+    "resultTitle": "Your voice profile (estimate)",
+    "confidence": { "insufficient": "Insufficient evidence", "low": "Low confidence", "moderate": "Moderate confidence" },
+    "insufficient": "We did not capture enough clear, held notes to estimate your range. Complete the glide tasks and try again.",
+    "observed": "Observed range", "comfortable": "Comfortable working range", "speaking": "Speaking pitch",
+    "stability": "Sustained-note stability", "matching": "Pitch-matching error", "direction": "Melodic direction",
+    "provisional": "Provisional voice-type suggestions",
+    "type": { "bass": "Bass", "baritone": "Baritone", "tenor": "Tenor", "alto": "Alto", "mezzo-soprano": "Mezzo-soprano", "soprano": "Soprano" },
+    "save": "Save to my profile", "saved": "Saved", "current": "Current profile", "none": "No saved voice profile yet."
+  },
+  "tuner": {
+    "intro": "Tune your voice or an instrument. A reading is shown only when the sound is clear and steady.",
+    "reading": "Tuner reading", "inTune": "In tune", "flat": "{{c}} cents flat", "sharp": "{{c}} cents sharp",
+    "holdSteady": "Play or sing a steady note…", "settings": "Tuning settings", "mode": "Tuning target",
+    "chromatic": "Chromatic (nearest note)", "reference": "Reference / tonic", "playReference": "Play reference tone", "a4": "Concert pitch A4",
+    "confidenceNote": "Instruments with strong buzzing or many harmonics (such as begena) may need a moment to settle; no reading is shown when confidence is low."
+  },
+  "latency": {
+    "title": "Latency calibration",
+    "intro": "Measures the delay between playback and your microphone using a click train. Use speakers, not headphones, and stay quiet.",
+    "start": "Calibrate", "running": "Listening for clicks…", "clear": "Clear calibration",
+    "failed": "Clicks were not detected. Unplug headphones, raise the volume, and try again.",
+    "none": "Not calibrated — browser-reported latency is used.",
+    "value": "Calibrated round-trip latency: {{ms}} ms ({{device}})"
+  },
+  "studio": {
+    "intro": "Practise your own mezmur imports and original technique exercises.",
+    "mySongs": "My mezmur", "mySongsHint": "Analysed imports from your private library.", "noSongs": "No analysed imports yet.",
+    "exercises": "Technique exercises", "exercisesHint": "Twenty original exercises — not traditional repertoire.",
+    "songIntro": "Sing along, practise phrases, and take assessments against your reference.",
+    "unreliableWarning": "Automatic melody extraction was not reliable for this recording. Scores may be misleading — correct the melody in the editor or import a clean solo-vocal recording.",
+    "unverifiedNote": "This reference melody was extracted automatically and has not been approved.",
+    "pause": "Pause", "resume": "Resume", "finish": "Finish", "start": "Start", "retry": "Retry", "rendering": "Preparing audio…", "nextPhrase": "Next phrase",
+    "lyricsWaiting": "Lyrics will appear here.", "noLyrics": "No timed lyrics yet — add them in the melody editor.",
+    "modeTitle": "Practice mode",
+    "mode": { "guided": "Guided practice", "listen-then-sing": "Listen, then sing (assessment)", "full-assessment": "Full-song assessment" },
+    "modeHelp": {
+      "guided": "Sing along with live feedback. Not saved as an assessment.",
+      "listen-then-sing": "Hear the passage, then sing it back while playback is silent. Works without headphones.",
+      "full-assessment": "Sing the whole song with the reference playing. Requires headphones."
+    },
+    "headphones": "I am using headphones", "headphonesHint": "Required for singing along during an assessment.",
+    "guide": "Guide", "guideOption": { "reference": "Reference recording", "tone": "Guide tone only", "both": "Reference + guide tone" },
+    "adaptTitle": "Key and speed",
+    "adaptationLocked": "Adaptation is disabled for this piece (formal liturgical material or instructor setting).",
+    "transpose": "Transpose (semitones)", "originalKey": "Original key", "suggested": "Suggested: {{s}}", "noSuggestion": "No suggestion (complete Voice Discovery)",
+    "octaveDown": "Octave down",
+    "consistentNote": "Transposition and speed are applied identically to the audio, the visual target and the scoring.",
+    "phrases": "Phrases", "loop": "Loop", "wholeSong": "Whole song", "phrase": "Phrase {{n}}"
+  },
+  "imports": {
+    "intro": "Add your own mezmur recordings. They stay private to you and are analysed in the background.",
+    "signInRequired": "Imports are stored in your private library, which requires signing in. In development, use the local developer identity on the Account page.",
+    "addAudio": "Add audio", "addAudioHint": "WAV, MP3, M4A, FLAC, OGG or WebM.",
+    "dropHere": "Drag and drop audio files here", "chooseFiles": "Choose files",
+    "recordReference": "Record a reference", "stopRecording": "Stop recording", "recordingName": "recording",
+    "limits": "Up to 50 MB and 15 minutes per file. Duplicates are detected automatically.",
+    "invalid": { "type": "unsupported file type", "size": "larger than 50 MB", "empty": "empty file" },
+    "queue": "Upload queue", "uploadAll": "Upload all", "upload": "Upload", "removeFromQueue": "Remove", "openExisting": "Open existing",
+    "queueState": { "ready": "Ready", "uploading": "Uploading…", "done": "Uploaded", "duplicate": "Already in your library", "error": "Failed", "cancelled": "Cancelled" },
+    "uploadFailed": "Upload failed (HTTP {{status}})",
+    "linkTitle": "Add a link only", "linkHint": "A YouTube or other link is saved as attribution or authorised playback information. It is never downloaded and cannot be analysed.",
+    "linkInvalid": "Provide a title and an https:// link.", "addLink": "Save link",
+    "myLibrary": "My library", "privateNote": "Private: visible only to you.", "empty": "Your library is empty.",
+    "linkOnly": "Link only", "processing": "Processing", "practice": "Practise", "editMelody": "Edit melody", "delete": "Delete",
+    "deleteConfirm": "Delete this item and its stored audio permanently?",
+    "status": { "none": "Not analysed", "queued": "Queued", "processing": "Analysing", "ready": "Ready", "unreliable": "Melody unreliable", "failed": "Analysis failed" },
+    "meta": {
+      "titleAm": "Amharic title", "titleEn": "English title", "transliteration": "Transliteration / alternate spelling", "performer": "Singer or performer",
+      "rights": "Rights and permission", "context": "Context", "category": "Category", "source": "Source and attribution", "url": "External link (https)",
+      "difficulty": "Difficulty", "lyrics": "Lyrics (one line per phrase)", "adaptation": "Allow transposition and speed changes"
+    },
+    "rights": { "own-recording": "My own recording", "permission-granted": "Permission granted", "public-domain": "Public domain", "personal-use-only": "Personal use only", "unknown": "Unknown" },
+    "context": { "devotional-mezmur": "Devotional mezmur", "liturgical-zema": "Formal liturgical zema", "other": "Other", "unspecified": "Not specified" },
+    "texture": { "likely-monophonic": "Likely solo voice", "likely-polyphonic": "Likely mixed / multiple parts", "difficult": "Difficult to analyse" },
+    "detail": {
+      "listen": "Listen", "playback": "Playback version", "original": "Original file", "external": "External link",
+      "externalNote": "Opened on the external site; not analysed by ZEMA.", "reanalyze": "Re-analyse", "metadata": "Details",
+      "save": "Save details", "saved": "Saved", "report": "Analysis quality report",
+      "pending": "Analysis has not finished yet.", "failed": "Analysis failed. The recording stays playable; you can re-analyse or import a cleaner recording.",
+      "notAnalysable": "Link-only items cannot be analysed.",
+      "reliability": "Melody extraction", "reliable": "Reliable", "unreliable": "Unreliable",
+      "texture": "Recording type", "phrases": "Detected phrases", "range": "Melody range", "verification": "Verification",
+      "approved": "Approved (version {{v}})", "unverified": "Automatic — not verified", "quality": "Audio quality",
+      "separation": "Vocal separation is not available in this installation; for mixed recordings, import a solo vocal."
+    }
+  },
+  "editor": {
+    "title": "Reference melody editor",
+    "intro": "Correct the automatically extracted melody. Edits are non-destructive and saved as versions.",
+    "canvasLabel": "Waveform and pitch contour. Drag to select a time range.",
+    "selStart": "Selection start (s)", "selEnd": "Selection end (s)", "zoom": "Zoom", "scroll": "Scroll", "tools": "Editing tools",
+    "play": "Play selection", "octaveUp": "Octave up", "octaveDown": "Octave down", "silence": "Mark silence", "restore": "Restore original",
+    "undo": "Undo", "redo": "Redo", "addPhrase": "Mark phrase", "addOrnament": "Mark ornament", "addFlexible": "Mark flexible timing",
+    "ornamentTolerance": "Ornament tolerance in cents",
+    "continuousNote": "Pitch is edited continuously in cents — nothing is snapped to Western equal temperament.",
+    "regions": "Annotations", "remove": "Remove", "lyrics": "Timed lyrics", "addLyric": "Add line from selection", "useSelection": "Use selection",
+    "lyricsNote": "Original text is preserved exactly as entered; ZEMA never auto-corrects lyrics.",
+    "lang": { "am": "Amharic", "gez": "Ge'ez", "am-Latn": "Transliteration", "en": "English" },
+    "kind": { "phrase": "Phrase", "ornament": "Ornament", "flexible-timing": "Flexible timing", "silence": "Silence" },
+    "versions": "Versions", "versionLabel": "Version note", "variantLabel": "Alternate version name (optional)", "save": "Save new version",
+    "savedVersion": "Saved as version {{v}}", "baseVersion": "Extracted original (no edits)", "variant": "Alternate",
+    "status": { "draft": "Draft", "approved": "Approved for my practice" }, "approve": "Approve",
+    "approvalNote": "Approval here applies to your personal practice. Publishing as verified public content requires instructor review."
+  },
+  "settings": {
+    "practice": "Practice", "tolerance": "Scoring tolerance", "detailMode": "Feedback detail",
+    "basic": "Basic — plain language", "advanced": "Advanced — Hz, cents and milliseconds"
+  }
+}

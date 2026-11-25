@@ -2,7 +2,10 @@
  * English source strings. `am.ts` must mirror this shape exactly
  * (enforced by the type system and by test/i18n.test.ts).
  */
-export const en = {
+import { mergeTranslations } from '../merge';
+import phase2 from './phase2.en.json';
+
+const base = {
   app: {
     name: 'ZEMA',
     nativeName: 'ዜማ',
@@ -444,3 +447,5 @@ export const en = {
     home: 'Return home',
   },
 } as const;
+
+export const en = mergeTranslations(base, phase2);

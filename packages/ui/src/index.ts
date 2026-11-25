@@ -12,3 +12,4 @@ export { LevelMeter } from './viz/LevelMeter';
 export type { MeterSample } from './viz/LevelMeter';
 export { WaveformView, SpectrumView } from './viz/AnalyserViews';
 export { useCanvasLoop } from './viz/useCanvasLoop';
+export type { DrawContext, VizColors } from './viz/useCanvasLoop';

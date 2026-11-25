@@ -40,6 +40,14 @@ export interface PreferencesState {
   highContrast: boolean;
   largeText: boolean;
   preferredInputDeviceId: string | null;
+  /** Measured round-trip latency (click calibration) and the device it belongs to. */
+  calibratedLatencyMs: number | null;
+  calibratedDeviceLabel: string | null;
+  /** The learner confirmed they use headphones (enables sing-along assessment). */
+  headphones: boolean;
+  toleranceProfile: 'beginner' | 'intermediate' | 'advanced';
+  /** basic = plain language; advanced = Hz, cents, ms. */
+  detailMode: 'basic' | 'advanced';
   set: (patch: Partial<Omit<PreferencesState, 'set' | 'reset'>>) => void;
   reset: () => void;
 }
@@ -51,6 +59,11 @@ const defaultPreferences = () => ({
   highContrast: false,
   largeText: false,
   preferredInputDeviceId: null,
+  calibratedLatencyMs: null as number | null,
+  calibratedDeviceLabel: null as string | null,
+  headphones: false,
+  toleranceProfile: 'beginner' as const,
+  detailMode: 'basic' as const,
 });
 
 export const usePreferences = create<PreferencesState>()(
@@ -79,6 +92,26 @@ export interface MicCheckSummary {
   checkedAt: string;
 }
 
+export interface VocalRangeSummary {
+  observedLowMidi: number | null;
+  observedHighMidi: number | null;
+  comfortableLowMidi: number | null;
+  comfortableHighMidi: number | null;
+  speakingMidi: number | null;
+  confidence: 'insufficient' | 'low' | 'moderate';
+  candidates: Array<{ type: string; fit: number }>;
+  measuredAt: string;
+}
+
+export interface LocalAttempt {
+  key: string;
+  configHash: string;
+  overall: number | null;
+  status: 'scored' | 'insufficient-evidence';
+  createdAt: string;
+  findingKinds: string[];
+}
+
 export interface DevIdentity {
   /** Stable random id sent as X-Zema-Dev-User. Development only. */
   subject: string;
@@ -92,6 +125,9 @@ export interface ProfileState {
   goals: Goal[];
   preferredAcademy: AcademyId | null;
   micCheck: MicCheckSummary | null;
+  vocalRange: VocalRangeSummary | null;
+  /** Local practice history (guest mode and offline); server history is used when signed in. */
+  attempts: LocalAttempt[];
   devIdentity: DevIdentity | null;
   set: (patch: Partial<Omit<ProfileState, 'set' | 'reset'>>) => void;
   reset: () => void;
@@ -104,6 +140,8 @@ const defaultProfile = () => ({
   goals: [] as Goal[],
   preferredAcademy: null,
   micCheck: null,
+  vocalRange: null,
+  attempts: [] as LocalAttempt[],
   devIdentity: null,
 });
 

@@ -8,7 +8,7 @@ from fastapi.responses import Response
 
 from zema_api import __version__
 from zema_api.config import get_settings
-from zema_api.routers import academies, health, jobs, me, meta
+from zema_api.routers import academies, analyses, health, jobs, library, me, media, meta, practice
 
 logger = logging.getLogger("zema.api")
 
@@ -39,7 +39,7 @@ def create_app() -> FastAPI:
         response.headers.setdefault("Cache-Control", "no-store")
         return response
 
-    for module in (health, meta, academies, me, jobs):
+    for module in (health, meta, academies, me, jobs, library, media, analyses, practice):
         app.include_router(module.router)
     app.include_router(health.status_router)
     if settings.auth_dev_enabled:

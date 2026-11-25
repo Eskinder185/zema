@@ -6,7 +6,9 @@
   "description": "ZEMA browser audio engine: capture lifecycle, timebase, capability detection and DSP primitives",
   "exports": {
     ".": "./src/index.ts",
-    "./worklets/frame-processor": "./src/worklets/frame-processor.ts"
+    "./worklets/frame-processor": "./src/worklets/frame-processor.ts",
+    "./workers/pitch-worker": "./src/workers/pitch-worker.ts",
+    "./workers/render-worker": "./src/workers/render-worker.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

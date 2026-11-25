@@ -9,7 +9,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import DBAPIError
 
 from zema_api.db import get_sessionmaker, set_user_context, system_session
-from zema_api.jobs.queue import JobQueue
+from zema_api.jobs.queue import RedisJobQueue
 from zema_api.models import (
     AuditEvent,
     PerformanceMetric,
@@ -120,7 +120,7 @@ def test_job_lifecycle_through_worker(
 ) -> None:
     from zema_worker.worker import Worker
 
-    queue = JobQueue(fakeredis.FakeRedis(), "it:jobs", "it-workers", visibility_timeout_s=300)
+    queue = RedisJobQueue(fakeredis.FakeRedis(), "it:jobs", "it-workers", visibility_timeout_s=300)
     monkeypatch.setattr("zema_api.routers.jobs.queue_from_settings", lambda: queue)
     headers = dev_headers()
 
@@ -153,7 +153,7 @@ def test_worker_marks_invalid_payload_failed_without_retry(
 ) -> None:
     from zema_worker.worker import Worker
 
-    queue = JobQueue(fakeredis.FakeRedis(), "it2:jobs", "it2-workers")
+    queue = RedisJobQueue(fakeredis.FakeRedis(), "it2:jobs", "it2-workers")
     monkeypatch.setattr("zema_api.routers.jobs.queue_from_settings", lambda: queue)
     headers = dev_headers()
     job_id = client.post(

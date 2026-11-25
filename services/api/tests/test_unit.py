@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 from zema_api.auth import get_principal, verify_supabase_token
 from zema_api.config import Settings, get_settings
-from zema_api.jobs.queue import JobQueue
+from zema_api.jobs.queue import RedisJobQueue
 from zema_api.storage import LocalStorage, StorageError, validate_key
 
 # ---------------------------------------------------------------- config
@@ -62,7 +62,7 @@ def test_readiness_reports_unavailable_dependencies(client: TestClient) -> None:
     body = res.json()
     assert body["status"] == "degraded"
     assert body["checks"]["database"]["ok"] is False
-    assert body["checks"]["redis"]["ok"] is False
+    assert body["checks"]["queue"]["ok"] is False
     ui = client.get("/api/v1/status")
     assert ui.status_code == 200
     assert ui.json()["status"] == "degraded"
@@ -201,7 +201,7 @@ def test_storage_rejects_unsafe_keys(key: str, tmp_path: Path) -> None:
 
 def test_queue_delivers_acks_and_reclaims() -> None:
     redis = fakeredis.FakeRedis()
-    queue = JobQueue(redis, "test:jobs", "workers", visibility_timeout_s=0)
+    queue = RedisJobQueue(redis, "test:jobs", "workers", visibility_timeout_s=0)
     queue.ensure_group()
     queue.ensure_group()  # idempotent
     job_id = uuid.uuid4()

@@ -16,6 +16,14 @@ export interface MicrophoneSessionOptions {
   processing?: CaptureProcessingOptions;
   /** Analyser FFT size for spectrum/waveform visualisation. */
   analyserFftSize?: number;
+  /** Analysis window and hop (samples) for the worker port (see connectAnalysis). */
+  frameSize?: number;
+  hopSize?: number;
+  /**
+   * Shared AudioContext (e.g. the practice transport's) so capture and playback
+   * use one clock. A shared context is NOT closed by release().
+   */
+  context?: AudioContext;
   /** Injection points for tests and non-standard environments. */
   mediaDevices?: Pick<MediaDevices, 'getUserMedia'>;
   createAudioContext?: () => AudioContext;
@@ -163,7 +171,7 @@ export class MicrophoneSession {
         this.stopTracks();
         return;
       }
-      this.ctx = this.options.createAudioContext?.() ?? new AudioContext({ latencyHint: 'interactive' });
+      this.ctx = this.options.context ?? this.options.createAudioContext?.() ?? new AudioContext({ latencyHint: 'interactive' });
       await this.ctx.audioWorklet.addModule(this.options.workletUrl);
       if (this.ctx.state === 'suspended') await this.ctx.resume();
 
@@ -178,7 +186,11 @@ export class MicrophoneSession {
         outputChannelCount: [1],
         channelCount: 1,
         channelCountMode: 'explicit',
-        processorOptions: { blockSize: this.options.blockSize ?? 2048 },
+        processorOptions: {
+          blockSize: this.options.blockSize ?? 2048,
+          frameSize: this.options.frameSize ?? 2048,
+          hopSize: this.options.hopSize ?? 512,
+        },
       };
       this.worklet =
         this.options.createWorkletNode?.(this.ctx, PROCESSOR_NAME, nodeOptions) ??
@@ -240,6 +252,15 @@ export class MicrophoneSession {
     }
   }
 
+  /**
+   * Routes overlapping analysis windows from the worklet to `port` (the other
+   * end typically belongs to the pitch Web Worker). Transfers ownership of `port`.
+   */
+  connectAnalysis(port: MessagePort): void {
+    if (!this.worklet) throw new AudioEngineError('aborted', 'Microphone is not running');
+    this.worklet.port.postMessage({ type: 'connect-analysis', port }, [port]);
+  }
+
   /** Attempts to resume after suspension/interruption (call from a user gesture). */
   async resume(): Promise<void> {
     if (!this.ctx || this._state === 'released' || this._state === 'ended') return;
@@ -276,7 +297,7 @@ export class MicrophoneSession {
     this.stopTracks();
     const ctx = this.ctx;
     this.ctx = null;
-    if (ctx && ctx.state !== 'closed') {
+    if (ctx && ctx !== this.options.context && ctx.state !== 'closed') {
       try {
         await ctx.close();
       } catch {

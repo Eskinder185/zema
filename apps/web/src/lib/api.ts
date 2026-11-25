@@ -10,13 +10,15 @@ import { useProfile } from '../app/store';
  */
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '';
 
-export const api = createApiClient({
-  baseUrl: API_BASE_URL,
-  getHeaders: (): Record<string, string> => {
-    const dev = useProfile.getState().devIdentity;
-    return dev ? { 'X-Zema-Dev-User': dev.subject, 'X-Zema-Dev-Name': dev.displayName } : {};
-  },
-});
+export function authHeaders(): Record<string, string> {
+  const dev = useProfile.getState().devIdentity;
+  return dev ? { 'X-Zema-Dev-User': dev.subject, 'X-Zema-Dev-Name': dev.displayName } : {};
+}
+
+export const api = createApiClient({ baseUrl: API_BASE_URL, getHeaders: authHeaders });
+
+/** Absolute URL for API-relative paths (signed media URLs). */
+export const apiUrl = (path: string) => `${API_BASE_URL}${path}`;
 
 export type ApiStatus = 'checking' | 'online' | 'degraded' | 'offline';
 

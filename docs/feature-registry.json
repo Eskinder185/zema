@@ -241,15 +241,19 @@
     },
     {
       "id": "AUD-LAT-002",
-      "title": "Active latency calibration (click-train loopback)",
+      "title": "Active click-train latency calibration",
       "phase": 2,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "packages/audio-engine/src/latency.ts"
+        "packages/audio-engine/src/latency-calibration.ts",
+        "apps/web/src/features/audio/LatencyCalibration.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts"
+      ],
       "knownLimitations": [
-        "Interface only."
+        "Requires speakers (acoustic loopback); with headphones the browser-reported estimate is used.",
+        "Not exercised with physical hardware in this environment."
       ],
       "dependencies": []
     },
@@ -518,7 +522,7 @@
       "id": "VOICE-001",
       "title": "Voice Discovery flow foundation (environment check live)",
       "phase": 1,
-      "status": "partial",
+      "status": "implemented",
       "sourceFiles": [
         "apps/web/src/pages/VoiceDiscoveryPage.tsx"
       ],
@@ -530,17 +534,21 @@
     },
     {
       "id": "VOICE-002",
-      "title": "Live range test connected to the pitch engine",
+      "title": "Voice Discovery assessment: observed vs comfortable range, matching, stability, provisional types",
       "phase": 2,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "packages/music-engine/src/vocal-range.ts"
+        "packages/music-engine/src/voice-assessment.ts",
+        "apps/web/src/pages/VoiceDiscoveryPage.tsx",
+        "services/api/src/zema_api/routers/practice.py"
       ],
       "tests": [
-        "packages/music-engine/test/music.test.ts"
+        "packages/music-engine/test/phase2.test.ts",
+        "services/api/tests/test_phase2_integration.py",
+        "tests/e2e/singing-good.spec.ts"
       ],
       "knownLimitations": [
-        "Estimator and guardrails exist; UI connection pending."
+        "Comfortable-range margins are heuristic; validate with voice teachers."
       ],
       "dependencies": []
     },
@@ -772,44 +780,57 @@
     },
     {
       "id": "WARM-001",
-      "title": "Daily Warm-up",
+      "title": "Deterministic personalised daily warm-up",
       "phase": 2,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "packages/music-engine/src/exercises.ts",
+        "apps/web/src/pages/WarmupPage.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "packages/music-engine/test/phase2.test.ts"
+      ],
       "knownLimitations": [],
       "dependencies": []
     },
     {
       "id": "STUDIO-001",
-      "title": "Practice Studio",
+      "title": "Singing studio: shared-clock playback, count-in, lyrics, phrase loop/retry/skip, recording, assessments",
       "phase": 2,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "apps/web/src/pages/SongStudioPage.tsx",
+        "packages/audio-engine/src/playback/transport.ts"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts",
+        "tests/e2e/import-journey.spec.ts"
+      ],
+      "knownLimitations": [
+        "Live singing validated only with synthetic tones via Chrome's fake capture device."
+      ],
       "dependencies": []
     },
     {
       "id": "TUNER-001",
-      "title": "Instrument Tuner",
+      "title": "Tuner: chromatic and qenet-aware, confidence-gated",
       "phase": 2,
-      "status": "pending",
+      "status": "partial",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "apps/web/src/pages/TunerPage.tsx"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "tests/e2e/singing-good.spec.ts"
+      ],
+      "knownLimitations": [
+        "Per-string instrument tuning profiles arrive with the instrument academies (Phase 3)."
+      ],
       "dependencies": []
     },
     {
       "id": "LIB-001",
       "title": "Mezmur Library",
-      "phase": 3,
+      "phase": 4,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
@@ -822,20 +843,27 @@
     },
     {
       "id": "IMP-001",
-      "title": "My Audio Imports",
-      "phase": 3,
-      "status": "pending",
+      "title": "Mezmur Import Studio: drag-drop, multi-file, mic recording, progress, cancel/retry, duplicates, link-only items",
+      "phase": 2,
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "apps/web/src/pages/ImportsPage.tsx",
+        "services/api/src/zema_api/routers/library.py",
+        "services/api/src/zema_api/uploads.py"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "services/api/tests/test_phase2_integration.py",
+        "tests/e2e/import-journey.spec.ts"
+      ],
+      "knownLimitations": [
+        "Resumable uploads not implemented (50 MB cap makes them low priority)."
+      ],
       "dependencies": []
     },
     {
       "id": "FAV-001",
       "title": "Favorites",
-      "phase": 3,
+      "phase": 4,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
@@ -847,7 +875,7 @@
     {
       "id": "RHY-001",
       "title": "Rhythm Studio (kebero/tsenatsil onset detection)",
-      "phase": 4,
+      "phase": 3,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
@@ -859,7 +887,7 @@
     {
       "id": "HIST-001",
       "title": "Performance History",
-      "phase": 5,
+      "phase": 4,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
@@ -871,7 +899,7 @@
     {
       "id": "ACH-001",
       "title": "Achievements",
-      "phase": 5,
+      "phase": 4,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
@@ -883,7 +911,7 @@
     {
       "id": "INS-001",
       "title": "Instructor Workspace",
-      "phase": 5,
+      "phase": 4,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
@@ -895,13 +923,288 @@
     {
       "id": "CMS-001",
       "title": "Content Management and publication workflow",
-      "phase": 5,
+      "phase": 4,
       "status": "pending",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
       ],
       "tests": [],
       "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "RT-001",
+      "title": "Off-main-thread real-time pitch tracking (worklet ring buffer → MessageChannel → Web Worker)",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/worklets/frame-processor.ts",
+        "packages/audio-engine/src/workers/pitch-worker.ts",
+        "apps/web/src/features/audio/useLiveTracker.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts",
+        "tests/e2e/singing-good.spec.ts"
+      ],
+      "knownLimitations": [
+        "Validated with synthetic signals and Chrome's fake capture file; no physical-microphone validation yet."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-MPM-001",
+      "title": "McLeod pitch method + benchmark vs YIN (MPM default)",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/dsp/mpm.ts",
+        "packages/audio-engine/bench/pitch.bench-test.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-PITCH-002",
+      "title": "Tracker: decimation, hysteresis voicing, adaptive noise gate, octave mitigation, median smoothing",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/pitch/tracker.ts",
+        "packages/audio-engine/src/dsp/decimate.ts",
+        "packages/audio-engine/src/dsp/noise-floor.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts"
+      ],
+      "knownLimitations": [
+        "Smoothing adds ~12–20 cents median lag error on fast vibrato/sweeps (synthetic benchmark).",
+        "At 0 dB SNR the tracker refuses to voice (by design: no fabricated pitch)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AUD-ONSET-001",
+      "title": "Spectral-flux + energy onset detection",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/dsp/onset.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts"
+      ],
+      "knownLimitations": [
+        "Validated on synthetic percussive hits only; instrument validation is Phase 3."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "EX-001",
+      "title": "Exercise engine: 20 original technique exercises, learn/listen/imitate/assess modes, personalised tonic",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/exercises.ts",
+        "apps/web/src/features/practice/ExercisePlayer.tsx"
+      ],
+      "tests": [
+        "packages/music-engine/test/phase2.test.ts",
+        "tests/e2e/singing-good.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "SCORE-001",
+      "title": "Confidence-aware vocal scoring (DTW pitch, separate timing, tolerance profiles, insufficient evidence)",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/vocal-score.ts",
+        "packages/music-engine/src/dtw.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/phase2.test.ts",
+        "tests/e2e/singing-good.spec.ts",
+        "tests/e2e/singing-flat.spec.ts",
+        "tests/e2e/singing-silence.spec.ts"
+      ],
+      "knownLimitations": [
+        "Hum detection for lyric assessments is a spectral heuristic, not pronunciation recognition.",
+        "Scores are computed client-side (open, deterministic code); server re-scoring planned with performance uploads."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "COACH-001",
+      "title": "Evidence-based coaching and compatible progress comparison",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/coaching.ts",
+        "apps/web/src/features/practice/ResultPanel.tsx",
+        "apps/web/src/features/practice/history.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/phase2.test.ts",
+        "tests/e2e/singing-good.spec.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "LEAK-001",
+      "title": "Reference-leakage detection and listen-then-sing assessment",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/leakage.ts",
+        "apps/web/src/features/practice/usePracticeRun.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts",
+        "packages/music-engine/test/phase2.test.ts"
+      ],
+      "knownLimitations": [
+        "Heuristic detection (contour coincidence); not validated with real speaker leakage."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "ADAPT-001",
+      "title": "Song adaptation: transposition (manual/suggested), octave, speed with preserved pitch, liturgical lock",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/playback/wsola.ts",
+        "packages/audio-engine/src/workers/render-worker.ts",
+        "packages/music-engine/src/melody.ts"
+      ],
+      "tests": [
+        "packages/audio-engine/test/engine.test.ts",
+        "packages/music-engine/test/phase2.test.ts"
+      ],
+      "knownLimitations": [
+        "WSOLA artefacts grow beyond ±6 semitones / speed outside 0.5–1.25."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PIPE-001",
+      "title": "Durable reference-analysis pipeline (decode, derivative, quality, texture, pYIN, phrases, rhythm, artifacts)",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/py/zema_audio/pipeline.py",
+        "services/worker/src/zema_worker/reference.py"
+      ],
+      "tests": [
+        "packages/audio-engine/tests/test_pipeline.py",
+        "services/api/tests/test_phase2_integration.py"
+      ],
+      "knownLimitations": [
+        "Texture classification is heuristic.",
+        "No vocal separation provider (see SEP-001)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "SEP-001",
+      "title": "Optional vocal separation provider",
+      "phase": 2,
+      "status": "blocked",
+      "sourceFiles": [
+        "packages/audio-engine/py/zema_audio/pipeline.py"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "No licensed separation model is bundled; reports say 'not available' and recommend a solo-vocal import."
+      ],
+      "dependencies": [
+        "A separation model with a compatible licence"
+      ]
+    },
+    {
+      "id": "GPU-001",
+      "title": "Optional NVIDIA GPU worker configuration",
+      "phase": 2,
+      "status": "partial",
+      "sourceFiles": [
+        "services/api/src/zema_api/config.py"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Setting exists (ZEMA_WORKER_DEVICE); no GPU-accelerated provider ships, so CPU is always used."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "EDIT-001",
+      "title": "Reference melody editor: continuous edits, regions, ornaments, flexible timing, lyrics, undo/redo, versions, approval",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/pages/MelodyEditorPage.tsx",
+        "packages/music-engine/src/melody.ts",
+        "services/api/src/zema_api/routers/analyses.py"
+      ],
+      "tests": [
+        "packages/music-engine/test/phase2.test.ts",
+        "services/api/tests/test_phase2_integration.py",
+        "tests/e2e/import-journey.spec.ts"
+      ],
+      "knownLimitations": [
+        "Approval is personal; authoritative public approval requires the Phase-4 review workflow."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "QUEUE-002",
+      "title": "PostgreSQL SKIP LOCKED queue, process isolation, timeouts, backoff, dead-letter, stale recovery, cancellation",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/jobs/queue.py",
+        "services/worker/src/zema_worker/worker.py",
+        "services/api/src/zema_api/jobs/context.py"
+      ],
+      "tests": [
+        "services/api/tests/test_phase2_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "MEDIA-001",
+      "title": "Short-lived HMAC-signed media URLs with Range streaming",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/media_tokens.py",
+        "services/api/src/zema_api/routers/media.py"
+      ],
+      "tests": [
+        "services/api/tests/test_phase2_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "BENCH-001",
+      "title": "Reproducible audio benchmark harness (browser + reference pipeline)",
+      "phase": 2,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/bench/pitch.bench-test.ts",
+        "packages/audio-engine/py/zema_audio/benchmark.py"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Synthetic only; no recorded-reference or live-user benchmark yet."
+      ],
       "dependencies": []
     }
   ]

@@ -3,6 +3,7 @@ import { Card, CardHeader } from '@zema/ui';
 import { routeById } from '../app/routes';
 import { usePreferences } from '../app/store';
 import { CapabilityPanel } from '../features/audio/CapabilityPanel';
+import { LatencyCalibration } from '../features/audio/LatencyCalibration';
 import { MicrophonePanel } from '../features/audio/MicrophonePanel';
 import { QualityCheck } from '../features/audio/QualityCheck';
 import { TestRecording } from '../features/audio/TestRecording';
@@ -32,6 +33,10 @@ export default function AudioSetupPage() {
           <Card aria-labelledby="support-heading">
             <CardHeader id="support-heading" title={t('audio.support')} />
             <CapabilityPanel refreshKey={mic.state} />
+          </Card>
+          <Card aria-labelledby="latency-heading">
+            <CardHeader id="latency-heading" title={t('latency.title')} />
+            <LatencyCalibration mic={mic} />
           </Card>
           <Card aria-labelledby="rec-heading">
             <CardHeader id="rec-heading" title={t('audio.recording.title')} />

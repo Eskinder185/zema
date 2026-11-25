@@ -1,11 +1,14 @@
+import { mergeTranslations } from '../merge';
 import type { TranslationShape } from '../types';
 import type { en } from './en';
+import phase2Am from './phase2.am.json';
+import type phase2En from './phase2.en.json';
 
 /**
  * Amharic strings. Machine-assisted draft — requires review by a fluent
  * Amharic speaker before release (tracked as I18N-002 in the feature registry).
  */
-export const am: TranslationShape<typeof en> = {
+const base = {
   app: {
     name: 'ዜማ',
     nativeName: 'ZEMA',
@@ -438,3 +441,8 @@ export const am: TranslationShape<typeof en> = {
     home: 'ወደ መነሻ ይመለሱ',
   },
 };
+
+/** Compile-time parity: the Amharic Phase-2 tree must have exactly the English keys. */
+const phase2: TranslationShape<typeof phase2En> = phase2Am;
+
+export const am: TranslationShape<typeof en> = mergeTranslations(base, phase2);

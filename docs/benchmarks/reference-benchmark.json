@@ -1,0 +1,672 @@
+{
+  "generated_at": "2026-11-25T23:42:19.798988+00:00",
+  "algorithm": "zema.pyin@1.0.0 via zema.reference-pipeline@1.0.0",
+  "conditions": {
+    "python": "3.13.18",
+    "machine": "Windows 11 AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "analysis_sr": 16000,
+    "hop": 160,
+    "note": "Synthetic signals. Not a measure of real-world singing accuracy."
+  },
+  "summary": {
+    "harmonic tone": {
+      "cases": 21,
+      "median_of_median_cents": 0.63,
+      "worst_median_cents": 0.66,
+      "mean_voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    "noise SNR 0 dB": {
+      "cases": 3,
+      "median_of_median_cents": 9.39,
+      "worst_median_cents": 9.39,
+      "mean_voiced_ratio": 0.93,
+      "octave_errors": 0
+    },
+    "noise SNR 10 dB": {
+      "cases": 3,
+      "median_of_median_cents": 0.63,
+      "worst_median_cents": 0.63,
+      "mean_voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    "noise SNR 20 dB": {
+      "cases": 3,
+      "median_of_median_cents": 0.63,
+      "worst_median_cents": 0.63,
+      "mean_voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    "pure tone": {
+      "cases": 21,
+      "median_of_median_cents": 0.63,
+      "worst_median_cents": 10.69,
+      "mean_voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    "silence": {
+      "cases": 3,
+      "median_of_median_cents": null,
+      "worst_median_cents": null,
+      "mean_voiced_ratio": 0.0,
+      "octave_errors": 0
+    },
+    "vibrato \u00b140c": {
+      "cases": 21,
+      "median_of_median_cents": 20.63,
+      "worst_median_cents": 20.67,
+      "mean_voiced_ratio": 1.0,
+      "octave_errors": 0
+    }
+  },
+  "throughput": {
+    "audio_seconds": 60.2,
+    "analysis_seconds": 2.44,
+    "realtime_factor": 24.7,
+    "phrases": 1,
+    "reliable": true
+  },
+  "cases": [
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 82.41,
+      "median_cents": 10.47205013160165,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 82.41,
+      "median_cents": 0.630112490692954,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 82.41,
+      "median_cents": 20.673567042016703,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 130.81,
+      "median_cents": 10.687071088453099,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 130.81,
+      "median_cents": 0.6616096878270802,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 130.81,
+      "median_cents": 20.654809815721368,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 196.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 196.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 196.0,
+      "median_cents": 20.633691771251865,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 261.63,
+      "median_cents": 0.5954373400287286,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 261.63,
+      "median_cents": 0.5954373400287286,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 261.63,
+      "median_cents": 20.588637467923178,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 392.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 392.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 392.0,
+      "median_cents": 20.633691771251865,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 587.33,
+      "median_cents": 0.6483581220996252,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 587.33,
+      "median_cents": 0.6483581220996252,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 587.33,
+      "median_cents": 20.627962933844056,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 22050,
+      "f0": 880.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 22050,
+      "f0": 880.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 22050,
+      "f0": 880.0,
+      "median_cents": 20.631708093362935,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 20 dB",
+      "sample_rate": 22050,
+      "f0": 220.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 10 dB",
+      "sample_rate": 22050,
+      "f0": 220.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 0 dB",
+      "sample_rate": 22050,
+      "f0": 220.0,
+      "median_cents": 9.389820508977733,
+      "voiced_ratio": 0.8159203980099502,
+      "octave_errors": 0
+    },
+    {
+      "category": "silence",
+      "sample_rate": 22050,
+      "f0": null,
+      "median_cents": null,
+      "voiced_ratio": 0.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 82.41,
+      "median_cents": 10.47205013160165,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 82.41,
+      "median_cents": 0.630112490692954,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 82.41,
+      "median_cents": 20.673567042016703,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 130.81,
+      "median_cents": 10.687071088453099,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 130.81,
+      "median_cents": 0.6616096878270802,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 130.81,
+      "median_cents": 20.654809815721368,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 196.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 196.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 196.0,
+      "median_cents": 20.633691771251865,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 261.63,
+      "median_cents": 0.5954373400287286,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 261.63,
+      "median_cents": 0.5954373400287286,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 261.63,
+      "median_cents": 20.588637467923178,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 392.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 392.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 392.0,
+      "median_cents": 20.633691771251865,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 587.33,
+      "median_cents": 0.6483581220996252,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 587.33,
+      "median_cents": 0.6483581220996252,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 587.33,
+      "median_cents": 20.627962933844056,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 44100,
+      "f0": 880.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 44100,
+      "f0": 880.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 44100,
+      "f0": 880.0,
+      "median_cents": 20.631708093362935,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 20 dB",
+      "sample_rate": 44100,
+      "f0": 220.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 10 dB",
+      "sample_rate": 44100,
+      "f0": 220.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 0 dB",
+      "sample_rate": 44100,
+      "f0": 220.0,
+      "median_cents": 9.389820508977733,
+      "voiced_ratio": 0.9751243781094527,
+      "octave_errors": 0
+    },
+    {
+      "category": "silence",
+      "sample_rate": 44100,
+      "f0": null,
+      "median_cents": null,
+      "voiced_ratio": 0.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 82.41,
+      "median_cents": 10.47205013160165,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 82.41,
+      "median_cents": 0.630112490692954,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 82.41,
+      "median_cents": 20.673567042016703,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 130.81,
+      "median_cents": 10.687071088453099,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 130.81,
+      "median_cents": 0.6616096878270802,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 130.81,
+      "median_cents": 20.654809815721368,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 196.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 196.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 196.0,
+      "median_cents": 20.633691771251865,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 261.63,
+      "median_cents": 0.5954373400287286,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 261.63,
+      "median_cents": 0.5954373400287286,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 261.63,
+      "median_cents": 20.588637467923178,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 392.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 392.0,
+      "median_cents": 0.6181874906128394,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 392.0,
+      "median_cents": 20.633691771251865,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 587.33,
+      "median_cents": 0.6483581220996252,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 587.33,
+      "median_cents": 0.6483581220996252,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 587.33,
+      "median_cents": 20.627962933844056,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "pure tone",
+      "sample_rate": 48000,
+      "f0": 880.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "harmonic tone",
+      "sample_rate": 48000,
+      "f0": 880.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "vibrato \u00b140c",
+      "sample_rate": 48000,
+      "f0": 880.0,
+      "median_cents": 20.631708093362935,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 20 dB",
+      "sample_rate": 48000,
+      "f0": 220.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 10 dB",
+      "sample_rate": 48000,
+      "f0": 220.0,
+      "median_cents": 0.6294252201914873,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "noise SNR 0 dB",
+      "sample_rate": 48000,
+      "f0": 220.0,
+      "median_cents": 9.389820508977733,
+      "voiced_ratio": 1.0,
+      "octave_errors": 0
+    },
+    {
+      "category": "silence",
+      "sample_rate": 48000,
+      "f0": null,
+      "median_cents": null,
+      "voiced_ratio": 0.0,
+      "octave_errors": 0
+    }
+  ]
+}

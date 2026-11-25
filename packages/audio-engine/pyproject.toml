@@ -8,6 +8,7 @@ dependencies = [
   "scipy>=1.18,<2",
   "librosa>=1.0,<2",
   "soundfile>=0.14,<1",
+  "av>=19,<20",
 ]
 
 [build-system]

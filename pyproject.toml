@@ -38,8 +38,11 @@ ignore = ["S101", "RUF012", "B008"]
 known-first-party = ["zema_api", "zema_worker", "zema_audio"]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["S105", "S106", "S311"]
+"**/tests/**" = ["S105", "S106", "S311", "E501", "PT018", "RUF043", "S608"]
 "**/migrations/**" = ["E501"]
+# Long SQL statements / registry descriptions read better unwrapped.
+"services/worker/src/zema_worker/*.py" = ["E501"]
+"services/api/src/zema_api/seed.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.13"

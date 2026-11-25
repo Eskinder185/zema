@@ -20,12 +20,21 @@ const pendingRoutes: RouteObject[] = APP_ROUTES.filter((r) => r.pendingId).map((
 export const routes: RouteObject[] = [
   {
     element: <AppShell />,
+    HydrateFallback: () => <p className="p-6 text-muted">…</p>,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'onboarding', ...page(() => import('../features/onboarding/OnboardingPage')) },
       { path: 'pathways', ...page(() => import('../pages/PathwaysPage')) },
       { path: 'academies/:academyId', ...page(() => import('../pages/AcademyPage')) },
       { path: 'voice-discovery', ...page(() => import('../pages/VoiceDiscoveryPage')) },
+      { path: 'warm-up', ...page(() => import('../pages/WarmupPage')) },
+      { path: 'studio', ...page(() => import('../pages/StudioPage')) },
+      { path: 'studio/exercise/:exerciseId', lazy: async () => ({ Component: (await import('../pages/StudioPage')).ExercisePage }) },
+      { path: 'studio/song/:itemId', ...page(() => import('../pages/SongStudioPage')) },
+      { path: 'tuner', ...page(() => import('../pages/TunerPage')) },
+      { path: 'imports', ...page(() => import('../pages/ImportsPage')) },
+      { path: 'imports/:itemId', ...page(() => import('../pages/ImportDetailPage')) },
+      { path: 'imports/:itemId/editor', ...page(() => import('../pages/MelodyEditorPage')) },
       { path: 'account', ...page(() => import('../pages/AccountPage')) },
       { path: 'settings', ...page(() => import('../pages/SettingsPage')) },
       { path: 'settings/audio', ...page(() => import('../pages/AudioSetupPage')) },

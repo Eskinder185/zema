@@ -1,5 +1,6 @@
 """Runtime configuration. All settings come from ZEMA_* environment variables (see .env.example)."""
 
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -9,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["development", "test", "staging", "production"]
 NON_PRODUCTION: frozenset[str] = frozenset({"development", "test"})
+_DEV_SIGNING_KEY = secrets.token_bytes(32)
 
 
 class Settings(BaseSettings):
@@ -40,7 +42,22 @@ class Settings(BaseSettings):
     s3_access_key_id: SecretStr | None = None
     s3_secret_access_key: SecretStr | None = None
 
+    # Uploads ------------------------------------------------------------
+    max_upload_mb: int = 50
+    max_audio_duration_s: int = 900
+    #: HMAC key for short-lived signed media URLs. Required outside development/test.
+    media_signing_key: SecretStr | None = None
+    media_url_ttl_s: int = 900
+
     # Jobs ---------------------------------------------------------------
+    #: "postgres" (SKIP LOCKED polling; no extra service) or "redis" (Streams consumer group).
+    queue_backend: Literal["postgres", "redis"] = "postgres"
+    #: Run each job in a separate process with a timeout (recommended; disable only in tests).
+    job_isolation: bool = True
+    job_timeout_s: int = 900
+    worker_concurrency: int = 1
+    #: Device for optional neural providers (none ship by default): cpu | cuda.
+    worker_device: Literal["cpu", "cuda"] = "cpu"
     job_stream: str = "zema:jobs"
     job_group: str = "zema-workers"
     job_max_attempts: int = 3
@@ -57,6 +74,10 @@ class Settings(BaseSettings):
                 raise ValueError("Wildcard CORS origins are not allowed in production")
             if "zema:zema@" in self.database_url:
                 raise ValueError("Default development database credentials are not allowed in production")
+        if self.env not in NON_PRODUCTION and self.media_signing_key is None:
+            raise ValueError("ZEMA_MEDIA_SIGNING_KEY is required in staging and production")
+        if self.queue_backend == "redis" and not self.redis_url:
+            raise ValueError("ZEMA_REDIS_URL is required when ZEMA_QUEUE_BACKEND=redis")
         if self.storage_backend == "s3" and not self.s3_bucket:
             raise ValueError("ZEMA_S3_BUCKET is required when ZEMA_STORAGE_BACKEND=s3")
         return self
@@ -68,6 +89,12 @@ class Settings(BaseSettings):
     @property
     def supabase_issuer(self) -> str | None:
         return f"{self.supabase_url.rstrip('/')}/auth/v1" if self.supabase_url else None
+
+    def signing_key(self) -> bytes:
+        if self.media_signing_key is not None:
+            return self.media_signing_key.get_secret_value().encode()
+        # Development/test only (enforced by the validator): stable per process.
+        return _DEV_SIGNING_KEY
 
     def resolved_content_dir(self) -> Path:
         if self.content_dir:

@@ -18,7 +18,7 @@ export interface FrameAnalyzer<TOut> {
   reset(): void;
 }
 
-export type PitchTracker = FrameAnalyzer<PitchEstimate>;
+export type PitchTrackerContract = FrameAnalyzer<PitchEstimate>;
 /** Phase 4: spectral-flux / complex-domain onset detection for kebero & tsenatsil. */
 export type OnsetDetector = FrameAnalyzer<OnsetEvent>;
 /** Phase 4: tempo + beat-phase tracking. */

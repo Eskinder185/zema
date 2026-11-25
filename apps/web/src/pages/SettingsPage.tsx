@@ -75,6 +75,26 @@ export default function SettingsPage() {
           </div>
         </Card>
 
+        <Card aria-labelledby="practice-prefs">
+          <CardHeader id="practice-prefs" title={t('settings.practice')} />
+          <div className="space-y-3 text-sm">
+            <label className="block">
+              {t('settings.tolerance')}
+              <select className="field-select mt-1" value={prefs.toleranceProfile} onChange={(e) => prefs.set({ toleranceProfile: e.target.value as typeof prefs.toleranceProfile })}>
+                {(['beginner', 'intermediate', 'advanced'] as const).map((p) => <option key={p} value={p}>{t(`practice.profile.${p}`)}</option>)}
+              </select>
+            </label>
+            <label className="block">
+              {t('settings.detailMode')}
+              <select className="field-select mt-1" value={prefs.detailMode} onChange={(e) => prefs.set({ detailMode: e.target.value as typeof prefs.detailMode })}>
+                <option value="basic">{t('settings.basic')}</option>
+                <option value="advanced">{t('settings.advanced')}</option>
+              </select>
+            </label>
+            <Toggle label={t('studio.headphones')} hint={t('studio.headphonesHint')} checked={prefs.headphones} onCheckedChange={(v) => prefs.set({ headphones: v })} />
+          </div>
+        </Card>
+
         <Card aria-labelledby="audio">
           <CardHeader id="audio" title={t('settings.audio')} />
           <Link to="/settings/audio" className={buttonClasses('secondary')}>

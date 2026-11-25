@@ -49,6 +49,10 @@ class LocalStorage:
             raise StorageError("Key escapes storage root")
         return path
 
+    def path_for(self, key: str) -> Path:
+        """Validated filesystem path for streaming responses (confined to the root)."""
+        return self._path(key)
+
     def put(self, key: str, data: bytes, content_type: str) -> StoredObject:
         path = self._path(key)
         path.parent.mkdir(parents=True, exist_ok=True)

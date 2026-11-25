@@ -78,6 +78,98 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analyses/{analysis_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Analysis */
+        get: operations["get_analysis_api_v1_analyses__analysis_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{analysis_id}/melody": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Melody
+         * @description Extracted base melody (`zema.reference-melody/1`); versions' operations are applied client-side.
+         */
+        get: operations["get_melody_api_v1_analyses__analysis_id__melody_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{analysis_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Versions */
+        get: operations["list_versions_api_v1_analyses__analysis_id__versions_get"];
+        put?: never;
+        /** Create Version */
+        post: operations["create_version_api_v1_analyses__analysis_id__versions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{analysis_id}/versions/{version}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve Version
+         * @description Personal approval for practice. Public/authoritative approval needs the review workflow (Phase 4).
+         */
+        post: operations["approve_version_api_v1_analyses__analysis_id__versions__version__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analyses/{analysis_id}/waveform": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Waveform */
+        get: operations["get_waveform_api_v1_analyses__analysis_id__waveform_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs": {
         parameters: {
             query?: never;
@@ -106,6 +198,100 @@ export interface paths {
         get: operations["get_job_api_v1_jobs__job_id__get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Job */
+        post: operations["cancel_job_api_v1_jobs__job_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_library_items_get"];
+        put?: never;
+        /**
+         * Create Link Item
+         * @description Link-only item (e.g. a YouTube URL for attribution). Never downloaded, never analysed.
+         */
+        post: operations["create_link_item_api_v1_library_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["get_item_api_v1_library_items__item_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Item
+         * @description Deletes the item and removes its stored audio and playback derivative from storage.
+         */
+        delete: operations["delete_item_api_v1_library_items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Patch Item */
+        patch: operations["patch_item_api_v1_library_items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/library/items/{item_id}/reanalyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reanalyze */
+        post: operations["reanalyze_api_v1_library_items__item_id__reanalyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload */
+        post: operations["upload_api_v1_library_uploads_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -147,6 +333,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/vocal-profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Vocal Profiles */
+        get: operations["list_vocal_profiles_api_v1_me_vocal_profiles_get"];
+        put?: never;
+        /** Create Vocal Profile */
+        post: operations["create_vocal_profile_api_v1_me_vocal_profiles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{asset_id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Media Content */
+        get: operations["media_content_api_v1_media__asset_id__content_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{asset_id}/url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Media Url
+         * @description Issues a short-lived signed URL (HTML audio elements cannot send auth headers).
+         */
+        get: operations["media_url_api_v1_media__asset_id__url_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meta": {
         parameters: {
             query?: never;
@@ -158,6 +399,30 @@ export interface paths {
         get: operations["meta_api_v1_meta_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/practice/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sessions */
+        get: operations["list_sessions_api_v1_practice_sessions_get"];
+        put?: never;
+        /**
+         * Create Session
+         * @description Stores a practice session and its (client-computed, deterministic, versioned) score.
+         *
+         *     Scores come from the open scoring code in @zema/music-engine; a learner can only
+         *     affect their own history. Server-side re-scoring is planned with performance uploads.
+         */
+        post: operations["create_session_api_v1_practice_sessions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -215,6 +480,46 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** AnalysisRead */
+        AnalysisRead: {
+            /** Config Hash */
+            config_hash: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Frame Count */
+            frame_count: number;
+            /** Hop Length */
+            hop_length: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Media Asset Id
+             * Format: uuid
+             */
+            media_asset_id: string;
+            /** Reliable */
+            reliable: boolean;
+            /** Report */
+            report: {
+                [key: string]: unknown;
+            };
+            /** Sample Rate */
+            sample_rate: number;
+            /** Summary */
+            summary: {
+                [key: string]: unknown;
+            };
+            /** Superseded By Id */
+            superseded_by_id: string | null;
+            /** Verification Status */
+            verification_status: string;
+        };
         /** AuthMeta */
         AuthMeta: {
             /** Dev Enabled */
@@ -222,12 +527,32 @@ export interface components {
             /** Supabase Configured */
             supabase_configured: boolean;
         };
+        /** Body_upload_api_v1_library_uploads_post */
+        Body_upload_api_v1_library_uploads_post: {
+            /** File */
+            file: string;
+            /**
+             * Metadata
+             * @default {}
+             */
+            metadata: string;
+        };
         /** CheckResult */
         CheckResult: {
             /** Detail */
             detail?: string | null;
             /** Ok */
             ok: boolean;
+        };
+        /** DuplicateUpload */
+        DuplicateUpload: {
+            /** Detail */
+            detail: string;
+            /**
+             * Existing Item Id
+             * Format: uuid
+             */
+            existing_item_id: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -269,6 +594,8 @@ export interface components {
         JobRead: {
             /** Attempts */
             attempts: number;
+            /** Cancel Requested */
+            cancel_requested: boolean;
             /** Error */
             error: string | null;
             /** Finished At */
@@ -280,6 +607,8 @@ export interface components {
             id: string;
             /** Max Attempts */
             max_attempts: number;
+            /** Progress */
+            progress: number;
             /**
              * Queued At
              * Format: date-time
@@ -289,6 +618,8 @@ export interface components {
             result: {
                 [key: string]: unknown;
             } | null;
+            /** Stage */
+            stage: string | null;
             /** Started At */
             started_at: string | null;
             /**
@@ -298,6 +629,155 @@ export interface components {
             status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
             /** Type */
             type: string;
+        };
+        /** LibraryItemMeta */
+        LibraryItemMeta: {
+            /**
+             * Adaptation Allowed
+             * @default true
+             */
+            adaptation_allowed: boolean;
+            /** Alt Titles */
+            alt_titles?: string[];
+            /** Category */
+            category?: string | null;
+            /**
+             * Context
+             * @default unspecified
+             * @enum {string}
+             */
+            context: "devotional-mezmur" | "liturgical-zema" | "other" | "unspecified";
+            /** Difficulty */
+            difficulty?: number | null;
+            /** External Url */
+            external_url?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Lyrics */
+            lyrics?: {
+                [key: string]: string;
+            };
+            /** Performer */
+            performer?: string | null;
+            /**
+             * Rights Status
+             * @default unknown
+             * @enum {string}
+             */
+            rights_status: "own-recording" | "permission-granted" | "public-domain" | "personal-use-only" | "unknown";
+            /** Source Attribution */
+            source_attribution?: string | null;
+            /** Teacher Notes */
+            teacher_notes?: string | null;
+            /** Title Am */
+            title_am?: string | null;
+            /** Title En */
+            title_en?: string | null;
+            /** Transliteration */
+            transliteration?: string | null;
+        };
+        /** LibraryItemPatch */
+        LibraryItemPatch: {
+            /** Adaptation Allowed */
+            adaptation_allowed?: boolean | null;
+            /** Alt Titles */
+            alt_titles?: string[] | null;
+            /** Category */
+            category?: string | null;
+            /** Context */
+            context?: ("devotional-mezmur" | "liturgical-zema" | "other" | "unspecified") | null;
+            /** Difficulty */
+            difficulty?: number | null;
+            /** External Url */
+            external_url?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Lyrics */
+            lyrics?: {
+                [key: string]: string;
+            } | null;
+            /** Performer */
+            performer?: string | null;
+            /** Rights Status */
+            rights_status?: ("own-recording" | "permission-granted" | "public-domain" | "personal-use-only" | "unknown") | null;
+            /** Source Attribution */
+            source_attribution?: string | null;
+            /** Teacher Notes */
+            teacher_notes?: string | null;
+            /** Title Am */
+            title_am?: string | null;
+            /** Title En */
+            title_en?: string | null;
+            /** Transliteration */
+            transliteration?: string | null;
+        };
+        /** LibraryItemRead */
+        LibraryItemRead: {
+            /** Adaptation Allowed */
+            adaptation_allowed: boolean;
+            /** Alt Titles */
+            alt_titles: string[];
+            /** Category */
+            category: string | null;
+            /** Context */
+            context: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Difficulty */
+            difficulty: number | null;
+            /** Duration S */
+            duration_s?: number | null;
+            /** External Url */
+            external_url: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Language */
+            language: string | null;
+            /** Latest Analysis Id */
+            latest_analysis_id: string | null;
+            /** Latest Job Id */
+            latest_job_id: string | null;
+            /** Lyrics */
+            lyrics: {
+                [key: string]: string;
+            };
+            /** Media Asset Id */
+            media_asset_id: string | null;
+            /** Original Filename */
+            original_filename?: string | null;
+            /** Performer */
+            performer: string | null;
+            /** Playback Asset Id */
+            playback_asset_id: string | null;
+            /** Processing Status */
+            processing_status: string;
+            /** Rights Status */
+            rights_status: string;
+            /** Size Bytes */
+            size_bytes?: number | null;
+            /** Source Attribution */
+            source_attribution: string | null;
+            /** Teacher Notes */
+            teacher_notes: string | null;
+            /** Title Am */
+            title_am: string | null;
+            /** Title En */
+            title_en: string | null;
+            /** Transliteration */
+            transliteration: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Visibility */
+            visibility: string;
         };
         /** MeResponse */
         MeResponse: {
@@ -320,6 +800,68 @@ export interface components {
             /** Roles */
             roles: string[];
         };
+        /** MediaUrl */
+        MediaUrl: {
+            /** Content Type */
+            content_type: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
+        };
+        /** MelodyVersionCreate */
+        MelodyVersionCreate: {
+            /** Label */
+            label?: string | null;
+            /** Operations */
+            operations: {
+                [key: string]: unknown;
+            }[];
+            /** Parent Version */
+            parent_version?: number | null;
+            /** Variant Label */
+            variant_label?: string | null;
+        };
+        /** MelodyVersionRead */
+        MelodyVersionRead: {
+            /** Approved At */
+            approved_at: string | null;
+            /**
+             * Contour Id
+             * Format: uuid
+             */
+            contour_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string | null;
+            /** Operations */
+            operations: {
+                [key: string]: unknown;
+            }[];
+            /** Parent Version */
+            parent_version: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "approved";
+            /** Variant Label */
+            variant_label: string | null;
+            /** Version */
+            version: number;
+        };
         /** MetaResponse */
         MetaResponse: {
             auth: components["schemas"]["AuthMeta"];
@@ -333,6 +875,94 @@ export interface components {
             storage_backend: string;
             /** Version */
             version: string;
+        };
+        /** PracticeSessionCreate */
+        PracticeSessionCreate: {
+            /** Academy Id */
+            academy_id?: string | null;
+            /** Client Sample Rate */
+            client_sample_rate?: number | null;
+            /** Config Hash */
+            config_hash?: string | null;
+            /**
+             * Ended At
+             * Format: date-time
+             */
+            ended_at: string;
+            /** Exercise Key */
+            exercise_key?: string | null;
+            /** Input Device Label */
+            input_device_label?: string | null;
+            /** Latency Ms */
+            latency_ms?: number | null;
+            /** Latency Source */
+            latency_source?: string | null;
+            /** Library Item Id */
+            library_item_id?: string | null;
+            /** Melody Version Id */
+            melody_version_id?: string | null;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "guided" | "assessment" | "exercise" | "warmup" | "voice-discovery";
+            /** Reference Contour Id */
+            reference_contour_id?: string | null;
+            score?: components["schemas"]["ScorePayload"] | null;
+            /**
+             * Speed
+             * @default 1
+             */
+            speed: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /**
+             * Transposition Semitones
+             * @default 0
+             */
+            transposition_semitones: number;
+        };
+        /** PracticeSessionRead */
+        PracticeSessionRead: {
+            /** Algorithm */
+            algorithm: string | null;
+            /** Config Hash */
+            config_hash: string | null;
+            /** Coverage */
+            coverage: number | null;
+            /** Dimensions */
+            dimensions: {
+                [key: string]: unknown;
+            };
+            /** Ended At */
+            ended_at: string | null;
+            /** Exercise Key */
+            exercise_key: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Library Item Id */
+            library_item_id: string | null;
+            /** Mode */
+            mode: string | null;
+            /** Overall */
+            overall: number | null;
+            /** Speed */
+            speed: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Status */
+            status: string | null;
+            /** Transposition Semitones */
+            transposition_semitones: number;
         };
         /** PreferencesRead */
         PreferencesRead: {
@@ -383,6 +1013,32 @@ export interface components {
              */
             status: "ok" | "degraded";
         };
+        /** ScorePayload */
+        ScorePayload: {
+            /** Algorithm Key */
+            algorithm_key: string;
+            /** Algorithm Version */
+            algorithm_version: string;
+            /** Coverage */
+            coverage: number;
+            /** Dimensions */
+            dimensions?: {
+                [key: string]: number | null;
+            };
+            /** Findings */
+            findings?: {
+                [key: string]: unknown;
+            }[];
+            /** Overall */
+            overall?: number | null;
+            /** Reasons */
+            reasons?: string[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "scored" | "insufficient-evidence";
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -395,6 +1051,78 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VocalProfileCreate */
+        VocalProfileCreate: {
+            /** Candidates */
+            candidates?: {
+                [key: string]: unknown;
+            }[];
+            /** Comfortable High Midi */
+            comfortable_high_midi?: number | null;
+            /** Comfortable Low Midi */
+            comfortable_low_midi?: number | null;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "insufficient" | "low" | "moderate";
+            /** Details */
+            details?: {
+                [key: string]: unknown;
+            };
+            /** Matching Error Cents */
+            matching_error_cents?: number | null;
+            /** Observed High Midi */
+            observed_high_midi?: number | null;
+            /** Observed Low Midi */
+            observed_low_midi?: number | null;
+            /** Speaking Midi */
+            speaking_midi?: number | null;
+            /** Stability Cents */
+            stability_cents?: number | null;
+            /**
+             * Voiced Sample Count
+             * @default 0
+             */
+            voiced_sample_count: number;
+        };
+        /** VocalProfileRead */
+        VocalProfileRead: {
+            /** Candidates */
+            candidates: {
+                [key: string]: unknown;
+            }[];
+            /** Comfortable High Midi */
+            comfortable_high_midi: number | null;
+            /** Comfortable Low Midi */
+            comfortable_low_midi: number | null;
+            /** Confidence */
+            confidence: string;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /** Highest Midi */
+            highest_midi: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lowest Midi */
+            lowest_midi: number | null;
+            /** Matching Error Cents */
+            matching_error_cents: number | null;
+            /**
+             * Measured At
+             * Format: date-time
+             */
+            measured_at: string;
+            /** Speaking Midi */
+            speaking_midi: number | null;
+            /** Stability Cents */
+            stability_cents: number | null;
         };
     };
     responses: never;
@@ -496,6 +1224,217 @@ export interface operations {
             };
         };
     };
+    get_analysis_api_v1_analyses__analysis_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                analysis_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_melody_api_v1_analyses__analysis_id__melody_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                analysis_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_versions_api_v1_analyses__analysis_id__versions_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                analysis_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MelodyVersionRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_version_api_v1_analyses__analysis_id__versions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                analysis_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MelodyVersionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MelodyVersionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_version_api_v1_analyses__analysis_id__versions__version__approve_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                analysis_id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MelodyVersionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_waveform_api_v1_analyses__analysis_id__waveform_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                analysis_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_job_api_v1_jobs_post: {
         parameters: {
             query?: never;
@@ -556,6 +1495,313 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["JobRead"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_job_api_v1_jobs__job_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_library_items_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItemRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_link_item_api_v1_library_items_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LibraryItemMeta"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItemRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_item_api_v1_library_items__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItemRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_library_items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_item_api_v1_library_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LibraryItemPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItemRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reanalyze_api_v1_library_items__item_id__reanalyze_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItemRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_api_v1_library_uploads_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_api_v1_library_uploads_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItemRead"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DuplicateUpload"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -671,6 +1917,144 @@ export interface operations {
             };
         };
     };
+    list_vocal_profiles_api_v1_me_vocal_profiles_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VocalProfileRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_vocal_profile_api_v1_me_vocal_profiles_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VocalProfileCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VocalProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    media_content_api_v1_media__asset_id__content_get: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: never;
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    media_url_api_v1_media__asset_id__url_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaUrl"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     meta_api_v1_meta_get: {
         parameters: {
             query?: never;
@@ -687,6 +2071,80 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetaResponse"];
+                };
+            };
+        };
+    };
+    list_sessions_api_v1_practice_sessions_get: {
+        parameters: {
+            query?: {
+                library_item_id?: string | null;
+                exercise_key?: string | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSessionRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_session_api_v1_practice_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeSessionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSessionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

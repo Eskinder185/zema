@@ -47,6 +47,61 @@ ALGORITHMS: list[dict[str, Any]] = [
         "parameters": {"min_span_semitones": 7},
         "description": "Guarded vocal range estimate (@zema/music-engine estimateVocalRange).",
     },
+    {
+        "key": "zema.mpm",
+        "version": "1.0.0",
+        "kind": "pitch",
+        "parameters": {"cutoff": 0.93},
+        "description": "McLeod pitch method (@zema/audio-engine).",
+    },
+    {
+        "key": "zema.pitch-tracker",
+        "version": "1.0.0",
+        "kind": "pitch",
+        "parameters": {
+            "estimator": "mpm",
+            "decimate_to_hz": 16000,
+            "voiced_on": 0.86,
+            "voiced_off": 0.72,
+            "smoothing": 3,
+        },
+        "description": "Real-time tracker: decimation, hysteresis voicing, octave mitigation, median smoothing.",
+    },
+    {
+        "key": "zema.vocal-score",
+        "version": "1.0.0",
+        "kind": "scoring",
+        "parameters": {"profiles": ["beginner", "intermediate", "advanced"], "alignment": "constrained-dtw"},
+        "description": "Confidence-aware vocal rubric with separate timing (@zema/music-engine).",
+    },
+    {
+        "key": "zema.voice-assessment",
+        "version": "1.0.0",
+        "kind": "range",
+        "parameters": {"held_note_s": 0.25},
+        "description": "Voice Discovery: observed vs comfortable range, matching, stability.",
+    },
+    {
+        "key": "zema.onset-flux",
+        "version": "1.0.0",
+        "kind": "onset",
+        "parameters": {"frame": 1024, "hop": 256},
+        "description": "Spectral flux + energy onset detection (@zema/audio-engine).",
+    },
+    {
+        "key": "zema.latency-clicks",
+        "version": "1.0.0",
+        "kind": "alignment",
+        "parameters": {"clicks": 8},
+        "description": "Click-train round-trip latency calibration.",
+    },
+    {
+        "key": "zema.reference-pipeline",
+        "version": "1.0.0",
+        "kind": "pitch",
+        "parameters": {"analysis_sr": 16000, "hop": 160, "estimator": "zema.pyin@1.0.0"},
+        "description": "Reference-recording analysis pipeline (zema_audio.pipeline).",
+    },
 ]
 
 

@@ -43,6 +43,23 @@ def create_job(
     return job
 
 
+@router.post("/{job_id}/cancel", response_model=JobRead)
+def cancel_job(job_id: uuid.UUID, user: CurrentUser, db: DbSession) -> ProcessingJob:
+    job = db.get(ProcessingJob, job_id)
+    if job is None or job.owner_id != user.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Job not found")
+    if job.status in {"queued", "running"}:
+        job.cancel_requested = True
+        if job.status == "queued":
+            job.status, job.stage = "cancelled", "cancelled"
+        record_audit(
+            db, actor_id=user.id, action="job.cancel", entity_type="processing_job", entity_id=str(job.id)
+        )
+        db.commit()
+        db.refresh(job)
+    return job
+
+
 @router.get("/{job_id}", response_model=JobRead)
 def get_job(job_id: uuid.UUID, user: CurrentUser, db: DbSession) -> ProcessingJob:
     job = db.get(ProcessingJob, job_id)  # RLS hides other users' jobs
