@@ -184,3 +184,31 @@ chroma activity + frame-to-frame jumps + pYIN confidence → `likely-monophonic 
 difficult`; `reliable_for_scoring` additionally requires voiced ratio ≥ 0.2, ≥ 1 phrase and no clipping.
 Unreliable extractions stay playable and are labelled; none are marked verified (`automatic-unverified`).
 Artifacts are keyed by (owner, content hash, config hash) and cached; re-analysis supersedes, never edits.
+
+## Phase 3 additions (instrument audio)
+
+### 16. Raw block stream
+`useLiveTracker.subscribeBlocks` forwards the worklet's contiguous 2048-sample frames (sample-clock stamped) to
+instrument analysis. Analysis is offline per run (percussion/strings) or windowed (tuner: 6144 samples, estimate
+every 250 ms). Capture constraints are unchanged (no echo cancellation, noise suppression or AGC).
+
+### 17. Percussion onsets `zema.percussion-onset@1.0.0`
+Adaptive noise-floor estimate → onset detection → per-strike features (strength, spectral centroid, decay).
+Strike classes come only from a learner calibration; the classifier is usable only with ≥2 classes, ≥4 samples each
+and separation ≥3, otherwise results are timing-only. Shake bursts (`groupShakeBursts`) merge internal rattle onsets
+into one event. Known limitation: delayed speaker copies create extra events.
+
+### 18. String pitch `zema.string-pitch@1.0.0`
+`estimateHarmonicPitch` evaluates three sub-windows, requires agreement, flags octave ambiguity and returns null
+rather than a guess. `detectPlucks` segments plucks. The estimator is monophonic and refuses chords.
+
+### 19. Event scoring `zema.event-match@1.0.0`
+One-to-one monotone matching inside a profile window (150/100/60 ms), overall = 60 % F1 + 40 % timing;
+insufficient evidence when nothing/too much is detected or recall is low. Latency compensation follows §7.
+
+### 20. Synthetic sounds
+Karplus–Strong pluck, drum and shake voices are labelled synthetic in the UI and used for demonstration, tuning
+reference tones and tests. They are not recordings of real instruments.
+
+Benchmarks: `docs/benchmarks/instrument-benchmark.md` (synthetic). Physical validation: `docs/INSTRUMENT_VALIDATION.md`.
+

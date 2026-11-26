@@ -1,15 +1,85 @@
 # Checkpoint
 
-Latest verified checkpoint: **Phase 2 — Singing coach and mezmur audio intelligence** (2026-11-25).
+Latest verified checkpoint: **Phase 3 — Traditional instrument academies** (2026-11-25).
 Environment: Windows 11 Home, Node 22.18, pnpm 10.15, Python 3.13 (uv 0.13.6), PostgreSQL 17.9 (local
 cluster via `pnpm db:local`), Google Chrome with Playwright fake capture devices. Docker engine and Redis
 were unavailable. Nothing has been pushed or deployed.
 
 Software release status: **not production-ready** (Phase 5 gates not started). See limitations.
 
+**E2E note:** Playwright now serves the web app on port **5273** (`ZEMA_E2E_WEB_PORT`) and `global-setup`
+refuses to run if the page on that port is not ZEMA. A first Phase 3 run tested a different local app that
+owned port 5173; it was caught, the port was moved, and none of those results are counted below.
+
 ---
 
-## Phase 2 — verified results
+## Phase 3 — verified results
+
+| Check | Command | Result |
+| --- | --- | --- |
+| TypeScript types | `pnpm typecheck` | ✅ |
+| Python types (strict) | `uv run mypy` | ✅ 45 source files |
+| ESLint + ruff + registry + i18n keys | `pnpm lint` | ✅ registry 86 requirements (65 implemented, 13 partial, 7 pending), 24 routes cross-checked |
+| Frontend/unit tests | `pnpm test:web` | ✅ 210 passed (audio-engine 91, music-engine 69, i18n 17, ui 4, web 29) |
+| Python unit tests | `pnpm test:py` | ✅ 45 passed |
+| Integration (PostgreSQL, non-superuser role) | `pnpm test:integration` | ✅ 14 passed (no schema change in Phase 3) |
+| End-to-end (Chrome, desktop + Pixel 7 viewport) | `pnpm test:e2e` | ✅ 32 passed (3.7 min) |
+| Production build | `pnpm build` | ✅ initial JS 256 kB (80.8 kB gzip) |
+| Model ↔ migration drift | `alembic check` | ✅ none (head 0003) |
+| API contracts | `generate-contracts --check` | ✅ up to date |
+| Benchmarks | `pnpm bench:audio` | ✅ regenerated `docs/benchmarks/instrument-benchmark.{md,json}` |
+
+### What Phase 3 delivers, by input path
+
+| Capability | Virtual input (touch / mouse / keyboard) | Microphone (Chrome fake capture device, synthetic audio) | Physical instrument |
+| --- | --- | --- | --- |
+| Kebero, tsenatsil, begena, krar academies: 20 generic exercises each, levels, progress | ✅ E2E: 4 × (20 exercises, banner, empty traditional collection, 0/20) | n/a | n/a |
+| Timed practice with count-in, metronome, loop, scoring | ✅ E2E: kebero run accounted hits + missed = 8; no input → "Not enough evidence" | ✅ E2E: kebero strikes and tsenatsil shakes through real getUserMedia → worklet → analysis | **Not tested** |
+| Kebero head classification | n/a | Mechanism tested; falls back to **timing-only** when classes are not separable (E2E: identical sounds) | **Not tested** |
+| Shake grouping (tsenatsil) | ✅ (device-motion toggle is optional, permissioned, detects shakes only) | ✅ E2E: 4–6 shakes detected per 6 s | **Not tested** |
+| String tuning profiles (user-defined, per-string, never hardcoded) | ✅ E2E: import validation, krar string board follows profile, exercises needing more strings are blocked | ✅ E2E: tuner reads a confident in-tune value for a synthetic G3 pluck | **Not tested** |
+| Strum / chord recognition | Scored for timing only | **Not attempted** (monophonic estimator refuses chords) | — |
+| Ensemble Studio, pattern authoring, sample import, source registry | ✅ E2E | n/a | n/a |
+| Mobile layout (no horizontal scroll, touch pads respond) | ✅ E2E for all four academies | — | — |
+
+Traditional content: `TRADITIONAL_COLLECTION` is **empty by design**; no stroke vocabulary, pattern, tuning or
+liturgical rule is claimed as traditional. Imports are validated and can never declare themselves reviewed.
+Source registry entries are all secondary/unverified. See `docs/CURRICULUM.md`.
+
+### Benchmarks (synthetic only — `docs/benchmarks/instrument-benchmark.md`)
+
+Clean percussion median onset error 10.7 ms (target <35 ms ✅), P95 ≈ 25 ms, precision/recall 1.0 including
+90 ms spacing, tempo change and 3 dB SNR noise (median 13.3 ms). Echo (35 % delayed copy) produces extra
+events (precision 0.5) — a documented limitation. Shakes: 36/36 found. Plucks: median |error| 4.9 cents,
+0 octave errors, one refused (no confident pitch), noise/silence refused. Processing ≈ 16 ms per audio second.
+**These prove algorithm behaviour on synthetic signals, not accuracy on physical instruments.**
+Physical validation: `docs/INSTRUMENT_VALIDATION.md` (status: not performed).
+
+### Defects found and fixed during Phase 3 verification
+
+1. Event matching backtracking looped on float equality → stored choice matrix.
+2. Several catalog patterns had fewer than four events (not scoreable) → extended.
+3. Drift threshold too coarse for the test tempo change → 1.5 %.
+4. Benchmark fixtures (accelerating tempo gap, double-scaled processing units) were wrong → fixed.
+5. **Tuner never produced a reading in the browser**: `useLiveTracker` returns a new object every render and the
+   live-tuning effect depended on it, so each display-frame re-render cleared the sample ring and restarted the
+   interval. Caught by the string-tuning E2E; the effect now depends only on stable members.
+6. E2E selectors matched multiple elements (tonic input, "String 1" vs "String 10") → made exact.
+
+### Known limitations (Phase 3, additional to Phase 2)
+
+- No physical-instrument validation of any detector; no real recordings were used.
+- Head classification may be unusable with real kebero recordings; the app then reports timing-only.
+- Speaker bleed/echo creates extra detected events.
+- No strum/chord recognition; strum and mute events are timing-only.
+- Traditional patterns, tunings and the Yaredic modes await instructor definition and review.
+- Amharic Phase 3 strings are a draft pending native review.
+- The ensemble studio's vocal track relies on the learner's own imports; no rights-cleared catalogue exists.
+
+---
+
+## Phase 2 — verified results (retained)
+
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -72,6 +142,7 @@ measurement on real hardware is still required.
 | Supabase / Cloudflare / GitHub Actions | Not configured | Verified only with local tokens / not executed |
 | Physical microphone, Safari/iOS, Firefox | Not available | Manual checklist in HANDOFF.md |
 | Source-separation / neural pitch models | None bundled (licence + necessity) | Reports state separation is unavailable |
+| Physical kebero, tsenatsil, begena, krar | Not available | Phase 3 detectors validated on synthetic signals only; protocol in `docs/INSTRUMENT_VALIDATION.md` |
 | Real recordings & singers | None | All accuracy claims are synthetic; real-world validation pending |
 
 ## Known limitations (Phase 2)

@@ -100,3 +100,15 @@ separately hosted API through `VITE_API_BASE_URL`.
 | AD-23 | PyAV (bundled FFmpeg libraries) instead of shelling out to ffmpeg | No shell execution; bounded in-process decoding |
 | AD-24 | Signed short-lived media URLs | `<audio>` cannot send auth headers; links expire and are bound to asset and user |
 | AD-25 | Open-begin DTW + separately measured timing | Pitch aligns despite early singing while timing mistakes are still reported |
+
+## Phase 3 decisions
+
+| Decision | Rationale |
+| --- | --- |
+| Patterns are token strings validated against a whitelist | Compact, diff-able, safe to import; imports are forced to `unverified-draft` / review pending |
+| Tunings are user-defined cents-above-tonic profiles with tolerances; templates are `template-unreviewed` | No traditional tuning is hardcoded; Ethiopian modes are not forced into 12-TET |
+| Head classification is opt-in via calibration with a separability gate | Never invent labels; timing-only fallback |
+| Event scoring is a pure function in `music-engine` (`zema.event-match`) | Deterministic, versioned, shared by all four academies and virtual/microphone input |
+| Instrument attempts reuse the existing attempts API (metrics and findings only) plus a local copy; no new migration | Offline-first, no audio leaves the device; richer instrument-specific tables can follow the Phase 4 review design |
+| E2E port 5273 with a wrong-app guard | A different local app owned 5173 and was tested by mistake once |
+

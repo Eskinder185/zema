@@ -2,7 +2,7 @@
 
 ## State
 
-Phases 1–2 are implemented and verified (see `CHECKPOINT.md`). Two local commits on `main`; remote
+Phases 1–3 are implemented and verified (see `CHECKPOINT.md`). Local commits on `main`; remote
 `origin` = https://github.com/Eskinder185/zema (empty, nothing pushed). Local-only state: `.env` and the
 PostgreSQL cluster in `.data/pg` (port 54329; roles `zema` admin / `zema_app` app, dev passwords).
 
@@ -11,6 +11,7 @@ PostgreSQL cluster in `.data/pg` (port 54329; roles `zema` admin / `zema_app` ap
 ```bash
 pnpm db:local start && pnpm db:migrate && pnpm db:seed   # re-seed after upgrades (algorithm registry)
 pnpm dev -- --worker                                     # API :8000, web :5173, worker (PostgreSQL queue)
+# E2E serves the web app on :5273 (ZEMA_E2E_WEB_PORT) so it never collides with another app on :5173
 pnpm typecheck && pnpm lint && pnpm test && pnpm test:integration && pnpm test:e2e
 pnpm bench:audio                                         # regenerates docs/benchmarks/*
 ```
@@ -24,7 +25,10 @@ pnpm bench:audio                                         # regenerates docs/benc
 4. Leakage: play a reference through speakers while singing with headphones off; confirm
    "reference-leakage" is reported rather than a score.
 5. Import real recordings (solo vocal, mixed choir) and compare the reliability report with the truth.
-6. Fluent-Amharic review of `packages/i18n/src/locales/*.am.*`.
+6. Fluent-Amharic review of `packages/i18n/src/locales/*.am.*` (including `phase3.am.json`).
+7. Physical instruments: run `docs/INSTRUMENT_VALIDATION.md` for kebero, tsenatsil, begena and krar; file
+   reports in `docs/validation/` before changing any registry limitation.
+8. Instructors: define and review traditional patterns/tunings; import them through the authoring workflow.
 
 ## Phase 2 architecture summary
 
@@ -38,15 +42,35 @@ pnpm bench:audio                                         # regenerates docs/benc
   spawned process with timeout, back off, dead-letter, recover stale jobs, honour cancellation.
 - Media: private storage, HMAC-signed 15-minute URLs, Range streaming; deletion removes stored files.
 
-## Reusable engines for Phase 3
+## Phase 3 architecture summary
 
-`detectOnsets` / `onsetDetectionFunction` (spectral flux + energy, adaptive threshold, min IOI),
-`Transport` (count-in, loop, speed), `renderClicks`, `renderNotes`, `scoreOnsetTiming`,
-`PitchTracker`, `analyseCalibration`, `useLiveTracker`, `usePracticeRun`, the registry/i18n/RLS patterns.
+- Event model (`packages/music-engine/src/instruments`): patterns are token step strings (`l/L r/R` kebero heads,
+  `x/X` shake, digits/`^n` strings, `s/S` strum, `m/M` mute, `.` rest) → `buildPattern` → `ExpectedEvent[]`.
+  `matchEvents` is a one-to-one monotone DP (stored choice matrix); `scoreEvents` (`zema.event-match@1.0.0`)
+  returns hits/missed/extra, timing, tempo drift, accents, type/note accuracy or `insufficient-evidence`.
+  `coachInstrument` only comments on measured findings.
+- Detectors (`packages/audio-engine/src/instruments`): `analyzeStrikes` + `trainStrikeClassifier` (usable only
+  with ≥2 classes, ≥4 samples each, separation ≥3, else timing-only), `groupShakeBursts`,
+  `estimateHarmonicPitch` (3 sub-windows, octave flag, null when unconfident), `detectPlucks`, synthetic
+  voices (`synth.ts`, always labelled synthetic).
+- Web (`apps/web/src/features/instruments`): `useInstrumentRun` consumes `useLiveTracker.subscribeBlocks`
+  (raw 2048-sample blocks on the sample clock); pads, highway, calibration, tuning studio, pattern editor,
+  sample store (IndexedDB), ensemble page. **Pitfall:** the object returned by `useLiveTracker` changes every
+  render — depend on its stable members (`running`, `subscribeBlocks`), never on `tracker`, in effects.
+- Content classes: `generic-technique` (80 shipped exercises), `traditional-reviewed` (empty), `unverified-draft`
+  (local imports/authoring). `content/sources/registry.json` lists every source with caveats.
+- Algorithms registered in `seed.py`: `zema.event-match`, `zema.percussion-onset`, `zema.string-pitch`
+  (re-run `pnpm db:seed`). No migration in Phase 3.
 
-## Next: Phase 3 (traditional instruments)
+## Reusable engines for Phase 4
 
-Shared event model + scoring plugins; kebero, tsenatsil, begena, krar academies with virtual input and
-microphone practice; source registry; instructor-reviewed vs generic content separation; ensemble studio;
-authoring; onset/pitch benchmarks with synthetic fixtures (clearly labelled) and a physical-validation
-protocol. Do not invent traditional strokes, patterns, tunings or liturgical roles.
+Learner state (`store.ts`: tuningProfiles, strikeCalibrations, customPatterns, manualDone), the review-state
+fields on patterns/tuning profiles, the registry/i18n/RLS patterns, `compatible-config-hash` progress
+comparison, `Transport`, `Ensemble` mixer.
+
+## Next: Phase 4 (complete learning platform)
+
+Personalisation and pathways, content management with instructor review workflow (draft → in-review →
+approved → published), optional AI coaching behind replaceable provider interfaces (never required), PWA/offline,
+accessibility audit, review of how instrument attempts are persisted (today: existing attempts API, metrics
+only, plus a local copy), and the Phase-3 limitations above. Do not publish unreviewed traditional content.
