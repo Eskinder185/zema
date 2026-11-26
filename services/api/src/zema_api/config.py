@@ -49,6 +49,15 @@ class Settings(BaseSettings):
     media_signing_key: SecretStr | None = None
     media_url_ttl_s: int = 900
 
+    # Optional AI provider proxy ----------------------------------------
+    #: Encrypts stored provider API keys (Fernet key derived from this secret).
+    #: Required outside development/test.
+    ai_secret_key: SecretStr | None = None
+    #: Allow server-side calls to private/loopback addresses (development with a local model only).
+    ai_allow_private_endpoints: bool = False
+    ai_request_timeout_s: float = 30.0
+    ai_max_response_bytes: int = 200_000
+
     # Jobs ---------------------------------------------------------------
     #: "postgres" (SKIP LOCKED polling; no extra service) or "redis" (Streams consumer group).
     queue_backend: Literal["postgres", "redis"] = "postgres"
@@ -76,6 +85,10 @@ class Settings(BaseSettings):
                 raise ValueError("Default development database credentials are not allowed in production")
         if self.env not in NON_PRODUCTION and self.media_signing_key is None:
             raise ValueError("ZEMA_MEDIA_SIGNING_KEY is required in staging and production")
+        if self.env not in NON_PRODUCTION and self.ai_secret_key is None:
+            raise ValueError("ZEMA_AI_SECRET_KEY is required in staging and production")
+        if self.ai_allow_private_endpoints and self.env not in NON_PRODUCTION:
+            raise ValueError("ZEMA_AI_ALLOW_PRIVATE_ENDPOINTS must never be true in staging or production")
         if self.queue_backend == "redis" and not self.redis_url:
             raise ValueError("ZEMA_REDIS_URL is required when ZEMA_QUEUE_BACKEND=redis")
         if self.storage_backend == "s3" and not self.s3_bucket:
@@ -95,6 +108,15 @@ class Settings(BaseSettings):
             return self.media_signing_key.get_secret_value().encode()
         # Development/test only (enforced by the validator): stable per process.
         return _DEV_SIGNING_KEY
+
+    def ai_fernet_key(self) -> bytes:
+        import base64
+        import hashlib
+
+        material = (
+            self.ai_secret_key.get_secret_value().encode() if self.ai_secret_key else self.signing_key()
+        )
+        return base64.urlsafe_b64encode(hashlib.sha256(b"zema-ai-key:" + material).digest())
 
     def resolved_content_dir(self) -> Path:
         if self.content_dir:

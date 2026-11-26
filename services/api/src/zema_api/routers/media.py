@@ -4,12 +4,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import FileResponse, RedirectResponse, Response
+from sqlalchemy import select
 
 from zema_api.auth import CurrentUser, DbSession
 from zema_api.config import Settings, get_settings
 from zema_api.db import system_session
 from zema_api.media_tokens import sign, verify
-from zema_api.models import MediaAsset
+from zema_api.models import LibraryItem, MediaAsset, Share
 from zema_api.schemas import MediaUrl
 from zema_api.storage import LocalStorage, S3Storage, storage_from_settings
 
@@ -44,7 +45,24 @@ def media_content(
         media = db.get(MediaAsset, asset_id)
         if media is None or media.deleted_at is not None:
             raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Media not found")
-        if not (media.owner_id == user_id or (media.owner_id is None and media.visibility == "public")):
+        allowed = media.owner_id == user_id or (media.owner_id is None and media.visibility == "public")
+        if not allowed:
+            # A learner-shared recording: re-checked on every fetch so revoking takes effect immediately.
+            allowed = (
+                db.scalar(
+                    select(Share.id)
+                    .join(LibraryItem, LibraryItem.id == Share.target_id)
+                    .where(
+                        Share.status == "active",
+                        Share.target_type == "library_item",
+                        Share.instructor_id == user_id,
+                        (LibraryItem.playback_asset_id == asset_id)
+                        | (LibraryItem.media_asset_id == asset_id),
+                    )
+                )
+                is not None
+            )
+        if not allowed:
             raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Not allowed")
         key, content_type = media.storage_key, media.content_type
     storage = storage_from_settings(settings)
