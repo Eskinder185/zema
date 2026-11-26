@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     worker: { format: 'es' },
     server: {
-      port: 5173,
+      port: Number(process.env.ZEMA_WEB_PORT ?? 5173),
       strictPort: true,
       proxy: { '/api': { target: apiTarget, changeOrigin: true } },
     },

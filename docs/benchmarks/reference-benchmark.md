@@ -1,6 +1,6 @@
 # Reference pipeline benchmark (synthetic)
 
-Generated 2026-11-25T23:42:19.798988+00:00 by `pnpm bench:audio` · zema.pyin@1.0.0 via zema.reference-pipeline@1.0.0
+Generated 2026-11-26T03:45:44.296502+00:00 by `pnpm bench:audio` · zema.pyin@1.0.0 via zema.reference-pipeline@1.0.0
 
 Conditions: {'python': '3.13.18', 'machine': 'Windows 11 AMD64', 'processor': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'analysis_sr': 16000, 'hop': 160, 'note': 'Synthetic signals. Not a measure of real-world singing accuracy.'}
 
@@ -16,4 +16,4 @@ Conditions: {'python': '3.13.18', 'machine': 'Windows 11 AMD64', 'processor': 'I
 | silence | 3 | None | None | 0.0 | 0 |
 | vibrato ±40c | 21 | 20.63 | 20.67 | 1.0 | 0 |
 
-Throughput: 60.2 s of audio analysed in 2.44 s (×24.7 real time) on the machine above.
+Throughput: 60.2 s of audio analysed in 5.8 s (10.4x real time) on the machine above.

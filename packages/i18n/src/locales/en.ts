@@ -4,6 +4,7 @@
  */
 import { mergeTranslations } from '../merge';
 import phase2 from './phase2.en.json';
+import phase3 from './phase3.en.json';
 
 const base = {
   app: {
@@ -448,4 +449,4 @@ const base = {
   },
 } as const;
 
-export const en = mergeTranslations(base, phase2);
+export const en = mergeTranslations(mergeTranslations(base, phase2), phase3);

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "note": "Every entry below is SECONDARY web material gathered during Phase 3 research and is UNVERIFIED. None is a scholarly primary source and none is instructor-reviewed. ZEMA's shipped exercises are original generic technique content and do not rely on these entries for any authenticity claim. Entries exist so that reviewers and instructors can verify, replace or reject them.",
+  "classes": {
+    "secondary-web-unverified": "Found on public web pages (often encyclopedic or mirrors); needs verification against scholarship or practitioners.",
+    "scholarly-referenced-not-read": "Named by a secondary source but not read by the ZEMA project.",
+    "instructor-reviewed": "Reviewed by a named knowledgeable instructor (none yet).",
+    "generic-original": "Original ZEMA content making no traditional claim."
+  },
+  "sources": [
+    {
+      "id": "src-wiki-orthodox-tewahedo-music",
+      "title": "Orthodox Tewahedo music (encyclopedia article)",
+      "url": "https://www.wikipedia.com/wiki/Orthodox_Tewahedo_music",
+      "class": "secondary-web-unverified",
+      "supports": ["instrument names and general roles (kebero, tsenatsil, begena) — general background only"],
+      "caveats": ["Sources disagree on begena use in church services versus outside processions; spelling of tsenatsil varies (tsenatsl, senasel)."]
+    },
+    {
+      "id": "src-yared-history-of-music",
+      "title": "A History of Music (Ethiopian Orthodox church web resource on St. Yared)",
+      "url": "https://ethiopianorthodox.org/english/church/styaredbyashenafikebede.html",
+      "class": "secondary-web-unverified",
+      "supports": ["historical framing of Yaredic music"],
+      "caveats": ["Not read in full; historical claims require scholarly confirmation."]
+    },
+    {
+      "id": "src-wiki-begena",
+      "title": "Begena (encyclopedia article)",
+      "url": "https://wikipedia.com/wiki/Begena",
+      "class": "secondary-web-unverified",
+      "supports": ["ten-string box lyre construction (general)", "players may use fewer strings in practice"],
+      "caveats": ["Origin legends and church-use statements are unreliable without scholarly sources."]
+    },
+    {
+      "id": "src-wiki-krar",
+      "title": "Krar (encyclopedia article)",
+      "url": "https://wikipedia.com/wiki/Krar",
+      "class": "secondary-web-unverified",
+      "supports": ["five- or six-string bowl lyre tuned to a pentatonic scale"],
+      "caveats": ["Does not give verified string-by-string tunings."]
+    },
+    {
+      "id": "src-wiki-qenet",
+      "title": "Qenet (encyclopedia article)",
+      "url": "https://wikipedia.com/wiki/Qenet",
+      "class": "secondary-web-unverified",
+      "supports": ["four main pentatonic kignit/qenet names: tizita, bati, ambassel, anchihoye; spelling varies"],
+      "caveats": ["Interval sets are theoretical approximations; do not treat as tuning instructions."]
+    },
+    {
+      "id": "src-folkways-unesco-notes",
+      "title": "Smithsonian Folkways liner notes (Ethiopia recording, PDF)",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/UNES08074.pdf",
+      "class": "secondary-web-unverified",
+      "supports": ["relationship between kignit modes as rotations of the same pentatonic interval set; players tune to a pitch level comfortable for the voice"],
+      "caveats": ["Liner notes, not a method book; verify before use."]
+    },
+    {
+      "id": "src-learner-guide-begena-krar",
+      "title": "Learner guide: Abele Begena traditional musical instruments training institute (slides)",
+      "url": "https://www.slideshare.net/slideshow/learner-guide-abele-begena-traditional-musical-instruments-training-institut1-pdf/270600752",
+      "class": "secondary-web-unverified",
+      "supports": ["traditional recommended way to tune krar or begena is by ear"],
+      "caveats": ["Training-material slides; authorship and review unknown."]
+    },
+    {
+      "id": "ref-kimberlin-1978",
+      "title": "Kimberlin (1978) — study of the begena (as cited by a secondary web source)",
+      "url": null,
+      "class": "scholarly-referenced-not-read",
+      "supports": [],
+      "caveats": ["Cited by a secondary page; the ZEMA project has not read it. Instructors should locate and verify."]
+    },
+    {
+      "id": "zema-generic-technique",
+      "title": "ZEMA original generic technique exercises",
+      "url": null,
+      "class": "generic-original",
+      "supports": ["all Phase 3 exercises: generic pulse, alternation, accent, subdivision and string-order practice with no traditional claim"],
+      "caveats": ["Head labels 'left'/'right' are neutral practice positions, not traditional stroke names."]
+    }
+  ]
+}

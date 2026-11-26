@@ -96,6 +96,30 @@ ALGORITHMS: list[dict[str, Any]] = [
         "description": "Click-train round-trip latency calibration.",
     },
     {
+        "key": "zema.event-match",
+        "version": "1.0.0",
+        "kind": "scoring",
+        "parameters": {
+            "matching": "monotone-dp-one-to-one",
+            "tolerance_ms": {"beginner": 150, "intermediate": 100, "advanced": 60},
+        },
+        "description": "Instrument event matching and rhythm scoring (@zema/music-engine).",
+    },
+    {
+        "key": "zema.percussion-onset",
+        "version": "1.0.0",
+        "kind": "onset",
+        "parameters": {"min_ioi_s": 0.06, "noise_gate": "peak > max(0.01, 4x noise floor)"},
+        "description": "Percussion strike detection with spectral features and calibration-based classes.",
+    },
+    {
+        "key": "zema.string-pitch",
+        "version": "1.0.0",
+        "kind": "pitch",
+        "parameters": {"estimator": "mpm", "subwindows": 3, "min_confidence": 0.75, "octave_check": True},
+        "description": "Harmonic-aware plucked-string pitch with octave-ambiguity reporting.",
+    },
+    {
         "key": "zema.reference-pipeline",
         "version": "1.0.0",
         "kind": "pitch",

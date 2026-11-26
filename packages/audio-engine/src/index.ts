@@ -26,3 +26,6 @@ export * from './playback/transport';
 export * from './playback/synth';
 export * from './playback/wav';
 export type { PitchWorkerInit, PitchWorkerFrameMessage } from './workers/pitch-worker';
+export * from './instruments/percussion';
+export * from './instruments/string-pitch';
+export * from './instruments/synth';

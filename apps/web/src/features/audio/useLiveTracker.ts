@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import frameProcessorUrl from '@zema/audio-engine/worklets/frame-processor?worker&url';
 import { MicrophoneSession, toAudioEngineError } from '@zema/audio-engine';
-import type { AudioEngineError, MicrophoneState, MicrophoneTrackInfo, PitchWorkerFrameMessage, TrackedFrame } from '@zema/audio-engine';
+import type { AudioEngineError, AudioFrame, MicrophoneState, MicrophoneTrackInfo, PitchWorkerFrameMessage, TrackedFrame } from '@zema/audio-engine';
 import type { MeterSample } from '@zema/ui';
 import { acquireAudioContext, releaseAudioContext } from './sharedContext';
 
 export type TrackedListener = (frame: TrackedFrame) => void;
+export type BlockListener = (frame: AudioFrame) => void;
 
 /**
  * Microphone + off-main-thread pitch tracking. The AudioWorklet streams
@@ -17,6 +18,7 @@ export function useLiveTracker(deviceId: string | null) {
   const workerRef = useRef<Worker | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const listeners = useRef(new Set<TrackedListener>());
+  const blockListeners = useRef(new Set<BlockListener>());
   const latest = useRef<TrackedFrame | null>(null);
   const meter = useRef<MeterSample | null>(null);
   const procMs = useRef<number[]>([]);
@@ -59,6 +61,9 @@ export function useLiveTracker(deviceId: string | null) {
     sessionRef.current = session;
     session.on('state', (s) => sessionRef.current === session && setState(s));
     session.on('error', (e) => sessionRef.current === session && setError(e));
+    session.on('frame', (f) => {
+      for (const l of blockListeners.current) l(f);
+    });
     session.on('level', (l) => {
       meter.current = { rmsDbfs: l.rmsDbfs, peakDbfs: l.peakDbfs, clipping: l.clippedSamples > 0, time: l.time };
     });
@@ -110,6 +115,14 @@ export function useLiveTracker(deviceId: string | null) {
     };
   }, []);
 
+  /** Raw, contiguous 2048-sample blocks stamped with the sample clock (for offline instrument analysis). */
+  const subscribeBlocks = useCallback((fn: BlockListener) => {
+    blockListeners.current.add(fn);
+    return () => {
+      blockListeners.current.delete(fn);
+    };
+  }, []);
+
   const readMeter = useCallback(() => meter.current, []);
   const processingStats = useCallback(() => {
     const v = [...procMs.current].sort((a, b) => a - b);
@@ -117,7 +130,7 @@ export function useLiveTracker(deviceId: string | null) {
   }, []);
 
   const running = state === 'running' || state === 'suspended' || state === 'interrupted';
-  return { state, running, error, trackInfo, context, stream, frame: display, latest, start, stop, subscribe, readMeter, processingStats };
+  return { state, running, error, trackInfo, context, stream, frame: display, latest, start, stop, subscribe, subscribeBlocks, readMeter, processingStats };
 }
 
 export type LiveTracker = ReturnType<typeof useLiveTracker>;

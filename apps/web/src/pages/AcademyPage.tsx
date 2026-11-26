@@ -7,6 +7,8 @@ import { Card, CardHeader, StatusBadge, buttonClasses } from '@zema/ui';
 import { routeById } from '../app/routes';
 import { usePreferences } from '../app/store';
 import { PageHeader } from '../layout/PageHeader';
+import { isInstrumentAcademy } from '../features/instruments/academies';
+import InstrumentAcademyPage from './InstrumentAcademyPage';
 import NotFoundPage from './NotFoundPage';
 
 export default function AcademyPage() {
@@ -15,6 +17,7 @@ export default function AcademyPage() {
   const lang = usePreferences((s) => s.language);
   const academy = getAcademy(academyId);
   if (!academy) return <NotFoundPage />;
+  if (isInstrumentAcademy(academy.id)) return <InstrumentAcademyPage instrument={academy.id} />;
   const route = routeById(academy.id);
   const instrument = getInstrument(academy.instrumentId);
 

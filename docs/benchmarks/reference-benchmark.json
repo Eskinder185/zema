@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T23:42:19.798988+00:00",
+  "generated_at": "2026-11-26T03:45:44.296502+00:00",
   "algorithm": "zema.pyin@1.0.0 via zema.reference-pipeline@1.0.0",
   "conditions": {
     "python": "3.13.18",
@@ -62,8 +62,8 @@
   },
   "throughput": {
     "audio_seconds": 60.2,
-    "analysis_seconds": 2.44,
-    "realtime_factor": 24.7,
+    "analysis_seconds": 5.8,
+    "realtime_factor": 10.4,
     "phrases": 1,
     "reliable": true
   },

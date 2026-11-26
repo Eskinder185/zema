@@ -4,7 +4,8 @@ import type { StateStorage } from 'zustand/middleware';
 import { detectPreferredLanguage } from '@zema/i18n';
 import type { Language } from '@zema/i18n';
 import type { AcademyId } from '@zema/content';
-import type { MicQualityIssue } from '@zema/audio-engine';
+import type { MicQualityIssue, StrikeClassifier } from '@zema/audio-engine';
+import type { RhythmPatternDef, TuningProfile } from '@zema/music-engine';
 
 /** localStorage can throw (private mode, blocked storage); never let that break the app. */
 const safeStorage: StateStorage = {
@@ -112,6 +113,16 @@ export interface LocalAttempt {
   findingKinds: string[];
 }
 
+export interface StrikeCalibration {
+  classifier: StrikeClassifier | null;
+  /** Number of strikes the detector found per labelled class during calibration. */
+  detected: Record<string, number>;
+  noiseFloor: number;
+  /** Raised in noisy rooms. */
+  thresholdMultiplier: number;
+  measuredAt: string;
+}
+
 export interface DevIdentity {
   /** Stable random id sent as X-Zema-Dev-User. Development only. */
   subject: string;
@@ -128,6 +139,15 @@ export interface ProfileState {
   vocalRange: VocalRangeSummary | null;
   /** Local practice history (guest mode and offline); server history is used when signed in. */
   attempts: LocalAttempt[];
+  /** User/instructor-defined tuning profiles (never shipped as authoritative). */
+  tuningProfiles: TuningProfile[];
+  activeTuning: Partial<Record<'begena' | 'krar', string>>;
+  /** Per-instrument microphone calibration recorded on the learner's own instrument. */
+  strikeCalibrations: Partial<Record<'kebero' | 'tsenatsil', StrikeCalibration>>;
+  /** Locally authored patterns (always drafts pending review). */
+  customPatterns: RhythmPatternDef[];
+  /** Exercises the learner marked complete manually (assessment never blocks progress). */
+  manualDone: string[];
   devIdentity: DevIdentity | null;
   set: (patch: Partial<Omit<ProfileState, 'set' | 'reset'>>) => void;
   reset: () => void;
@@ -142,6 +162,11 @@ const defaultProfile = () => ({
   micCheck: null,
   vocalRange: null,
   attempts: [] as LocalAttempt[],
+  tuningProfiles: [] as TuningProfile[],
+  activeTuning: {} as Partial<Record<'begena' | 'krar', string>>,
+  strikeCalibrations: {} as Partial<Record<'kebero' | 'tsenatsil', StrikeCalibration>>,
+  customPatterns: [] as RhythmPatternDef[],
+  manualDone: [] as string[],
   devIdentity: null,
 });
 

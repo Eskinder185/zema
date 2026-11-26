@@ -3,6 +3,8 @@ import type { TranslationShape } from '../types';
 import type { en } from './en';
 import phase2Am from './phase2.am.json';
 import type phase2En from './phase2.en.json';
+import phase3Am from './phase3.am.json';
+import type phase3En from './phase3.en.json';
 
 /**
  * Amharic strings. Machine-assisted draft — requires review by a fluent
@@ -445,4 +447,6 @@ const base = {
 /** Compile-time parity: the Amharic Phase-2 tree must have exactly the English keys. */
 const phase2: TranslationShape<typeof phase2En> = phase2Am;
 
-export const am: TranslationShape<typeof en> = mergeTranslations(base, phase2);
+const phase3: TranslationShape<typeof phase3En> = phase3Am;
+
+export const am: TranslationShape<typeof en> = mergeTranslations(mergeTranslations(base, phase2), phase3);

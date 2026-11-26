@@ -7,6 +7,9 @@ import { defineConfig, devices } from '@playwright/test';
  * pipeline (capture → AudioWorklet → metering) runs for real — no mocks.
  */
 const isCI = !!process.env.CI;
+/** Dedicated port so a different app on 5173 is never mistaken for ZEMA. */
+const WEB_PORT = process.env.ZEMA_E2E_WEB_PORT ?? '5273';
+const WEB_URL = `http://localhost:${WEB_PORT}`;
 const fakeMedia = [
   '--use-fake-ui-for-media-stream',
   '--use-fake-device-for-media-stream',
@@ -23,7 +26,7 @@ export default defineConfig({
   retries: isCI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: WEB_URL,
     trace: 'retain-on-failure',
     permissions: ['microphone'],
     launchOptions: { args: fakeMedia },
@@ -32,10 +35,10 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
-      testIgnore: /mobile\.spec\.ts/,
+      testIgnore: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...(isCI ? {} : { channel: 'chrome' }) },
     },
-    { name: 'mobile', use: { ...devices['Pixel 7'], ...(isCI ? {} : { channel: 'chrome' }) }, testMatch: /mobile\.spec\.ts/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'], ...(isCI ? {} : { channel: 'chrome' }) }, testMatch: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/ },
   ],
   webServer: [
     {
@@ -46,7 +49,8 @@ export default defineConfig({
     },
     {
       command: 'pnpm --filter @zema/web dev',
-      url: 'http://localhost:5173',
+      env: { ZEMA_WEB_PORT: WEB_PORT },
+      url: WEB_URL,
       reuseExistingServer: !isCI,
       timeout: 120_000,
     },

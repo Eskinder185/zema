@@ -1,6 +1,7 @@
 import academiesJson from '../catalog/academies.json';
 import instrumentsJson from '../catalog/instruments.json';
 import pathwaysJson from '../catalog/pathways.json';
+import sourcesJson from '../sources/registry.json';
 
 export interface Localized {
   en: string;
@@ -66,3 +67,15 @@ export function getAcademy(id: string): Academy | undefined {
 export function getInstrument(id: string): Instrument | undefined {
   return instruments.find((i) => i.id === id);
 }
+
+export type SourceClass = 'secondary-web-unverified' | 'scholarly-referenced-not-read' | 'instructor-reviewed' | 'generic-original';
+export interface SourceEntry {
+  id: string;
+  title: string;
+  url: string | null;
+  class: SourceClass;
+  supports: string[];
+  caveats: string[];
+}
+export const sourceRegistry = sourcesJson.sources as SourceEntry[];
+export const sourceRegistryNote: string = sourcesJson.note;

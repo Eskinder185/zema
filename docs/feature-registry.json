@@ -874,9 +874,9 @@
     },
     {
       "id": "RHY-001",
-      "title": "Rhythm Studio (kebero/tsenatsil onset detection)",
+      "title": "Rhythm Studio (see instrument academies and Ensemble Studio)",
       "phase": 3,
-      "status": "pending",
+      "status": "partial",
       "sourceFiles": [
         "apps/web/src/pages/PendingPage.tsx"
       ],
@@ -1204,6 +1204,231 @@
       "tests": [],
       "knownLimitations": [
         "Synthetic only; no recorded-reference or live-user benchmark yet."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "INST-001",
+      "title": "Instrument academies (kebero, tsenatsil, begena, krar): pathway, 20 technique exercises each, virtual play, microphone practice, scoring, progress",
+      "phase": 3,
+      "status": "partial",
+      "sourceFiles": [
+        "apps/web/src/pages/InstrumentAcademyPage.tsx",
+        "apps/web/src/features/instruments/InstrumentPractice.tsx",
+        "packages/music-engine/src/instruments/catalog.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/instruments.test.ts",
+        "tests/e2e/instruments.spec.ts",
+        "tests/e2e/instruments-mobile.spec.ts"
+      ],
+      "knownLimitations": [
+        "All exercises are original GENERIC technique content; no reviewed traditional repertoire exists (collection empty by design).",
+        "Microphone detection validated with synthetic signals only; physical-instrument validation protocol written but not performed (docs/INSTRUMENT_VALIDATION.md).",
+        "Practice mode e2e for microphone scoring covers detection counts, not end-to-end timing against a physical player."
+      ],
+      "dependencies": [
+        "Instructor review",
+        "Physical instrument validation"
+      ]
+    },
+    {
+      "id": "INST-ENG-001",
+      "title": "Shared instrument event model, one-to-one DP matching and event scoring plugin zema.event-match@1.0.0",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/instruments/events.ts",
+        "packages/music-engine/src/instruments/matching.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/instruments.test.ts"
+      ],
+      "knownLimitations": [
+        "Tempo/drift detection is limited by the matching window (drift beyond the window appears as missed events)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "INST-COACH-001",
+      "title": "Deterministic instrument coaching from measured findings",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/instruments/coaching.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/instruments.test.ts"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "INST-PERC-001",
+      "title": "Percussion strike detection, calibration classifier with timing-only fallback",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/instruments/percussion.ts",
+        "apps/web/src/features/instruments/CalibrationPanel.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/instruments.test.ts",
+        "tests/e2e/instruments-mic-kebero.spec.ts"
+      ],
+      "knownLimitations": [
+        "Echo/speaker bleed creates extra events (benchmark precision 0.5 with a 35 % delayed copy).",
+        "Head classification unproven on real kebero."
+      ],
+      "dependencies": [
+        "Physical instrument validation"
+      ]
+    },
+    {
+      "id": "INST-SHAKE-001",
+      "title": "Tsenatsil shake-burst grouping and optional permissioned device-motion input",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/instruments/percussion.ts",
+        "apps/web/src/features/instruments/Pads.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/instruments.test.ts",
+        "tests/e2e/instruments-mic-tsenatsil.spec.ts"
+      ],
+      "knownLimitations": [
+        "Motion input detects acceleration spikes only (no direction/wrist angle); not tested on a real phone."
+      ],
+      "dependencies": [
+        "Physical device test"
+      ]
+    },
+    {
+      "id": "INST-STR-001",
+      "title": "Harmonic-aware plucked-string pitch with confidence gating and octave-ambiguity reporting",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/instruments/string-pitch.ts",
+        "apps/web/src/features/instruments/TuningStudio.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/instruments.test.ts",
+        "tests/e2e/instruments-mic-string.spec.ts"
+      ],
+      "knownLimitations": [
+        "Validated with synthetic plucks; real begena buzz and krar strings untested.",
+        "Chords/strums are NOT recognised (monophonic estimator returns no pitch); strum exercises are timing-only."
+      ],
+      "dependencies": [
+        "Physical instrument validation"
+      ]
+    },
+    {
+      "id": "INST-TUNE-001",
+      "title": "User-defined per-string tuning profiles (cents above tonic, tolerance, review status), import/export, qenet templates",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/instruments/tuning.ts",
+        "apps/web/src/features/instruments/TuningStudio.tsx"
+      ],
+      "tests": [
+        "packages/music-engine/test/instruments.test.ts",
+        "tests/e2e/instruments.spec.ts"
+      ],
+      "knownLimitations": [
+        "No verified traditional tunings are shipped; templates are unreviewed 12-TET approximations."
+      ],
+      "dependencies": [
+        "Instructor-defined tunings"
+      ]
+    },
+    {
+      "id": "INST-SYN-001",
+      "title": "Original synthesized practice sounds (clearly labelled) and licensed-sample import workflow",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/src/instruments/synth.ts",
+        "apps/web/src/features/instruments/SamplesPanel.tsx"
+      ],
+      "tests": [
+        "packages/audio-engine/test/instruments.test.ts"
+      ],
+      "knownLimitations": [
+        "Licences of imported samples cannot be verified by ZEMA; samples are stored in the browser only."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "INST-AUTH-001",
+      "title": "Pattern editor, draft packages, validated import/export (always unverified drafts)",
+      "phase": 3,
+      "status": "partial",
+      "sourceFiles": [
+        "apps/web/src/features/instruments/PatternEditor.tsx",
+        "packages/music-engine/src/instruments/events.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/instruments.test.ts",
+        "tests/e2e/instruments.spec.ts"
+      ],
+      "knownLimitations": [
+        "Local authoring only; versioned review workflow and instructor roles arrive in Phase 4."
+      ],
+      "dependencies": [
+        "Phase 4 review workflow"
+      ]
+    },
+    {
+      "id": "SRC-001",
+      "title": "Source registry with explicit verification classes",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "content/sources/registry.json",
+        "apps/web/src/pages/InstrumentAcademyPage.tsx"
+      ],
+      "tests": [
+        "tests/e2e/instruments.spec.ts"
+      ],
+      "knownLimitations": [
+        "All entries are secondary/unverified; scholarly verification pending."
+      ],
+      "dependencies": [
+        "Scholarly / instructor verification"
+      ]
+    },
+    {
+      "id": "ENS-001",
+      "title": "Ensemble Studio: separate tracks, mixer, count-in, loop, context guards, exportable config",
+      "phase": 3,
+      "status": "partial",
+      "sourceFiles": [
+        "apps/web/src/pages/EnsemblePage.tsx"
+      ],
+      "tests": [
+        "tests/e2e/instruments.spec.ts"
+      ],
+      "knownLimitations": [
+        "Single-player practice aid; imported vocal reference plays at original tempo (not stretched).",
+        "Not validated with multiple physical instruments."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "BENCH-002",
+      "title": "Instrument benchmark harness (synthetic percussion, shakes, plucks)",
+      "phase": 3,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/audio-engine/bench/instrument.bench-test.ts"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Synthetic only."
       ],
       "dependencies": []
     }

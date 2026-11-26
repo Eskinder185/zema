@@ -8,3 +8,8 @@ export * from './vocal-score';
 export * from './coaching';
 export * from './exercises';
 export * from './voice-assessment';
+export * from './instruments/events';
+export * from './instruments/matching';
+export * from './instruments/tuning';
+export * from './instruments/catalog';
+export * from './instruments/coaching';

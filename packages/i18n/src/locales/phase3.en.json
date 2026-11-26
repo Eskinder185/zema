@@ -1,0 +1,304 @@
+{
+  "nav": {
+    "ensemble": "Ensemble Studio"
+  },
+  "ensemble": {
+    "intro": "Practise with several parts at once: your own reference vocal and generic rhythm or string guides, each with its own volume.",
+    "contextWarning": "Instrument tracks here are generic technique patterns. Not every instrument is appropriate for every piece — do not treat them as liturgical accompaniment.",
+    "liturgicalBlock": "This piece is marked as formal liturgical zema. ZEMA does not offer instrument accompaniment for it; only the vocal reference is available.",
+    "unspecifiedWarn": "The context of this recording is not specified. Choose instrument tracks only if they are appropriate for the piece, ideally with your teacher.",
+    "tracks": "Tracks",
+    "transport": "Transport",
+    "track": {
+      "voice": "Vocal reference (my import)",
+      "kebero": "Kebero guide",
+      "tsenatsil": "Tsenatsil guide",
+      "strings": "String guide"
+    },
+    "pattern": "Pattern for {{track}}",
+    "voiceItem": "Imported recording",
+    "noVoice": "No vocal reference",
+    "stringInstrument": "String instrument",
+    "volume": "Volume",
+    "mute": "Mute",
+    "solo": "Solo",
+    "tempo": "Instrument tempo",
+    "countIn": "Count-in beats",
+    "play": "Play",
+    "export": "Export configuration",
+    "playing": "Playing — adjust volumes at any time.",
+    "assessmentNote": "Assessment is done one instrument at a time. ZEMA does not claim to separate several instruments from a single microphone."
+  },
+  "inst": {
+    "genericBadge": "Technique exercise",
+    "genericNote": "This is original generic technique practice — not a traditional church rhythm, stroke vocabulary or tuning.",
+    "bannerNoTraditional": "Every exercise here is original technique practice. Reviewed traditional repertoire is not included until knowledgeable instructors have approved it.",
+    "tabsLabel": "Academy sections",
+    "tab": {
+      "learn": "Learn",
+      "play": "Play",
+      "tune": "Tune",
+      "calibrate": "Calibrate microphone",
+      "sounds": "Sounds",
+      "author": "Create patterns",
+      "sources": "Sources"
+    },
+    "level": {
+      "1": "Level 1 — Foundations",
+      "2": "Level 2 — Developing",
+      "3": "Level 3 — Advanced technique"
+    },
+    "levelGoal": {
+      "1": "Pulse, single events, alternation",
+      "2": "Subdivisions, accents, call and response",
+      "3": "Speed, coordination, syncopation"
+    },
+    "progress": "{{done}} of {{total}} exercises completed",
+    "progressNote": "Completed by a scored attempt or marked by you. You can open any exercise at any time.",
+    "done": {
+      "assessed": "Completed",
+      "manual": "Marked done"
+    },
+    "myDrafts": "My draft patterns",
+    "traditionalTitle": "Reviewed traditional repertoire",
+    "traditionalBody": "{{n}} items. This collection is empty by design: traditional patterns, tunings and pieces appear only after review by knowledgeable instructors. You can import instructor material as a draft package.",
+    "traditionalImport": "Import a draft package",
+    "exerciseIntro": "Listen first, then play along. Scores come only from what is actually detected.",
+    "backToAcademy": "Back to the academy",
+    "patternLabel": "Pattern notation",
+    "highwayLabel": "Rhythm highway: expected events move toward the marker on the left",
+    "repeats": "Repeats",
+    "tolerance": "Timing window ±{{ms}} ms",
+    "mode": {
+      "listen": "Listen",
+      "virtual": "Virtual instrument",
+      "microphone": "My instrument (microphone)"
+    },
+    "modeHelp": {
+      "listen": "Hear the pattern played with a synthetic practice sound while it travels along the highway.",
+      "virtual": "Play the on-screen instrument (touch, mouse or keyboard) in time with the metronome.",
+      "microphone": "Play your own instrument; ZEMA detects your actual strikes, shakes or plucks through the microphone."
+    },
+    "go": {
+      "listen": "Play demonstration",
+      "virtual": "Start",
+      "microphone": "Start listening"
+    },
+    "noTuning": "No tuning profile is active. Notes are scored for timing only; create or import a profile in the Tune tab for note accuracy.",
+    "tooFewStrings": "This exercise uses string {{need}}, but your active layout has only {{have}} strings. Choose another exercise or add strings to the profile.",
+    "timingOnly": "Timing-only evaluation: ZEMA will not label hands, strokes or strings it cannot identify reliably.",
+    "classesActive": "Calibrated head classes are active; labels are used only when confident.",
+    "pitchActive": "Note pitch is checked against your tuning profile when the signal is confident.",
+    "insufficientBody": "Only {{recall}}% of the expected events were detected, or too much unrelated sound was heard, so no score is given.",
+    "metric": {
+      "hits": "On time",
+      "missed": "Missed",
+      "extra": "Extra",
+      "completion": "Pattern completion",
+      "timing": "Average offset",
+      "tempo": "Tempo kept",
+      "accents": "Accents",
+      "notes": "Note accuracy",
+      "types": "Correct head/string"
+    },
+    "advancedLine": "Timing spread {{spread}} ms · latency compensation {{lat}} ms ({{source}})",
+    "perEvent": "Event-by-event feedback",
+    "eventLine": "Event {{n}}: {{status}} {{offset}}",
+    "eventStatus": {
+      "hit": "played",
+      "missed": "missed"
+    },
+    "markDone": "Mark exercise as done",
+    "virtualNote": "Virtual input timing is measured on the audio clock and corrected for output latency. Touch pressure is not used unless the device reports it.",
+    "syntheticOnlyValidation": "Microphone detection has been validated with synthetic signals only — not with physical instruments. Treat results as practice feedback.",
+    "syntheticSound": "Sounds are synthetic practice sounds, not recordings of the real instrument. You can import licensed or self-recorded samples in the Sounds tab.",
+    "type": {
+      "left": "Left head",
+      "right": "Right head",
+      "shake": "Shake",
+      "string": "String",
+      "strum": "Strum",
+      "mute": "Muted strum"
+    },
+    "focus": {
+      "single": "Single strikes",
+      "alternate": "Alternation",
+      "rests": "Rests",
+      "accent": "Accents",
+      "pulse": "Steady pulse",
+      "subdivision": "Subdivisions",
+      "repeat": "Repeated strikes",
+      "offbeat": "Off-beat answers",
+      "syncopation": "Syncopation",
+      "meter3": "Three-beat bars",
+      "triplet": "Triplet feel",
+      "callresponse": "Call and response",
+      "accentshift": "Shifting accents",
+      "coordination": "Coordination",
+      "sequence": "String sequences",
+      "sustain": "Sustain and listen",
+      "drone": "Low–high relationships",
+      "strum": "Strumming",
+      "mute": "Muting",
+      "motif": "Repeated motifs",
+      "mixed": "Plucks and strums",
+      "custom": "Custom pattern"
+    },
+    "pad": {
+      "leftHead": "Left head",
+      "rightHead": "Right head",
+      "keberoLabel": "Kebero with two playable heads",
+      "keberoHelp": "Touch, click or press F (left) and J (right). The head labels are neutral practice positions, not traditional stroke names.",
+      "shake": "Shake the tsenatsil",
+      "shakeHint": "Tap, click or press Space to shake",
+      "begenaLabel": "Begena string board, {{count}} strings",
+      "krarLabel": "Krar string board, {{count}} strings",
+      "string": "String {{n}}",
+      "stringShort": "String",
+      "untuned": "no tuning",
+      "strum": "Strum (S)",
+      "mute": "Muted strum",
+      "stringHelp": "Touch or click a string, or press 1–9 and 0. String numbering follows your tuning profile.",
+      "played": "Played: {{what}}"
+    },
+    "play": {
+      "intro": "Free play. Explore the instrument with no scoring."
+    },
+    "calib": {
+      "keberoIntro": "Strike your kebero on each side so ZEMA can test whether the two sides sound different enough to tell apart. {{s}} seconds per recording; strike clearly, with short pauses.",
+      "tsenatsilIntro": "Shake your tsenatsil several times with pauses. ZEMA checks that it detects each shake once. {{s}} seconds per recording.",
+      "step": {
+        "left": "Left head position",
+        "right": "Right head position",
+        "shake": "Shakes"
+      },
+      "record": "Record {{s}} s",
+      "recording": "Recording…",
+      "detected": "{{n}} detected",
+      "save": "Save calibration",
+      "usable": "The two sides are distinguishable (separation {{sep}}). Head labels will be used only when confident.",
+      "notUsable": {
+        "need-two-classes": "Record both sides to test whether they can be told apart.",
+        "too-few-samples": "Strike each side at least 4 times so the difference can be measured.",
+        "classes-not-separable": "The two sides did not sound different enough. ZEMA will evaluate timing only and will not invent head labels."
+      },
+      "modeClasses": "Head classes enabled",
+      "modeTiming": "Timing-only evaluation",
+      "honesty": "Calibration is stored in this browser only. Detection has been tested with synthetic signals; physical validation with real instruments is still required."
+    },
+    "tuning": {
+      "noAuthority": "ZEMA does not ship a single correct tuning. Tunings vary by region, player and instrument, and are traditionally set by ear. Profiles below are your own or instructor-provided; templates are unreviewed starting points.",
+      "profile": "Tuning profile",
+      "none": "No profile",
+      "new": "New profile",
+      "newName": "My tuning",
+      "template": "Start from a qenet template",
+      "templatePick": "Choose a template…",
+      "import": "Import profile",
+      "export": "Export profile",
+      "name": "Name",
+      "tonic": "Tonic",
+      "strings": "Strings",
+      "source": "Source",
+      "tableCaption": "Per-string target intervals in cents above the tonic, with tolerance",
+      "cents": "Cents above tonic",
+      "tolerance": "Tolerance (cents)",
+      "playString": "Play string {{n}}",
+      "live": "Tune string {{n}} with the microphone",
+      "byEar": "Tuning by ear remains the traditional method: play the reference tone and match the string. The microphone helps only when the signal is clear.",
+      "pluckSteady": "Pluck the string and let it ring…",
+      "ambiguous": "Several strings share this pitch, so the string cannot be identified from pitch alone.",
+      "octaveAmbiguous": "The fundamental is weak compared with its harmonics, so the octave is uncertain.",
+      "pickOrCreate": "Create a profile, start from a template, or import one to see target frequencies.",
+      "status": {
+        "user-created": "User-created",
+        "template-unreviewed": "Template — unreviewed",
+        "approximation-published": "Published approximation",
+        "requires-expert-definition": "Requires expert definition",
+        "expert-reviewed": "Expert reviewed"
+      }
+    },
+    "samples": {
+      "intro": "Import licensed or self-recorded one-shot sounds to replace the synthetic practice sounds. Samples stay in this browser.",
+      "license": "Licence or permission for these samples",
+      "licensePlaceholder": "e.g. recorded by me; CC-BY from …",
+      "licenseRequired": "Describe the licence or permission before importing.",
+      "tooLarge": "File is larger than 5 MB.",
+      "tooLong": "Sample is longer than 6 seconds.",
+      "import": "Import sample",
+      "userSample": "Your sample",
+      "synthetic": "Synthetic practice sound",
+      "note": "ZEMA cannot verify licences. Do not import recordings you do not have the right to use."
+    },
+    "author": {
+      "intro": "Create a pattern step by step. Drafts stay on this device and are marked pending review; they cannot be published as traditional content.",
+      "name": "Pattern name",
+      "grid": "Steps per beat",
+      "beatsPerBar": "Beats per bar",
+      "steps": "Steps",
+      "gridOption": {
+        "1": "1 (quarter)",
+        "2": "2 (eighth)",
+        "3": "3 (triplet)",
+        "4": "4 (sixteenth)"
+      },
+      "gridLabel": "Pattern steps — activate a step to cycle its value",
+      "step": "Step {{n}}: {{value}}",
+      "rest": "rest",
+      "preview": "Preview",
+      "saveDraft": "Save draft",
+      "export": "Export package",
+      "import": "Import package",
+      "drafts": "Saved drafts",
+      "noDrafts": "No drafts yet.",
+      "pendingReview": "Pending review",
+      "reviewNote": "Imported packages are validated and always become unverified drafts. Publication requires the instructor review workflow."
+    },
+    "sourceClass": {
+      "secondary-web-unverified": "Secondary web — unverified",
+      "scholarly-referenced-not-read": "Cited, not read",
+      "instructor-reviewed": "Instructor reviewed",
+      "generic-original": "Original ZEMA content"
+    },
+    "sourceSupports": "Supports",
+    "sourceCaveats": "Caveats",
+    "motion": {
+      "on": "Use device motion (optional)",
+      "off": "Turn off device motion",
+      "note": "Shake your phone to trigger shakes. Motion input detects shakes only — not hand direction or wrist angle.",
+      "denied": "Motion permission was not granted.",
+      "unsupported": "Device motion is not available on this device."
+    }
+  },
+  "icoach": {
+    "early": "You played about {{ms}} ms ahead of the beat on average.",
+    "late": "You played about {{ms}} ms behind the beat on average.",
+    "missed": "{{missed}} of {{expected}} expected events were not detected.",
+    "extra": "{{extra}} extra sounds were detected that did not match the pattern.",
+    "speedingUp": "Your tempo drifted faster by about {{percent}}% during the exercise.",
+    "slowingDown": "Your tempo drifted slower by about {{percent}}% during the exercise.",
+    "accentFlat": "The accented events were not louder than the unaccented ones.",
+    "wrongType": "About {{percent}}% of the events used a different head or string than the pattern.",
+    "outOfTune": "About {{percent}}% of the plucked notes were outside the tuning tolerance.",
+    "insufficient": {
+      "no-events-detected": "No strikes, shakes or plucks were detected. Check the microphone and your distance to the instrument.",
+      "too-many-extra-events": "Far more sounds than expected were detected — likely background noise or echo.",
+      "low-recall": "Only {{recall}}% of the expected events were detected."
+    },
+    "suggest": {
+      "slow-down": "Try the same pattern at a slower speed and match the metronome.",
+      "pulse-only": "Practise a steady pulse on one event type with the metronome, then return to the pattern.",
+      "isolate-pattern": "Practise just the first bar slowly, then add the rest.",
+      "check-tuning": "Check the tuning of the strings in the Tune tab before another assessment.",
+      "check-setup": "Check microphone level and background noise, or use the virtual instrument.",
+      "use-timing-only": "Use timing-only evaluation.",
+      "accent-focus": "Exaggerate the accented events so they are clearly louder."
+    }
+  },
+  "rhythm": {
+    "intro": "Rhythm training lives in the kebero and tsenatsil academies, with a shared rhythm highway, metronome and count-in, plus the Ensemble Studio for combined practice.",
+    "count": "{{n}} technique exercises",
+    "open": "Open",
+    "ensemble": "Practise with several generic guide tracks together."
+  }
+}

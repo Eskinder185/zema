@@ -21,6 +21,7 @@ import {
   User,
   Users,
   Waves,
+  Layers,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -62,14 +63,15 @@ export const APP_ROUTES: AppRoute[] = [
   { id: 'home', path: '/', group: 'learn', icon: Home, status: 'available', requirementIds: ['UX-NAV-001'] },
   { id: 'pathways', path: '/pathways', group: 'learn', icon: Route, status: 'partial', phase: 3, requirementIds: ['LRN-PATH-001'] },
   { id: 'mezmur', path: '/academies/mezmur', group: 'academies', icon: Music2, status: 'partial', phase: 3, requirementIds: ['ACAD-001'] },
-  { id: 'kebero', path: '/academies/kebero', group: 'academies', icon: Drum, status: 'partial', phase: 4, requirementIds: ['ACAD-001'] },
-  { id: 'tsenatsil', path: '/academies/tsenatsil', group: 'academies', icon: Sparkles, status: 'partial', phase: 4, requirementIds: ['ACAD-001'] },
-  { id: 'begena', path: '/academies/begena', group: 'academies', icon: Waves, status: 'partial', phase: 4, requirementIds: ['ACAD-001'] },
-  { id: 'krar', path: '/academies/krar', group: 'academies', icon: ListMusic, status: 'partial', phase: 4, requirementIds: ['ACAD-001'] },
+  { id: 'kebero', path: '/academies/kebero', group: 'academies', icon: Drum, status: 'partial', phase: 4, requirementIds: ['ACAD-001', 'INST-001'] },
+  { id: 'tsenatsil', path: '/academies/tsenatsil', group: 'academies', icon: Sparkles, status: 'partial', phase: 4, requirementIds: ['ACAD-001', 'INST-001'] },
+  { id: 'begena', path: '/academies/begena', group: 'academies', icon: Waves, status: 'partial', phase: 4, requirementIds: ['ACAD-001', 'INST-001'] },
+  { id: 'krar', path: '/academies/krar', group: 'academies', icon: ListMusic, status: 'partial', phase: 4, requirementIds: ['ACAD-001', 'INST-001'] },
   { id: 'voiceDiscovery', path: '/voice-discovery', group: 'practice', icon: Mic2, status: 'available', requirementIds: ['VOICE-001', 'VOICE-002'] },
   { id: 'warmUp', path: '/warm-up', group: 'practice', icon: Activity, status: 'available', requirementIds: ['WARM-001'] },
   { id: 'studio', path: '/studio', group: 'practice', icon: LayoutDashboard, status: 'available', requirementIds: ['STUDIO-001', 'EX-001', 'SCORE-001'] },
-  { id: 'rhythm', path: '/rhythm', group: 'practice', icon: Drum, status: 'planned', phase: 3, requirementIds: ['RHY-001'], pendingId: 'rhythm' },
+  { id: 'rhythm', path: '/rhythm', group: 'practice', icon: Drum, status: 'partial', phase: 4, requirementIds: ['RHY-001'] },
+  { id: 'ensemble', path: '/ensemble', group: 'practice', icon: Layers, status: 'partial', phase: 4, requirementIds: ['ENS-001'] },
   { id: 'tuner', path: '/tuner', group: 'practice', icon: Gauge, status: 'partial', phase: 3, requirementIds: ['TUNER-001'] },
   { id: 'library', path: '/library', group: 'library', icon: BookOpen, status: 'planned', phase: 4, requirementIds: ['LIB-001'], pendingId: 'library' },
   { id: 'imports', path: '/imports', group: 'library', icon: FolderUp, status: 'available', requirementIds: ['IMP-001', 'PIPE-001', 'EDIT-001'] },
