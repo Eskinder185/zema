@@ -87,3 +87,22 @@ integration test suite asserts this before running.
 RLS is defence in depth; handlers also check ownership (e.g. `GET /jobs/{id}`
 compares `owner_id`). Child rows (metrics, mistakes) denormalise `user_id` so
 policies stay simple and index-friendly.
+
+---
+
+## Phase 2 additions (migration 0003)
+
+| Change | Purpose |
+| --- | --- |
+| `library_items` (RLS by owner) | Private mezmur imports: Amharic/English titles, alt spellings, transliteration, performer, context (devotional vs formal liturgical), rights status, `external_url` (link-only, https), lyrics (JSON), `adaptation_allowed`, processing status/job/analysis pointers |
+| `media_assets.variant`, `derived_from_id`, `original_filename` + unique partial index (owner, checksum) | Original vs playback derivative; duplicate detection |
+| `reference_pitch_contours.owner_id/config_hash/reliable/verification_status/report/waveform_storage_key` + RLS | Per-user analyses cached by content+config hash; automatic results are `automatic-unverified` |
+| `reference_melody_versions` (RLS) | Non-destructive edit operations, parent version, alternate-version label, draft/approved |
+| `processing_jobs.progress/stage/cancel_requested/idempotency_key/next_attempt_at/dead_lettered_at` | Progress, cancellation, idempotency (unique per owner+key), retry backoff, dead-letter marker |
+| `performance_metrics.status/reasons`, `overall` nullable | `insufficient-evidence` results are stored without a number (`scored ⇒ overall NOT NULL`) |
+| `practice_sessions.library_item_id/melody_version_id/exercise_key/mode/transposition/speed/scoring_config_hash` | Exactly what was scored, under which configuration (compatible-progress queries) |
+| `vocal_profiles.comfortable_*/speaking_midi/stability/matching/details` | Observed vs comfortable range history |
+
+Storage layout: `users/{owner}/media/{sha256}/original.<ext>` and `playback.mp3`;
+`users/{owner}/analyses/{sha256}/{config_hash}/{melody,waveform,report}.json`. Deleting an item removes
+the original and playback from storage; analysis artifacts remain only while referenced by history.

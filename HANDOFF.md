@@ -1,53 +1,52 @@
-# Handoff — Phase 1 → Phase 2
+# Handoff
 
-## Where things stand
+## State
 
-Phase 1 foundation is implemented and verified (see `CHECKPOINT.md`). Nothing
-has been committed, pushed or deployed. Local state that is *not* in git:
-`.env` (points at the local cluster) and `.data/pg` (PostgreSQL cluster on
-127.0.0.1:54329, roles `zema` admin / `zema_app` app, dev-only passwords).
+Phases 1–2 are implemented and verified (see `CHECKPOINT.md`). Two local commits on `main`; remote
+`origin` = https://github.com/Eskinder185/zema (empty, nothing pushed). Local-only state: `.env` and the
+PostgreSQL cluster in `.data/pg` (port 54329; roles `zema` admin / `zema_app` app, dev passwords).
 
 ## Resume in 5 minutes
 
 ```bash
-pnpm db:local start          # or: pnpm docker:up  (once Docker works)
-pnpm dev                     # API :8000 + web :5173
+pnpm db:local start && pnpm db:migrate && pnpm db:seed   # re-seed after upgrades (algorithm registry)
+pnpm dev -- --worker                                     # API :8000, web :5173, worker (PostgreSQL queue)
 pnpm typecheck && pnpm lint && pnpm test && pnpm test:integration && pnpm test:e2e
+pnpm bench:audio                                         # regenerates docs/benchmarks/*
 ```
 
-## Open items carried from Phase 1
+## Manual verification checklist (needs people/hardware)
 
-1. Run `pnpm docker:up` when the Docker engine is available; verify the worker
-   against real Redis (`POST /api/v1/jobs {"type":"audio.selftest"}` as a dev user).
-2. Manual audio checklist on physical devices: Chrome/Edge/Firefox desktop,
-   Safari macOS, iOS Safari (tap-to-start), Android Chrome, a Bluetooth headset.
-   Record results in `CHECKPOINT.md`.
-3. Fluent Amharic review of `packages/i18n/src/locales/am.ts`.
-4. Push to a GitHub remote (with authorisation) and confirm `ci.yml` passes.
+1. Physical microphone: Voice Discovery, Practice Studio exercise assessment, tuner, latency calibration
+   (speakers, then headphones to confirm the "not detected" path).
+2. Browsers: Chrome/Edge, Firefox, Safari (macOS), iOS Safari (tap to start), Android Chrome.
+3. Bluetooth headset: confirm the warning and that listen-then-sing remains usable.
+4. Leakage: play a reference through speakers while singing with headphones off; confirm
+   "reference-leakage" is reported rather than a score.
+5. Import real recordings (solo vocal, mixed choir) and compare the reliability report with the truth.
+6. Fluent-Amharic review of `packages/i18n/src/locales/*.am.*`.
 
-## Phase 2 instructions — Voice & pitch engine
+## Phase 2 architecture summary
 
-Read first: `AGENTS.md`, `docs/AUDIO_ENGINE_SPEC.md`, `docs/IMPLEMENTATION_PLAN.md` §Phase 2.
+- Audio path: worklet ring buffer (frame 2048/hop 512 on the sample clock) → MessageChannel → pitch Web
+  Worker (`PitchTracker`: decimate → MPM → hysteresis voicing → octave mitigation → median smoothing).
+- Shared transport (`Transport`) on the same AudioContext as capture; `usePracticeRun` maps frames to
+  timeline time with calibrated/reported latency and scores with `scoreVocalPerformance`.
+- Reference pipeline (`zema_audio.pipeline`): PyAV decode (bounded) → MP3 playback derivative → quality →
+  pYIN contour → phrases/notes/rhythm → artifacts in storage, cached by (content hash, config hash).
+- Queue: `ZEMA_QUEUE_BACKEND=postgres|redis`; workers claim with conditional UPDATE, run jobs in a
+  spawned process with timeout, back off, dead-letter, recover stale jobs, honour cancellation.
+- Media: private storage, HMAC-signed 15-minute URLs, Range streaming; deletion removes stored files.
 
-1. **Pitch tracker** (`packages/audio-engine/src/dsp/`): implement a
-   `PitchTracker` (`FrameAnalyzer<PitchEstimate>`) wrapping `YinPitchEstimator`
-   with hop < block (overlapping frames inside the worklet or main thread),
-   median smoothing and octave-jump suppression. Register `zema.pitch-tracker@1.0.0`
-   in `zema_api/seed.py`. Benchmark on synthetic glides/vibrato.
-2. **Latency calibration**: implement `LatencyCalibrator` (click train via an
-   `AudioBufferSourceNode`, onset detection on captured frames, median & jitter);
-   persist per device label; expose in Audio Device Setup (replace the Phase-2 note).
-3. **Tuner page** (`/tuner`): replace `PendingPage` with a real tuner using
-   `nearestNote` and qenet targets from `QENETS` + `content/catalog/instruments.json`;
-   keep begena per-string targets marked provisional until instructor review.
-4. **Voice Discovery**: wire steps 2–5 to the tracker; feed `estimateVocalRange`;
-   show "insufficient data" states; persist to `vocal_profiles` via a new API
-   endpoint (RLS already in place). Never show a single definitive voice type.
-5. **Warm-up & Practice Studio**: target-pitch exercises with a canvas pitch
-   lane; score with `scorePitchAccuracy` and persist `practice_sessions` +
-   immutable `performance_metrics` (new endpoints, new contracts).
-6. Update `routes.ts` statuses, `feature-registry.json`, translations (en + am),
-   tests (unit + E2E with fake device), and `CHECKPOINT.md`.
+## Reusable engines for Phase 3
 
-Constraints to keep: sample clock is authoritative; release audio on exit;
-no simulated results; algorithm versions on every persisted score.
+`detectOnsets` / `onsetDetectionFunction` (spectral flux + energy, adaptive threshold, min IOI),
+`Transport` (count-in, loop, speed), `renderClicks`, `renderNotes`, `scoreOnsetTiming`,
+`PitchTracker`, `analyseCalibration`, `useLiveTracker`, `usePracticeRun`, the registry/i18n/RLS patterns.
+
+## Next: Phase 3 (traditional instruments)
+
+Shared event model + scoring plugins; kebero, tsenatsil, begena, krar academies with virtual input and
+microphone practice; source registry; instructor-reviewed vs generic content separation; ensemble studio;
+authoring; onset/pitch benchmarks with synthetic fixtures (clearly labelled) and a physical-validation
+protocol. Do not invent traditional strokes, patterns, tunings or liturgical roles.

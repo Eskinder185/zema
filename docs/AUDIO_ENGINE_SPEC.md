@@ -111,3 +111,76 @@ idempotent and return JSON. `audio.selftest` runs pYIN on a synthetic tone and
 is labelled `synthetic: true`. Phase 3 adds `audio.analyze_reference` (decode
 with FFmpeg → pYIN → immutable `reference_pitch_contours` artifact in object
 storage) and `audio.analyze_take`.
+
+---
+
+## Phase 2 additions
+
+### 11. Real-time pipeline (replaces the Phase-1 main-thread YIN readout)
+
+```
+AudioWorklet ring buffer (frame 2048, hop 512, sample-clock frameIndex)
+   └─ MessageChannel ─▶ pitch Web Worker: PitchTracker
+        decimate to ~16 kHz (Blackman windowed-sinc FIR, integer factor)
+        → MPM (default) or YIN → confidence
+        → adaptive noise gate (floor = 10th percentile of *unvoiced* frames; gate = max(−62 dBFS, floor+10 dB))
+        → hysteresis voicing (on ≥ 0.86, off < 0.72)
+        → octave mitigation (±1200 ± 120 cent jump shorter than 5 frames is folded back; sustained changes accepted)
+        → median smoothing (3 frames).  Unvoiced frames never carry a pitch.
+```
+
+Timestamps: `frame.time = (frameIndex + N/2) / sampleRate` — the centre of the analysis window on the
+AudioContext clock. Capture and playback share one AudioContext (`sharedContext.ts`, reference-counted).
+Timeline time of a frame = `transport.referenceTime(frame.time − latency)`; latency = calibrated →
+browser-reported → 80 ms assumed (the source is stored with every session).
+
+**YIN vs MPM** (benchmark `docs/benchmarks/pitch-benchmark.md`): both < 0.3 cents on steady tones; MPM is
+more accurate on vibrato/sweeps (12.5 vs 19 cents) and robust at 10 dB SNR (YIN had 13 % octave errors);
+MPM costs ≈ 0.29 ms/frame vs 0.21 ms. MPM is the default. **Neural estimators (CREPE-class)** are not
+bundled: DSP already meets the <15 cent target on clean signals, and models add licence, size and hardware
+costs; the `PitchTracker` interface leaves room for an optional provider.
+
+### 12. Onset, latency, leakage, adaptation
+
+- `detectOnsets`: Hann-windowed spectral flux on log magnitudes + RMS-rise term, adaptive median threshold,
+  minimum inter-onset interval (synthetic hits within 15 ms in tests).
+- `analyseCalibration`: 8-click train scheduled on the context clock, matched to the first onset within
+  0.5 s; returns median round trip and jitter; returns `null` when clicks are not heard (headphones).
+- `detectLeakage`: compares the captured contour with the contour *actually played* (transposed, latency
+  aligned); > 85 % of voiced frames within ±35 cents of the playback is flagged. Contaminated frames are
+  excluded and the score is `insufficient-evidence (reference-leakage)`.
+- `timeStretch` (WSOLA, 40 ms frames, ±12 ms search) and `pitchShift` run in a render Worker. The
+  transformation `hz × 2^(s/12)`, time ÷ speed (`transformMelody`) is the single definition used for
+  audio, visual targets and scoring.
+
+### 13. Reference melody (`zema.reference-melody/1`)
+
+Continuous contour: `hop` (s), `hz[]` (null = unvoiced), `confidence[]`, regions (`phrase | ornament |
+flexible-timing | silence`, optional per-region tolerance), timed multilingual lyrics, provenance. Edits are
+an ordered operation list over the base contour (never mutated). Alternate valid versions are stored as
+labelled versions. Nothing is quantised to equal temperament.
+
+### 14. Vocal scoring `zema.vocal-score@1.0.0`
+
+Per phrase: pitch error = logarithmic distance in cents after open-begin constrained DTW (Sakoe–Chiba band
+0.15–0.35 s by profile), octave-invariant by default, absolute or relative; timing = phrase onset offset
+measured directly (not from the DTW path); start-note error (first 250 ms); melodic direction; interval
+error between stable reference segments; stability; completion. Excluded: frames below confidence 0.7 or
+contaminated. `insufficient-evidence` when coverage < profile minimum (0.5/0.55/0.65), < 1 s of voicing,
+> 30 % contamination, or (lyrics mode) > 70 % hum-like frames. Overall = weighted mean (pitch 0.40, timing
+0.15, completion 0.15, start 0.10, direction 0.10, stability 0.10) of measured dimensions only. The
+configuration hash covers algorithm, profile, mode, pitch reference, octave handling and context (reference
+version, transposition, speed, phrase) — progress comparisons require equal hashes.
+Not claimed: pronunciation or lyric accuracy, vocal health, breathing or resonance.
+
+### 15. Offline reference pipeline (`zema_audio.pipeline` v1.0.0)
+
+Analysis format: mono float32, 16 kHz, hop 160 samples (10 ms). Decode via PyAV with duration and
+decoded-sample limits; content hash from the stored original (integrity check before analysis); playback
+derivative MP3 44.1 kHz stereo. Stages and progress: validate (2) → decode (8) → derivative (18) →
+quality (30) → pYIN (40) → texture (65) → phrases (72) → rhythm (80) → waveform (85) → artifacts (92).
+Quality report: RMS/peak, clipped ratio, noise floor, SNR, silence ratio, issues. Texture classifier:
+chroma activity + frame-to-frame jumps + pYIN confidence → `likely-monophonic | likely-polyphonic |
+difficult`; `reliable_for_scoring` additionally requires voiced ratio ≥ 0.2, ≥ 1 phrase and no clipping.
+Unreliable extractions stay playable and are labelled; none are marked verified (`automatic-unverified`).
+Artifacts are keyed by (owner, content hash, config hash) and cached; re-analysis supersedes, never edits.

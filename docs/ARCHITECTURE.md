@@ -84,3 +84,19 @@ separately hosted API through `VITE_API_BASE_URL`.
    listener applies `zema.user_id`/`zema.system` with `set_config(..., true)` on every transaction.
 4. Queries see only rows allowed by RLS; writes are checked by `WITH CHECK`.
 5. Mutations append audit events (no read-back: users cannot read the audit log).
+
+---
+
+## Phase 2 decisions
+
+| # | Decision | Rationale |
+| --- | --- | --- |
+| AD-17 | Pitch tracking in a dedicated Web Worker fed straight from the worklet over a MessageChannel | Keeps DSP off both the audio thread and the UI thread; the UI only receives finished frames |
+| AD-18 | MPM default, YIN retained; neural estimators optional and not bundled | Benchmarked; meets targets without licence/hardware cost |
+| AD-19 | One shared AudioContext for capture and playback | Single sample clock → no drift between targets, playback and frames |
+| AD-20 | Scoring runs client-side in open deterministic code; server stores versioned results | Low latency/privacy; server re-scoring is a later hardening step |
+| AD-21 | PostgreSQL `SKIP LOCKED` queue as default, Redis Streams optional | Works without extra services on Windows/dev; same job semantics and idempotency |
+| AD-22 | Jobs run in a spawned child process with timeout and kill | A crashing or runaway decode cannot take down the worker |
+| AD-23 | PyAV (bundled FFmpeg libraries) instead of shelling out to ffmpeg | No shell execution; bounded in-process decoding |
+| AD-24 | Signed short-lived media URLs | `<audio>` cannot send auth headers; links expire and are bound to asset and user |
+| AD-25 | Open-begin DTW + separately measured timing | Pitch aligns despite early singing while timing mistakes are still reported |
