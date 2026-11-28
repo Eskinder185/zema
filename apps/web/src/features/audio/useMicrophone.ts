@@ -98,7 +98,10 @@ export function useMicrophone(deviceId: string | null) {
       setTrackInfo(session.trackInfo);
     } catch (e) {
       if (sessionRef.current === session) {
-        setError(toAudioEngineError(e));
+        const failure = toAudioEngineError(e);
+        // Diagnostics for support: error name and browser message only (never audio, labels or device ids).
+        console.warn('[zema] microphone start failed', failure.code, (e as { name?: string })?.name, failure.message);
+        setError(failure);
         setState('error');
         sessionRef.current = null;
       }
