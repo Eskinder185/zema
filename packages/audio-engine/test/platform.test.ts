@@ -14,6 +14,7 @@ import type { CapabilityEnvironment } from '../src';
 describe('error normalisation', () => {
   it.each([
     ['NotAllowedError', 'permission-denied'],
+    ['NotSupportedError', 'unsupported'],
     ['NotFoundError', 'device-not-found'],
     ['OverconstrainedError', 'device-not-found'],
     ['NotReadableError', 'device-busy'],

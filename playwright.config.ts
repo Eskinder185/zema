@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * End-to-end tests. Locally they use the installed Google Chrome (no browser
- * download); CI installs Playwright's Chromium. Chrome's fake media device
+ * download); CI installs Playwright's Chromium (new headless mode, channel 'chromium'). Chrome's fake media device
  * supplies a real synthetic audio stream to getUserMedia, so the microphone
  * pipeline (capture → AudioWorklet → metering) runs for real — no mocks.
  */
@@ -38,7 +38,7 @@ export default defineConfig({
     {
       name: 'desktop',
       testIgnore: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, permissions: ['microphone'], ...(isCI ? {} : { channel: 'chrome' }) },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, permissions: ['microphone'], channel: isCI ? 'chromium' : 'chrome' },
     },
     // Cross-engine smoke tests (opt-in: `ZEMA_BROWSER_MATRIX=1 pnpm exec playwright test --project=firefox --project=webkit`).
     ...(crossBrowser
@@ -55,7 +55,7 @@ export default defineConfig({
           { name: 'webkit', testMatch: /browsers\.spec\.ts/, use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 }, launchOptions: {} } },
         ]
       : []),
-    { name: 'mobile', use: { ...devices['Pixel 7'], permissions: ['microphone'], ...(isCI ? {} : { channel: 'chrome' }) }, testMatch: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'], permissions: ['microphone'], channel: isCI ? 'chromium' : 'chrome' }, testMatch: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/ },
   ],
   webServer: [
     {

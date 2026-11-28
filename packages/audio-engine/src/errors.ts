@@ -52,6 +52,7 @@ export function toAudioEngineError(
       return new AudioEngineError('device-busy', message, error);
     case 'AbortError':
       return new AudioEngineError('aborted', message, error);
+    case 'NotSupportedError':
     case 'TypeError':
       return new AudioEngineError('unsupported', message, error);
     default:
