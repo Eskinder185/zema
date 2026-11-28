@@ -42,7 +42,7 @@ jobs:
       - run: pnpm test:web
       - run: pnpm build
       - name: Audio benchmark smoke test (fast subset; full benchmarks run on demand)
-        run: pnpm exec vitest run --config packages/audio-engine/vitest.config.ts packages/audio-engine/test
+        run: pnpm --filter @zema/audio-engine test
 
   security:
     runs-on: ubuntu-latest
