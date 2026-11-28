@@ -1,19 +1,89 @@
 # Checkpoint
 
-Latest verified checkpoint: **Phase 3 — Traditional instrument academies** (2026-11-25).
+Latest verified checkpoint: **Phase 4 — Learning platform, personalisation, content management and music intelligence** (2026-11-27).
 Environment: Windows 11 Home, Node 22.18, pnpm 10.15, Python 3.13 (uv 0.13.6), PostgreSQL 17.9 (local
 cluster via `pnpm db:local`), Google Chrome with Playwright fake capture devices. Docker engine and Redis
 were unavailable. Nothing has been pushed or deployed.
 
-Software release status: **not production-ready** (Phase 5 gates not started). See limitations.
+Software release status: **not production-ready** (Phase 5 gates not started). See limitations and production blockers.
 
-**E2E note:** Playwright now serves the web app on port **5273** (`ZEMA_E2E_WEB_PORT`) and `global-setup`
-refuses to run if the page on that port is not ZEMA. A first Phase 3 run tested a different local app that
-owned port 5173; it was caught, the port was moved, and none of those results are counted below.
+**E2E note:** the dev build is served on port **5273** (`ZEMA_E2E_WEB_PORT`, with a wrong-app guard); PWA tests use a
+production build served by `vite preview` on **4273** (`ZEMA_E2E_PREVIEW_PORT`).
 
 ---
 
-## Phase 3 — verified results
+## Phase 4 — verified results
+
+| Check | Command | Result |
+| --- | --- | --- |
+| TypeScript types + mypy (54 files) | `pnpm typecheck` | ✅ |
+| ESLint + ruff + registry + i18n keys | `pnpm lint` | ✅ registry 102 requirements (87 implemented, 13 partial, 1 pending), 27 routes cross-checked |
+| Frontend/unit tests | `pnpm test:web` | ✅ 304 passed (audio-engine 91, music-engine 136, i18n 17, ui 4, web 56) |
+| Python unit tests | `pnpm test:py` | ✅ 67 passed |
+| Integration (PostgreSQL, non-superuser role) | `pnpm test:integration` | ✅ 28 passed (14 new: roles, workflow, DB bypass attempts, sharing, studio, AI) |
+| End-to-end (Chrome desktop + Pixel 7 viewport, incl. PWA on a production build) | `pnpm test:e2e` | ✅ 46 passed (5.0 min) |
+| Production build | `pnpm build` | ✅ initial JS 262 kB (82.6 kB gzip) |
+| Model ↔ migration drift | `alembic check` | ✅ none (head 0004; downgrade/upgrade round trip verified) |
+| API contracts | `generate-contracts --check` | ✅ up to date |
+
+Phase 1–3 suites all still pass inside these totals. `pnpm bench:audio` was not re-run: no audio algorithm changed in Phase 4
+(Phase 3 benchmark numbers stand).
+
+### Requirement evidence
+
+| Brief item | What exists | Evidence |
+| --- | --- | --- |
+| Learner profile | Language, experience per academy, comfortable range (Voice Discovery), objectives, daily minutes, learning style, favourites, repertoire, track, recent practice, recurring measured difficulties | `phase4.test.tsx`, E2E guest journey |
+| Competency curriculum | 44 original competencies, prerequisites, lesson versions, manifest hash, level "courses", manual and instructor confirmation, nothing locked | `learning.test.ts` (validity, cycles, no-lock, insufficient evidence, manual/instructor), E2E |
+| Daily planner | 5/10/15/20/30 min, warm-up or tuning/pulse preparation, ear training, technique, spaced review, own repertoire, independent performance, review; skip/replace; deterministic | `learning.test.ts`, `phase4.test.tsx`, E2E |
+| Spaced repetition | Leitner 1/2/4/8/16/32 days for exercises and phrases from recorded attempts only | `learning.test.ts` |
+| Mezmur Library | Ethiopic-normalised fuzzy search (titles, lyrics, performer, themes, alternates), filters, favourites, collections, recents, approved content | `library.test.ts`, E2E (publish → learner finds it by a spelling variant) |
+| My Studio | Batch upload with bounded concurrency, in-app recording, metadata, lyrics editor, collections/playlists, personal-data export, deletion, background-job tracking | Phase 2 E2E + `phase4-collab` (lyrics, deletion), account export test |
+| Lyrics editor | Parallel original/translation/transliteration, manual alignment, playback highlight, sections and repeats, undo/redo, history, LRC/SRT/WebVTT in/out, NFC and bidi/control-character rejection | `library.test.ts`, API test, E2E |
+| Coaching | 19 rules with traceable inputs, priority, confidence and compatible-config trend; what/where/why/how | `learning.test.ts`, `phase4.test.tsx`, E2E (advanced mode shows inputs) |
+| Optional AI | Off by default; local model (browser) or server-side OpenAI-compatible provider; discover → select → test → save; consent; encrypted keys; SSRF guards; sanitised output; works fully without AI | `test_phase4_integration.py` (fake provider, secrecy, redirects, rebinding), `test_unit_phase4.py`, `phase4-ai.spec.ts` |
+| Progress Center | Calendar, totals (recorded durations only), weekly summary, goals, per-academy, trends per scoring configuration, personal bests, before/after, difficult phrases, recurring difficulties, achievements, no streaks | `learning.test.ts`, `phase4.test.tsx`, E2E |
+| Roles and workflow | learner/instructor/content-editor/reviewer/admin; eight states; versions; technical/content/rights/audio reviews; scheduling; archive; audit; separation of duties; enforced by API **and** DB trigger/RLS | `test_phase4_integration.py` (incl. direct-SQL bypass attempts), E2E four-role workflow |
+| Instructor sharing | Per-item, per-instructor, revocable; timestamped annotations; assignments; shared recordings stream via signed URLs re-checked per fetch | `test_phase4_integration.py`, E2E (including revocation) |
+| PWA / offline | Manifest + icons, build-stamped service worker, offline app shell and practice, outbox + sync, update flow, install prompt, storage panel, shared-device guard | `pwa.spec.ts` (production build) |
+| Accessibility | Axe (WCAG 2.0/2.1 A+AA) clean on 13 pages at desktop and phone width; no horizontal overflow; labelled controls; text alternatives for trends; basic/advanced modes; undo; confirmations | `phase4.spec.ts` |
+
+Content audit (brief §15): 98 of the 100 original technique exercises belong to a competency with a stated objective,
+instructions on the exercise page, interactive practice, scored or manual completion and `generic-technique` provenance.
+The other two (`breath-plan`, `gentle-register`) are explicitly guided-only warm-ups with no assessment. No mezmur,
+lyric, recording or traditional pattern ships; `TRADITIONAL_COLLECTION` and the published library are empty.
+
+### Defects found and fixed during Phase 4 verification
+
+1. Routes for eight new pages were not registered (silent fall-through to "Page not found") — caught by unit tests.
+2. Shell: the brand link's `aria-label` did not contain its visible text (WCAG 2.5.3) — axe, every page.
+3. Race on first sign-in: parallel `/me` calls both tried to create the user and one failed with a unique violation → provisioning retries.
+4. A transition by an account that RLS forbids to update silently changed zero rows yet returned 200 and logged a phantom event → now 403 (+ regression test).
+5. Migration downgrade could not delete `reviewer` roles under FORCE RLS → cleanup runs in system context.
+6. Service worker cache misses offline because cached responses carry `Vary: Origin` → lookups use `ignoreVary`.
+7. Guest sessions made authenticated calls (instructor inbox, library item detail) → gated on sign-in; public detail endpoint used.
+8. Several test-selector and lint issues (setState in effect, label association, control characters in regexes).
+
+## Production blockers and open items (Phase 4)
+
+* **Content review:** no traditional pattern, tuning, mezmur, lyric or lesson has been reviewed by an instructor. Amharic strings
+  (all phases) are drafts pending native review (including Phase 4's coaching and lesson text).
+* **Approved content is not yet consumed everywhere:** published `mezmur` items appear in the Library (text and metadata);
+  published patterns, tunings, courses and packages exist in the workflow but are not yet loaded into academies, the
+  curriculum or the practice studio, and published items carry no rights-cleared reference audio.
+* **Not built:** resumable uploads (not justified at the 50 MB limit); instructor-side competency confirmation UI; demonstration
+  media upload and visual melody/pattern editors in the content workspace (bodies are validated JSON); a range filter in
+  the library list (range shows on the song page); a lyrics view on the song page itself (the editor shows synchronised lyrics);
+  speech recognition (deliberately absent); a directory or messaging for instructors (deliberately absent).
+* **Unvalidated:** coaching thresholds, mastery thresholds (70) and spaced-repetition intervals have not been tested on real
+  learners; AI paths were tested only against local fakes; PWA install/offline verified in Chrome only (not Safari/iOS/Firefox);
+  accessibility verified by axe only — a manual keyboard and screen-reader audit is still required.
+* **Phase 5 scope remains:** security review/threat model, load and soak tests, backups, observability, CI hardening,
+  deployment and release evidence, cross-browser/device matrix, privacy policy and data-deletion workflow for accounts.
+
+---
+
+## Phase 3 — verified results (retained)
 
 | Check | Command | Result |
 | --- | --- | --- |

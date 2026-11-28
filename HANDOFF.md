@@ -2,16 +2,18 @@
 
 ## State
 
-Phases 1–3 are implemented and verified (see `CHECKPOINT.md`). Local commits on `main`; remote
+Phases 1–4 are implemented and verified (see `CHECKPOINT.md`). Local commits on `main`; remote
 `origin` = https://github.com/Eskinder185/zema (empty, nothing pushed). Local-only state: `.env` and the
 PostgreSQL cluster in `.data/pg` (port 54329; roles `zema` admin / `zema_app` app, dev passwords).
 
 ## Resume in 5 minutes
 
 ```bash
-pnpm db:local start && pnpm db:migrate && pnpm db:seed   # re-seed after upgrades (algorithm registry)
+pnpm db:local start && pnpm db:migrate && pnpm db:seed   # re-seed after upgrades (algorithm registry); head is migration 0004
 pnpm dev -- --worker                                     # API :8000, web :5173, worker (PostgreSQL queue)
-# E2E serves the web app on :5273 (ZEMA_E2E_WEB_PORT) so it never collides with another app on :5173
+# First administrator: sign in once, then
+#   uv run --package zema-api python -m zema_api.cli grant-role --subject <dev-subject> --role admin
+# E2E serves the web app on :5273 (dev) and a production preview on :4273 (PWA tests) (ZEMA_E2E_WEB_PORT) so it never collides with another app on :5173
 pnpm typecheck && pnpm lint && pnpm test && pnpm test:integration && pnpm test:e2e
 pnpm bench:audio                                         # regenerates docs/benchmarks/*
 ```
@@ -29,6 +31,10 @@ pnpm bench:audio                                         # regenerates docs/benc
 7. Physical instruments: run `docs/INSTRUMENT_VALIDATION.md` for kebero, tsenatsil, begena and krar; file
    reports in `docs/validation/` before changing any registry limitation.
 8. Instructors: define and review traditional patterns/tunings; import them through the authoring workflow.
+9. Manual accessibility audit: keyboard-only and screen-reader (NVDA/VoiceOver/TalkBack) passes over onboarding, practice, plan, progress, lyrics editor, content workspace.
+10. Browsers/devices for the PWA: install and offline on Safari/iOS, Android Chrome, Firefox; microphone permission and audio-session interruption on real phones.
+11. Real learners: watch whether coaching tips, spaced-review gaps and the 70-point mastery threshold feel right; adjust rule thresholds only with a version bump.
+12. Review the Amharic text of `phase4.am.json` (coaching explanations, competency titles, workflow labels).
 
 ## Phase 2 architecture summary
 
@@ -62,15 +68,37 @@ pnpm bench:audio                                         # regenerates docs/benc
 - Algorithms registered in `seed.py`: `zema.event-match`, `zema.percussion-onset`, `zema.string-pitch`
   (re-run `pnpm db:seed`). No migration in Phase 3.
 
-## Reusable engines for Phase 4
+## Phase 4 architecture summary
+
+- Learning engine (`packages/music-engine/src/learning`): `curriculum.ts` (44 competencies, manifest, validation),
+  `mastery.ts` (evidence rules, recommendations, course completion), `spaced.ts` (Leitner schedule),
+  `planner.ts` (deterministic sessions, skip/replace), `coach-rules.ts` (19 traceable rules + compatible-config trend),
+  `progress.ts` (calendar, totals, series by configuration, bests, before/after, weekly summary, achievements, goals).
+  Input is always `AttemptRecord[]` (+ `ManualMark[]`); the web store keeps it local-first and `saveAttempt`/`saveInstrumentAttempt`/
+  `saveTuneAttempt` record duration, dimensions, findings and score version.
+- Library/studio (`library/`): Ethiopic-aware search, `zema.lyrics/1` with history and LRC/SRT/VTT, `zema.lesson-package/1`
+  (safe import, always unverified drafts). AI helpers (`ai/safety.ts`): consent-gated prompts from measured findings only,
+  endpoint validation, output sanitising, plan filtering.
+- API (`services/api`): migration 0004; routers `content` (workflow), `sharing`, `studio` (lyrics, collections, learner state,
+  export), `ai` (encrypted keys, SSRF-safe `ai/client.py`), `admin` (roles). Workflow rules live in `zema_content_guard()`
+  (trigger) plus RLS; `roles.py` translates SQLSTATEs to HTTP. `zema_api.cli grant-role` bootstraps administrators.
+- Web: pages `LearnPage`, `PlannerPage`, `ProgressPage`, `AchievementsPage`, `LibraryPage`, `FavoritesPage`, `LyricsEditorPage`,
+  `InstructorPage` (+ share detail), `ContentPage`, `FeedbackPage`, `AiSettingsPage`; `features/sync` (outbox, merge,
+  `useSync`), `pwa/` (service-worker template compiled by the Vite plugin, hooks), `layout/StatusBanners`.
+  **Pitfall (again):** effects must not depend on the `useLiveTracker` return object; also avoid calling setState synchronously
+  in effects (lint rule) — load data with an inline promise chain.
+- Not wired yet: published patterns/tunings/courses/packages are not consumed by the academies; published items have no audio.
+
+## Reusable pieces for Phase 5
 
 Learner state (`store.ts`: tuningProfiles, strikeCalibrations, customPatterns, manualDone), the review-state
 fields on patterns/tuning profiles, the registry/i18n/RLS patterns, `compatible-config-hash` progress
 comparison, `Transport`, `Ensemble` mixer.
 
-## Next: Phase 4 (complete learning platform)
+## Next: Phase 5 (production engineering, security, QA, release)
 
-Personalisation and pathways, content management with instructor review workflow (draft → in-review →
-approved → published), optional AI coaching behind replaceable provider interfaces (never required), PWA/offline,
-accessibility audit, review of how instrument attempts are persisted (today: existing attempts API, metrics
-only, plus a local copy), and the Phase-3 limitations above. Do not publish unreviewed traditional content.
+Threat model and security review (RLS, workflow trigger, AI proxy, share/media paths, uploads, packages), dependency and
+secret scanning, load/soak tests for the worker and API, backups and restore drills, observability and alerting, CI hardening
+(matrix incl. production-preview E2E), deployment evidence (Docker/Cloudflare adapters are untested), cross-browser/device
+matrix, privacy policy and account-deletion workflow, content-review process with real instructors, then a release checklist.
+Do not push, publish or tag without explicit authorisation, and do not invent a remote, deployment or release.
