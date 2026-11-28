@@ -35,7 +35,9 @@ jobs:
       - run: pnpm exec eslint .
       - run: node scripts/check-registry.mjs
       - run: node scripts/check-i18n-keys.mjs
-      - run: node scripts/gen-notices.mjs --check
+      - name: Third-party notices are up to date
+        run: |
+          node scripts/gen-notices.mjs --check || { node scripts/gen-notices.mjs; git --no-pager diff -- THIRD_PARTY_NOTICES.md | head -80; exit 1; }
       - run: node scripts/gen-readiness.mjs --check
       - run: pnpm test:web
       - run: pnpm build
