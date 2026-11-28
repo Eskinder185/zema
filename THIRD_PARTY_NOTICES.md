@@ -69,7 +69,7 @@ texts are those shipped by each package. Regenerate after any dependency change;
 | use-sidecar | 1.1.3 | MIT | https://github.com/theKashey/use-sidecar |
 | zustand | 5.1.0 | MIT | https://github.com/pmndrs/zustand |
 
-## Python (production, 56 packages)
+## Python (production, 57 packages)
 
 | Package | Version | Licence | Home |
 | --- | --- | --- | --- |
@@ -127,5 +127,6 @@ texts are those shipped by each package. Regenerate after any dependency change;
 | tzdata | 2026.6 | Apache-2.0 | https://github.com/python/tzdata |
 | urllib3 | 2.8.0 | MIT | https://github.com/urllib3/urllib3/blob/main/CHANGES.rst |
 | uvicorn | 0.54.0 | BSD-3-Clause | https://uvicorn.dev/ |
+| uvloop | 0.23.0 | Apache Software License; MIT License | UNKNOWN |
 | watchfiles | 1.3.0 | MIT License | https://github.com/samuelcolvin/watchfiles |
 | websockets | 17.4 | BSD-3-Clause | https://github.com/python-websockets/websockets |

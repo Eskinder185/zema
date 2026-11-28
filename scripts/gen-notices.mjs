@@ -29,6 +29,14 @@ const prod = new Set(
     .filter(Boolean),
 );
 const pyRows = py.filter((p) => prod.has(p.Name.toLowerCase().replace(/[-_.]+/g, '-'))).map((p) => [p.Name, p.Version, p.License, p.URL ?? '']);
+// Packages the lockfile installs on one operating system only. Listing both keeps the file identical on every platform
+// (CI runs on Linux, development on Windows). Versions must match uv.lock; the entries are used only when the local
+// environment lacks the package.
+const PLATFORM_ONLY = [
+  ['tzdata', '2026.6', 'Apache-2.0', 'https://github.com/python/tzdata'],
+  ['uvloop', '0.23.0', 'Apache Software License; MIT License', 'UNKNOWN'],
+];
+for (const row of PLATFORM_ONLY) if (!pyRows.some((r) => r[0].toLowerCase() === row[0])) pyRows.push(row);
 const norm = (l) => l.replace(/\s+/g, ' ');
 const table = (rows) => ['| Package | Version | Licence | Home |', '| --- | --- | --- | --- |', ...rows.sort((a, b) => a[0].localeCompare(b[0])).map((r) => `| ${r[0]} | ${r[1]} | ${norm(r[2])} | ${r[3]} |`)].join('\n');
 const flagged = [...jsRows, ...pyRows].filter((r) => /GPL|MPL|EPL|CC-BY-SA|AGPL/i.test(r[2]));
