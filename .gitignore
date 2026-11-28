@@ -53,7 +53,10 @@ content/private/
 *.ckpt
 *.safetensors
 *.bin
-models/
+/models/
+/services/*/models/
+/packages/*/models/
+/.models/
 
 # OS / editor
 .DS_Store
