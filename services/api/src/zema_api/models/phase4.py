@@ -207,7 +207,7 @@ class AiProviderConfig(Base):
 
 
 class LearnerState(Base):
-    """Synchronised learner settings (profile extras, plan overrides, goals, manual marks, collections cache)."""
+    """Synchronised learner settings (profile extras, plan overrides, goals, manual marks, collections)."""
 
     __tablename__ = "learner_state"
 

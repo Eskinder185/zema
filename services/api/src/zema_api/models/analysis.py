@@ -38,7 +38,8 @@ class ReferencePitchContour(Base):
     __tablename__ = "reference_pitch_contours"
     __table_args__ = (
         CheckConstraint(
-            in_check("verification_status", ("automatic-unverified", "reviewed", "approved")), name="verification"
+            in_check("verification_status", ("automatic-unverified", "reviewed", "approved")),
+            name="verification",
         ),
     )
 
@@ -79,7 +80,9 @@ class ReferenceMelodyVersion(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    contour_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("reference_pitch_contours.id", ondelete="CASCADE"))
+    contour_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("reference_pitch_contours.id", ondelete="CASCADE")
+    )
     owner_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     version: Mapped[int] = mapped_column(Integer)
     parent_version: Mapped[int | None] = mapped_column(Integer)

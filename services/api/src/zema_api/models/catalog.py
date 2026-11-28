@@ -133,7 +133,9 @@ class ContentRight(Base):
     __tablename__ = "content_rights"
     __table_args__ = (
         CheckConstraint(in_check("license", LICENSES), name="license"),
-        CheckConstraint("valid_until IS NULL OR valid_from IS NULL OR valid_until >= valid_from", name="validity"),
+        CheckConstraint(
+            "valid_until IS NULL OR valid_from IS NULL OR valid_until >= valid_from", name="validity"
+        ),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -157,8 +159,12 @@ class MediaAsset(Base):
     __table_args__ = (
         CheckConstraint(in_check("kind", ("audio", "image", "video", "document")), name="kind"),
         CheckConstraint(in_check("visibility", ("private", "unlisted", "public")), name="visibility"),
-        CheckConstraint("owner_id IS NOT NULL OR rights_id IS NOT NULL", name="platform_media_requires_rights"),
-        CheckConstraint(in_check("variant", ("original", "playback", "recording", "artifact")), name="variant"),
+        CheckConstraint(
+            "owner_id IS NOT NULL OR rights_id IS NOT NULL", name="platform_media_requires_rights"
+        ),
+        CheckConstraint(
+            in_check("variant", ("original", "playback", "recording", "artifact")), name="variant"
+        ),
         Index("ix_media_assets_owner_created", "owner_id", "created_at"),
         Index(
             "uq_media_assets_owner_checksum",
@@ -182,7 +188,9 @@ class MediaAsset(Base):
     visibility: Mapped[str] = mapped_column(String(16), default="private", server_default="private")
     rights_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("content_rights.id", ondelete="RESTRICT"))
     variant: Mapped[str] = mapped_column(String(16), default="original", server_default="original")
-    derived_from_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("media_assets.id", ondelete="CASCADE"))
+    derived_from_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="CASCADE")
+    )
     original_filename: Mapped[str | None] = mapped_column(String(255))
     created_at: Mapped[datetime] = created_at()
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -193,7 +201,8 @@ class Mezmur(Base):
     __table_args__ = (
         _publication_check(),
         CheckConstraint(
-            "liturgical_mode IS NULL OR " + in_check("liturgical_mode", ("geez", "ezel", "araray")), name="mode"
+            "liturgical_mode IS NULL OR " + in_check("liturgical_mode", ("geez", "ezel", "araray")),
+            name="mode",
         ),
         CheckConstraint("difficulty BETWEEN 1 AND 5", name="difficulty"),
     )
@@ -216,7 +225,9 @@ class MezmurVersion(Base):
     __tablename__ = "mezmur_versions"
     __table_args__ = (
         UniqueConstraint("mezmur_id", "version_label"),
-        CheckConstraint("reference_audio_id IS NULL OR rights_id IS NOT NULL", name="reference_requires_rights"),
+        CheckConstraint(
+            "reference_audio_id IS NULL OR rights_id IS NOT NULL", name="reference_requires_rights"
+        ),
         Index(
             "uq_mezmur_versions_one_current",
             "mezmur_id",
@@ -228,7 +239,9 @@ class MezmurVersion(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     mezmur_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("mezmurs.id", ondelete="RESTRICT"), index=True)
     version_label: Mapped[str] = mapped_column(String(64))
-    reference_audio_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("media_assets.id", ondelete="RESTRICT"))
+    reference_audio_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="RESTRICT")
+    )
     rights_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("content_rights.id", ondelete="RESTRICT"))
     tonic_midi: Mapped[float | None] = mapped_column(Float)
     tempo_bpm: Mapped[float | None] = mapped_column(Float)
@@ -297,13 +310,17 @@ class Exercise(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    lesson_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("lessons.id", ondelete="CASCADE"), index=True)
+    lesson_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("lessons.id", ondelete="CASCADE"), index=True
+    )
     kind: Mapped[str] = mapped_column(String(20))
     config: Mapped[dict[str, Any]] = mapped_column(default=dict)
     reference_contour_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("reference_pitch_contours.id", ondelete="RESTRICT")
     )
-    rhythm_pattern_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("rhythm_patterns.id", ondelete="RESTRICT"))
+    rhythm_pattern_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("rhythm_patterns.id", ondelete="RESTRICT")
+    )
     scoring_algorithm_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("analysis_algorithms.id", ondelete="RESTRICT")
     )

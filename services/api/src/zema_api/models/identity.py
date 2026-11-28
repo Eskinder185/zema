@@ -4,7 +4,17 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, Float, ForeignKey, Index, SmallInteger, String, UniqueConstraint
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    SmallInteger,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from zema_api.models.base import Base, created_at, in_check, updated_at, uuid_pk
@@ -48,7 +58,8 @@ class Profile(Base):
     __tablename__ = "profiles"
     __table_args__ = (
         CheckConstraint(
-            f"experience_level IS NULL OR {in_check('experience_level', EXPERIENCE_LEVELS)}", name="experience"
+            f"experience_level IS NULL OR {in_check('experience_level', EXPERIENCE_LEVELS)}",
+            name="experience",
         ),
     )
 
@@ -69,11 +80,15 @@ class UserPreferences(Base):
     __table_args__ = (
         CheckConstraint(in_check("language", ("en", "am")), name="language"),
         CheckConstraint(in_check("theme", ("system", "light", "dark")), name="theme"),
-        CheckConstraint("recording_retention_days IS NULL OR recording_retention_days BETWEEN 1 AND 3650", name="retention"),
+        CheckConstraint(
+            "recording_retention_days IS NULL OR recording_retention_days BETWEEN 1 AND 3650",
+            name="retention",
+        ),
     )
 
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
-    #: Imported recordings older than this many days are deleted automatically (NULL = keep until deleted by the user).
+    #: Imported recordings older than this many days are deleted automatically
+    #: (NULL = keep until deleted by the user).
     recording_retention_days: Mapped[int | None] = mapped_column(SmallInteger)
     language: Mapped[str] = mapped_column(String(8), default="en", server_default="en")
     theme: Mapped[str] = mapped_column(String(8), default="system", server_default="system")
@@ -92,7 +107,9 @@ class VocalProfile(Base):
     __tablename__ = "vocal_profiles"
     __table_args__ = (
         CheckConstraint(in_check("confidence", ("insufficient", "low", "moderate")), name="confidence"),
-        CheckConstraint("lowest_midi IS NULL OR highest_midi IS NULL OR lowest_midi <= highest_midi", name="range"),
+        CheckConstraint(
+            "lowest_midi IS NULL OR highest_midi IS NULL OR lowest_midi <= highest_midi", name="range"
+        ),
         Index("ix_vocal_profiles_user_measured", "user_id", "measured_at"),
     )
 

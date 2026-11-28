@@ -58,7 +58,9 @@ class InstructorReview(Base):
     __table_args__ = (CheckConstraint("rating IS NULL OR rating BETWEEN 1 AND 5", name="rating"),)
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    session_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("practice_sessions.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("practice_sessions.id", ondelete="CASCADE"), index=True
+    )
     learner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     #: [{"at_s": 12.3, "text": "...", "lang": "am"}]
@@ -74,7 +76,10 @@ class PublicationEvent(Base):
     __tablename__ = "publication_events"
     __table_args__ = (
         CheckConstraint(
-            in_check("entity_type", ("course", "lesson", "mezmur", "learning_pathway", "rhythm_pattern", "content_item")),
+            in_check(
+                "entity_type",
+                ("course", "lesson", "mezmur", "learning_pathway", "rhythm_pattern", "content_item"),
+            ),
             name="entity_type",
         ),
         CheckConstraint(in_check("to_status", PUBLICATION_STATUSES), name="to_status"),
@@ -96,7 +101,10 @@ class AuditEvent(Base):
 
     __tablename__ = "audit_events"
     # No RETURNING: RLS lets users append audit rows but not read them back.
-    __table_args__ = (Index("ix_audit_events_entity", "entity_type", "entity_id"), {"implicit_returning": False})
+    __table_args__ = (
+        Index("ix_audit_events_entity", "entity_type", "entity_id"),
+        {"implicit_returning": False},
+    )
 
     #: Client-generated UUID so inserts need neither RETURNING nor a sequence pre-fetch.
     id: Mapped[uuid.UUID] = uuid_pk()

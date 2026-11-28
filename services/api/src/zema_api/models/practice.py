@@ -22,7 +22,9 @@ class PracticeSession(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     academy_id: Mapped[str | None] = mapped_column(ForeignKey("academies.id", ondelete="SET NULL"))
     exercise_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("exercises.id", ondelete="SET NULL"))
-    mezmur_version_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("mezmur_versions.id", ondelete="RESTRICT"))
+    mezmur_version_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("mezmur_versions.id", ondelete="RESTRICT")
+    )
     #: The exact reference artifact scored against — preserved even after re-analysis.
     reference_contour_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("reference_pitch_contours.id", ondelete="RESTRICT")
@@ -34,8 +36,12 @@ class PracticeSession(Base):
     input_device_label: Mapped[str | None] = mapped_column(String(255))
     latency_ms: Mapped[float | None] = mapped_column(Float)
     latency_source: Mapped[str | None] = mapped_column(String(32))
-    recording_asset_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("media_assets.id", ondelete="SET NULL"))
-    library_item_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("library_items.id", ondelete="SET NULL"))
+    recording_asset_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("media_assets.id", ondelete="SET NULL")
+    )
+    library_item_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("library_items.id", ondelete="SET NULL")
+    )
     melody_version_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("reference_melody_versions.id", ondelete="RESTRICT")
     )
@@ -58,7 +64,9 @@ class PerformanceMetric(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    session_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("practice_sessions.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("practice_sessions.id", ondelete="CASCADE"), index=True
+    )
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     scoring_algorithm_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("analysis_algorithms.id", ondelete="RESTRICT")
@@ -76,7 +84,9 @@ class MistakeEvent(Base):
     __table_args__ = (CheckConstraint("end_s >= start_s", name="timing"),)
 
     id: Mapped[uuid.UUID] = uuid_pk()
-    session_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("practice_sessions.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("practice_sessions.id", ondelete="CASCADE"), index=True
+    )
     metric_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("performance_metrics.id", ondelete="CASCADE"))
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     kind: Mapped[str] = mapped_column(String(32))
@@ -117,14 +127,18 @@ class UserAchievement(Base):
     __tablename__ = "user_achievements"
 
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
-    achievement_id: Mapped[str] = mapped_column(ForeignKey("achievements.id", ondelete="CASCADE"), primary_key=True)
+    achievement_id: Mapped[str] = mapped_column(
+        ForeignKey("achievements.id", ondelete="CASCADE"), primary_key=True
+    )
     awarded_at: Mapped[datetime] = created_at()
     evidence: Mapped[dict[str, Any]] = mapped_column(default=dict)
 
 
 class Favorite(Base):
     __tablename__ = "favorites"
-    __table_args__ = (CheckConstraint(in_check("target_type", ("mezmur", "exercise", "lesson")), name="target_type"),)
+    __table_args__ = (
+        CheckConstraint(in_check("target_type", ("mezmur", "exercise", "lesson")), name="target_type"),
+    )
 
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     target_type: Mapped[str] = mapped_column(String(16), primary_key=True)

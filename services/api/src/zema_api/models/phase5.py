@@ -10,10 +10,12 @@ from zema_api.models.base import Base
 
 
 class WorkerHeartbeat(Base):
-    """Written by each worker every few seconds so operators can see which workers are alive (system context only)."""
+    """Written by each worker every few seconds so operators can see which workers are alive."""
 
     __tablename__ = "worker_heartbeats"
 
     worker_id: Mapped[str] = mapped_column(String(120), primary_key=True)
-    seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    seen_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
     info: Mapped[dict[str, Any]] = mapped_column(default=dict)
