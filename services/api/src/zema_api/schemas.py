@@ -79,6 +79,7 @@ class PreferencesRead(BaseModel):
     reduced_motion: bool
     high_contrast: bool
     large_text: bool
+    recording_retention_days: int | None = None
     updated_at: datetime
 
 
@@ -88,6 +89,8 @@ class PreferencesUpdate(BaseModel):
     reduced_motion: bool | None = None
     high_contrast: bool | None = None
     large_text: bool | None = None
+    #: Imported recordings older than this many days are deleted automatically (1-3650). Send 0 to keep them.
+    recording_retention_days: int | None = Field(default=None, ge=0, le=3650)
 
 
 JobType = Literal["diagnostics.ping", "audio.selftest"]

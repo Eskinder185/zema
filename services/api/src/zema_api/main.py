@@ -2,12 +2,13 @@
 
 import logging
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
 
 from zema_api import __version__
 from zema_api.config import get_settings
+from zema_api.middleware import HardeningMiddleware
+from zema_api.observability import configure_logging
 from zema_api.routers import (
     academies,
     admin,
@@ -30,6 +31,7 @@ logger = logging.getLogger("zema.api")
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    configure_logging(settings.log_format, settings.log_level)
     app = FastAPI(
         title="ZEMA API",
         version=__version__,
@@ -43,16 +45,12 @@ def create_app() -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allow_headers=["Authorization", "Content-Type", "X-Zema-Dev-User", "X-Zema-Dev-Name"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Zema-Dev-User", "X-Zema-Dev-Name"],
+        expose_headers=["X-Request-ID", "Retry-After"],
+        max_age=600,
     )
 
-    @app.middleware("http")
-    async def security_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
-        response: Response = await call_next(request)
-        response.headers.setdefault("X-Content-Type-Options", "nosniff")
-        response.headers.setdefault("Referrer-Policy", "no-referrer")
-        response.headers.setdefault("Cache-Control", "no-store")
-        return response
+    app.add_middleware(HardeningMiddleware, settings=settings)
 
     routers = (health, meta, academies, me, jobs, library, media, analyses, practice)
     for module in (*routers, content, sharing, studio, ai, admin):

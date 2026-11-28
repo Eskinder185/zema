@@ -61,7 +61,7 @@ test('a real virtual-input attempt appears in the progress center with its measu
   await expect(page.getByTestId('home-practice')).toContainText('You practised on 1 of the last 28 days');
 });
 
-const PAGES = ['/', '/pathways', '/practice-plan', '/history', '/achievements', '/library', '/favorites', '/feedback', '/instructor', '/content', '/settings', '/settings/ai', '/academies/krar'];
+const PAGES = ['/', '/pathways', '/practice-plan', '/history', '/achievements', '/library', '/favorites', '/feedback', '/instructor', '/content', '/settings', '/settings/ai', '/settings/audio', '/account', '/operations', '/academies/krar', '/academies/begena', '/help'];
 
 for (const mode of ['desktop', 'phone'] as const) {
   test(`accessibility (axe) and layout on ${mode}`, async ({ page }) => {
@@ -72,7 +72,7 @@ for (const mode of ['desktop', 'phone'] as const) {
       await page.goto(path);
       await page.getByRole('main').waitFor();
       await page.waitForTimeout(250);
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       for (const v of results.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical'))
         problems.push(`${path}: ${v.id} (${v.impact}) ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

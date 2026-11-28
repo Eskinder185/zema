@@ -7,9 +7,11 @@ import '@fontsource-variable/noto-serif-ethiopic';
 import './index.css';
 import './app/i18n';
 import App from './App';
+import { watchSession } from './features/auth/supabase';
 import { registerServiceWorker } from './pwa/pwa';
 
 registerServiceWorker();
+watchSession();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

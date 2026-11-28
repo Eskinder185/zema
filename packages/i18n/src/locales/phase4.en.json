@@ -182,7 +182,8 @@
   "nav": {
     "planner": "Practice plan",
     "feedback": "Teacher feedback",
-    "aiSettings": "AI assistance (optional)"
+    "aiSettings": "AI assistance (optional)",
+    "operations": "Operations"
   },
   "learn": {
     "intro": "Open any academy and any lesson at any time. ZEMA only suggests what to try next, based on what you have shown in practice — nothing is locked.",
@@ -1029,11 +1030,102 @@
       "syncing": "Syncing…",
       "synced": "In step with your account.",
       "offline": "Offline: changes are kept here and will sync later.",
-      "error": "Sync could not finish. It will retry."
+      "error": "Sync could not finish. It will retry.",
+      "expired": "Your session has expired: sign in again to sync. Changes are kept here."
     },
     "syncNow": "Sync now",
     "deleteAll": "Delete all data on this device",
     "deleteConfirm": "Delete all practice history, drafts, tunings, calibrations and imported sounds from this device? Your account data on the server is not affected. This cannot be undone.",
-    "deleted": "Data on this device deleted."
+    "deleted": "Data on this device deleted.",
+    "sessionExpired": "Your account session has expired or is no longer valid. Practice and your local history keep working; sign in again to sync.",
+    "signInAgain": "Sign in again"
+  },
+  "privacy": {
+    "title": "Privacy and your recordings",
+    "intro": "You decide what is kept. Nothing is used to train any model, and nothing is shared with an AI provider without your explicit opt-in.",
+    "microphone": "The microphone is only used while you press Start. Your singing and playing are analysed on this device and are not uploaded. Recordings you import are private to you until you choose to share one with a named instructor.",
+    "retention": "Automatically delete my imported recordings",
+    "keep": "Keep until I delete them",
+    "afterDays": "After {{n}} days",
+    "retentionNote": "Applies to recordings you imported (not to your practice results). The cleanup runs hourly on the server.",
+    "saved": "Saved.",
+    "failed": "That did not work. Check your connection and try again.",
+    "deleteTitle": "Delete my account",
+    "deleteBody": "Permanently deletes your recordings, practice history, lyrics, collections, shares, AI settings and unpublished content, and anonymises your account. Published content you authored stays, attributed to a deleted account. This cannot be undone.",
+    "typeToConfirm": "Type {{phrase}} to confirm",
+    "deleteButton": "Delete my account permanently"
+  },
+  "ops": {
+    "intro": "Operational status for administrators: counts, ages and timings only — never recordings, lyrics or personal content.",
+    "adminOnly": "Only administrators can see operational status.",
+    "failed": "Status could not be loaded.",
+    "alerts": "Alerts",
+    "attention": "Needs attention",
+    "healthy": "Healthy",
+    "noAlerts": "No alert thresholds are exceeded.",
+    "api": "API and dependencies",
+    "requests": "Requests (since start)",
+    "errorRate": "Server error rate",
+    "p95": "Latency p95",
+    "authFailures": "Failed authentications",
+    "rateLimited": "Requests rate-limited",
+    "database": "Database",
+    "storage": "Storage",
+    "down": "DOWN",
+    "queue": "Processing queue",
+    "oldest": "Oldest queued",
+    "failed24": "Failed in 24 h",
+    "workers": "Workers",
+    "noWorkers": "No worker has reported yet.",
+    "seen": "seen {{s}} s ago",
+    "alert": {
+      "queue-backlog": {
+        "title": "Processing backlog",
+        "action": "Check the worker is running and not stuck; look at failed jobs; scale workers or raise concurrency."
+      },
+      "no-live-worker": {
+        "title": "No live worker",
+        "action": "Start or restart the worker process; check its logs and database connectivity."
+      },
+      "job-failures": {
+        "title": "Repeated job failures",
+        "action": "Inspect recent failures by type (never open recordings); look for a bad deploy, disk full or a corrupt-media wave."
+      },
+      "api-error-rate": {
+        "title": "High API error rate",
+        "action": "Check API logs by request id, the database and storage status; roll back the last deploy if it correlates."
+      },
+      "api-latency": {
+        "title": "Slow API responses",
+        "action": "Check database load and the top routes by mean time; look for heavy exports or analysis running in the API."
+      },
+      "auth-abuse": {
+        "title": "Many failed sign-ins",
+        "action": "Likely token guessing or a misconfigured client; the limiter is already blocking; consider an edge block for the source."
+      },
+      "storage-failure": {
+        "title": "Storage check failed",
+        "action": "Check disk space or bucket credentials and permissions; uploads and playback will fail until fixed."
+      }
+    }
+  },
+  "imports": {
+    "loadFailed": "Your library could not be loaded: the service is unavailable or unreachable. Your recordings are safe; nothing was changed.",
+    "retry": "Try again"
+  },
+  "auth": {
+    "notConfiguredBadge": "Not configured",
+    "signedInAs": "Signed in as {{name}}",
+    "signedUp": "Account created and signed in.",
+    "confirmEmail": "Check your e-mail to confirm the account, then sign in.",
+    "badCredentials": "The e-mail or password is not correct.",
+    "failed": "Sign-in failed. Check your connection and try again.",
+    "email": "E-mail",
+    "password": "Password (at least 8 characters)",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "createAccount": "Create an account instead",
+    "haveAccount": "I already have an account",
+    "note": "Your session lasts while this tab stays open. Your password is sent only to the authentication service."
   }
 }

@@ -22,7 +22,7 @@ COPY services/api services/api
 COPY services/worker services/worker
 COPY packages/audio-engine packages/audio-engine
 COPY content/catalog content/catalog
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --all-packages
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --all-packages --all-extras
 RUN useradd --create-home --uid 10001 zema && mkdir -p /app/.storage && chown zema /app/.storage
 USER zema
 ENV ZEMA_CONTENT_DIR=/app/content ZEMA_STORAGE_LOCAL_ROOT=/app/.storage

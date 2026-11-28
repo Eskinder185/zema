@@ -55,7 +55,15 @@ export function useLiveTracker(deviceId: string | null) {
   const start = useCallback(async () => {
     await teardown();
     setError(null);
-    const ctx = acquireAudioContext();
+    let ctx: AudioContext;
+    try {
+      ctx = acquireAudioContext();
+    } catch (e) {
+      // No Web Audio (very old browser): show the "unsupported" message instead of an unhandled rejection.
+      setError(toAudioEngineError(e));
+      setState('error');
+      return;
+    }
     ctxRef.current = ctx;
     const session = new MicrophoneSession({ workletUrl: frameProcessorUrl, deviceId: deviceId ?? undefined, context: ctx, frameSize: 2048, hopSize: 512 });
     sessionRef.current = session;

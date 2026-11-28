@@ -58,6 +58,16 @@ class Settings(BaseSettings):
     ai_request_timeout_s: float = 30.0
     ai_max_response_bytes: int = 200_000
 
+    # Hardening and observability ---------------------------------------
+    #: Per-principal, cost-based request limits (in-process: one API replica, or add an edge limiter).
+    rate_limit_enabled: bool = True
+    #: Trust X-Forwarded-For for the client address (ONLY when a reverse proxy you control sets it).
+    trusted_proxy: bool = False
+    #: JSON bodies above this size are refused with 413 (uploads use their own streaming limit).
+    max_json_body_kb: int = 1024
+    log_format: Literal["json", "text"] = "json"
+    log_level: str = "INFO"
+
     # Jobs ---------------------------------------------------------------
     #: "postgres" (SKIP LOCKED polling; no extra service) or "redis" (Streams consumer group).
     queue_backend: Literal["postgres", "redis"] = "postgres"

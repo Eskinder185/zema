@@ -134,3 +134,41 @@ test('shared device: another account’s local data is never mixed in or synced,
   await page.getByRole('tab', { name: 'Kebero' }).click();
   await expect(page.getByTestId('comp-keb.pulse').getByText('Not started')).toBeVisible();
 });
+
+
+test('Content-Security-Policy and security headers are enforced and the app runs under them', async ({ page, request }) => {
+  test.setTimeout(90_000);
+  const res = await request.get('/');
+  const h = res.headers();
+  expect(h['content-security-policy']).toContain("script-src 'self'");
+  expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(h['content-security-policy']).toContain("object-src 'none'");
+  expect(h['x-frame-options']).toBe('DENY');
+  expect(h['x-content-type-options']).toBe('nosniff');
+  expect(h['permissions-policy']).toContain('microphone=(self)');
+  expect(h['strict-transport-security']).toContain('max-age');
+
+  const violations: string[] = [];
+  page.on('console', (m) => /Content Security Policy|Refused to/i.test(m.text()) && violations.push(m.text()));
+  await page.goto('/');
+  // Inline script injection is blocked (eval is excluded by the policy text: there is no 'unsafe-eval'; the CDP evaluate
+  // call itself is exempt from CSP, so it cannot be used to test eval).
+  expect(h['content-security-policy']).not.toContain('unsafe-eval');
+  const injected = await page.evaluate(() => {
+    const el = document.createElement('script');
+    el.textContent = 'window.__pwned = true';
+    document.head.appendChild(el);
+    return (window as unknown as { __pwned?: boolean }).__pwned === true;
+  });
+  expect(injected).toBe(false);
+  // The real pipeline (AudioWorklet, workers, blob media, microphone) works under the policy.
+  for (const path of ['/pathways', '/history', '/library', '/settings/ai', '/academies/kebero']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+  }
+  await page.goto('/settings/audio');
+  await page.getByRole('button', { name: 'Start microphone' }).click();
+  await expect(page.getByRole('status').getByText('Listening').first()).toBeVisible({ timeout: 15_000 });
+  await page.getByRole('button', { name: /Stop microphone/ }).click();
+  expect(violations.filter((v) => !/inline script|unsafe-eval|'unsafe-eval'/.test(v) || /worklet|worker|blob/i.test(v))).toEqual([]);
+});

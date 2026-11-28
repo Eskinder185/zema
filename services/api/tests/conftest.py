@@ -112,3 +112,12 @@ def client() -> Iterator[TestClient]:
 
     with TestClient(create_app()) as c:
         yield c
+
+
+@pytest.fixture
+def storage_env(db_env: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Database plus an isolated local media store and the PostgreSQL job queue."""
+    monkeypatch.setenv("ZEMA_STORAGE_LOCAL_ROOT", str(tmp_path / "storage"))
+    monkeypatch.setenv("ZEMA_QUEUE_BACKEND", "postgres")
+    get_settings.cache_clear()
+    return tmp_path / "storage"

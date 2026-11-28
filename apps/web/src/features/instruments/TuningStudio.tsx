@@ -9,6 +9,7 @@ import { usePreferences, useProfile } from '../../app/store';
 import { useLiveTracker } from '../audio/useLiveTracker';
 import { MicBar } from '../practice/MicBar';
 import { saveTuneAttempt } from './history';
+import { createAudioContext } from '../audio/sharedContext';
 
 type Instr = 'begena' | 'krar';
 const MAX = { begena: 10, krar: 6 } as const;
@@ -108,7 +109,7 @@ export function TuningStudio({ instrument }: { instrument: Instr }) {
   const playTone = (string: number) => {
     const hz = active ? stringHz(active, string) : null;
     if (!hz) return;
-    const ctx = new AudioContext();
+    const ctx = createAudioContext();
     const data = renderPluck(hz, ctx.sampleRate, 2.2, 0.35, 0.8);
     const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
     buf.copyToChannel(data as Float32Array<ArrayBuffer>, 0);

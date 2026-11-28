@@ -6,8 +6,23 @@
 let ctx: AudioContext | null = null;
 let users = 0;
 
+type AudioContextCtor = typeof AudioContext;
+
+/** Throws a TypeError (mapped to the "unsupported" audio error) when Web Audio is missing, instead of a ReferenceError. */
+function audioContextClass(): AudioContextCtor {
+  const g = globalThis as unknown as { AudioContext?: AudioContextCtor; webkitAudioContext?: AudioContextCtor };
+  const Ctor = g.AudioContext ?? g.webkitAudioContext;
+  if (!Ctor) throw new TypeError('Web Audio (AudioContext) is not available in this browser');
+  return Ctor;
+}
+
+/** A standalone AudioContext (previews, tone playback) with the same graceful failure and prefixed fallback. */
+export function createAudioContext(options?: AudioContextOptions): AudioContext {
+  return new (audioContextClass())(options);
+}
+
 export function acquireAudioContext(): AudioContext {
-  if (!ctx || ctx.state === 'closed') ctx = new AudioContext({ latencyHint: 'interactive' });
+  if (!ctx || ctx.state === 'closed') ctx = new (audioContextClass())({ latencyHint: 'interactive' });
   users++;
   return ctx;
 }

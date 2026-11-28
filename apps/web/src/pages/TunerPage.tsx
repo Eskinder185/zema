@@ -11,6 +11,7 @@ import { usePreferences } from '../app/store';
 import { useLiveTracker } from '../features/audio/useLiveTracker';
 import { MicBar } from '../features/practice/MicBar';
 import { PageHeader } from '../layout/PageHeader';
+import { createAudioContext } from '../features/audio/sharedContext';
 
 interface Reading {
   hz: number;
@@ -69,7 +70,7 @@ export default function TunerPage() {
   );
 
   const playReference = () => {
-    const ctx = new AudioContext();
+    const ctx = createAudioContext();
     const data = renderNotes([{ start: 0.05, duration: 1.5, hz: midiToHz(tonic, a4) }], { sampleRate: ctx.sampleRate });
     const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
     buf.copyToChannel(data as Float32Array<ArrayBuffer>, 0);

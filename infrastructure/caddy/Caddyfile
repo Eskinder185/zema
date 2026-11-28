@@ -1,0 +1,31 @@
+# Reverse proxy with automatic HTTPS. Set ZEMA_DOMAIN (and ZEMA_ACME_EMAIL) in .env.production.
+{
+	email {$ZEMA_ACME_EMAIL}
+	# Never expose an admin/management endpoint on a public interface.
+	admin off
+}
+
+{$ZEMA_DOMAIN} {
+	encode zstd gzip
+
+	# API and signed media: bound request bodies (uploads are also limited inside the API).
+	handle /api/* {
+		request_body {
+			max_size 64MB
+		}
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {remote_host}
+			health_uri /api/health
+			health_interval 15s
+		}
+	}
+
+	handle {
+		reverse_proxy web:8080
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

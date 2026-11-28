@@ -1,0 +1,41 @@
+# OPTIONAL: a separate NVIDIA GPU worker on ANOTHER machine (for example a home server). The GPU machine only makes
+# OUTBOUND connections to the database and queue over a private network (WireGuard/Tailscale); it exposes nothing and
+# needs no public inbound access. Requires the NVIDIA Container Toolkit. Use with:
+#   docker compose --env-file .env.gpu-worker -f docker-compose.gpu-worker.yml up -d --build
+# The database and Redis must be reachable ONLY on the private network address (never the public interface).
+name: zema-gpu-worker
+
+services:
+  worker-gpu:
+    build: { context: ., dockerfile: infrastructure/docker/python.Dockerfile, target: worker }
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: ["/tmp:size=4g"]
+    environment:
+      ZEMA_ENV: production
+      ZEMA_AUTH_DEV_ENABLED: "false"
+      ZEMA_DATABASE_URL: ${ZEMA_DATABASE_URL:?private-network database URL}
+      ZEMA_REDIS_URL: ${ZEMA_REDIS_URL:?private-network redis URL}
+      ZEMA_QUEUE_BACKEND: redis
+      ZEMA_MEDIA_SIGNING_KEY: ${ZEMA_MEDIA_SIGNING_KEY:?}
+      ZEMA_AI_SECRET_KEY: ${ZEMA_AI_SECRET_KEY:?}
+      ZEMA_STORAGE_BACKEND: s3 # the GPU host cannot share the API's local volume: use object storage
+      ZEMA_S3_BUCKET: ${ZEMA_S3_BUCKET:?}
+      ZEMA_S3_ENDPOINT_URL: ${ZEMA_S3_ENDPOINT_URL:-}
+      ZEMA_S3_ACCESS_KEY_ID: ${ZEMA_S3_ACCESS_KEY_ID:?}
+      ZEMA_S3_SECRET_ACCESS_KEY: ${ZEMA_S3_SECRET_ACCESS_KEY:?}
+      ZEMA_WORKER_DEVICE: cuda
+      ZEMA_WORKER_CONCURRENCY: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    mem_limit: 8g
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }

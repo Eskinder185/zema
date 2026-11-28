@@ -11,6 +11,7 @@ import { loadAudioBuffer, useLibraryItem } from '../features/library/useLibraryI
 import type { LoadedItem } from '../features/library/useLibraryItem';
 import { PageHeader } from '../layout/PageHeader';
 import { api } from '../lib/api';
+import { createAudioContext } from '../features/audio/sharedContext';
 
 const toMidi = (hz: number) => 69 + 12 * Math.log2(hz / 440);
 const REGION_COLORS: Record<string, string> = { phrase: '#1f4fd155', ornament: '#b4862b55', 'flexible-timing': '#19734e44', silence: '#59607a33' };
@@ -128,7 +129,7 @@ function MelodyEditor({ data, reload }: { data: LoadedItem; reload: () => Promis
   const playSelection = async () => {
     if (!data.item.playback_asset_id) return;
     if (!audioRef.current) {
-      const ctx = new AudioContext();
+      const ctx = createAudioContext();
       audioRef.current = { ctx, buffer: await loadAudioBuffer(ctx, data.item.playback_asset_id) };
     }
     const { ctx, buffer } = audioRef.current;

@@ -23,6 +23,7 @@ import type { Comparison } from './ResultPanel';
 import { saveAttempt } from './history';
 import { usePracticeRun } from './usePracticeRun';
 import type { RunPlan } from './usePracticeRun';
+import { createAudioContext } from '../audio/sharedContext';
 
 function mix(len: number, ...parts: Float32Array[]): Float32Array {
   const out = new Float32Array(len);
@@ -38,7 +39,7 @@ function EarTraining({ def, tonic }: { def: ExerciseDef; tonic: number }) {
   const [score, setScore] = useState({ right: 0, total: 0 });
   const interval = useMemo(() => [3, -2, 5, -4, 7, -1, 2, -5][round % 8]!, [round]);
   const play = async () => {
-    const ctx = new AudioContext();
+    const ctx = createAudioContext();
     const notes = [
       { start: 0.1, duration: 0.7, hz: midiToHz(tonic) },
       { start: 1.0, duration: 0.7, hz: midiToHz(tonic + interval) },

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, StatusBadge } from '@zema/ui';
 import { deleteSample, getSample, putSample, sampleKey } from './sounds';
 import type { StoredSample } from './sounds';
+import { createAudioContext } from '../audio/sharedContext';
 
 const TYPES: Record<string, string[]> = { kebero: ['left', 'right'], tsenatsil: ['shake'], begena: ['string'], krar: ['string', 'strum', 'mute'] };
 
@@ -26,7 +27,7 @@ export function SamplesPanel({ instrument }: { instrument: string }) {
     try {
       if (file.size > 5 * 1024 * 1024) throw new RangeError(t('inst.samples.tooLarge'));
       if (!license.trim()) throw new RangeError(t('inst.samples.licenseRequired'));
-      const ctx = new AudioContext();
+      const ctx = createAudioContext();
       const buf = await ctx.decodeAudioData(await file.arrayBuffer());
       void ctx.close();
       if (buf.duration > 6) throw new RangeError(t('inst.samples.tooLong'));

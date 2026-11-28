@@ -84,6 +84,7 @@ export const APP_ROUTES: AppRoute[] = [
   { id: 'feedback', path: '/feedback', group: 'progress', icon: MessageSquareText, status: 'available', requirementIds: ['SHARE-001'] },
   { id: 'achievements', path: '/achievements', group: 'progress', icon: Award, status: 'available', requirementIds: ['ACH-001'] },
   { id: 'instructor', path: '/instructor', group: 'teach', icon: Users, status: 'available', requirementIds: ['INS-001', 'SHARE-001'] },
+  { id: 'operations', path: '/operations', group: 'teach', icon: Activity, status: 'available', requirementIds: ['OPS-001'] },
   { id: 'content', path: '/content', group: 'teach', icon: SlidersHorizontal, status: 'available', requirementIds: ['CMS-001', 'CMS-002', 'RBAC-001'] },
   { id: 'account', path: '/account', group: 'account', icon: User, status: 'partial', phase: 5, requirementIds: ['AUTH-001', 'AUTH-002'] },
   { id: 'settings', path: '/settings', group: 'account', icon: Settings, status: 'available', requirementIds: ['UX-A11Y-001', 'UX-THEME-001'] },

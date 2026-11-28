@@ -43,6 +43,7 @@ export const routes: RouteObject[] = [
       { path: 'feedback', ...page(() => import('../pages/FeedbackPage')) },
       { path: 'instructor', ...page(() => import('../pages/InstructorPage')) },
       { path: 'instructor/share/:shareId', lazy: async () => ({ Component: (await import('../pages/InstructorPage')).ShareDetailPage }) },
+      { path: 'operations', ...page(() => import('../pages/OperationsPage')) },
       { path: 'content', ...page(() => import('../pages/ContentPage')) },
       { path: 'settings/ai', ...page(() => import('../pages/AiSettingsPage')) },
       { path: 'imports', ...page(() => import('../pages/ImportsPage')) },

@@ -178,9 +178,10 @@ export interface SyncState {
 }
 
 export interface DevIdentity {
-  /** Stable random id sent as X-Zema-Dev-User. Development only. */
+  /** Development: stable random id sent as X-Zema-Dev-User. Supabase: the account id (the API verifies the Bearer token). */
   subject: string;
   displayName: string;
+  provider?: 'dev' | 'supabase';
 }
 
 export interface ProfileState {

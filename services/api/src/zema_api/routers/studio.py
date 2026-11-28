@@ -165,14 +165,19 @@ def put_collection(
                 detail="Items must be {type: library_item|exercise, id}",
             )
     row = db.get(Collection, collection_id)
-    if row is None:
-        row = Collection(
-            id=collection_id, owner_id=user.id, name=body.name, kind=body.kind, items=list(body.items)
-        )
-        db.add(row)
-    else:
-        row.name, row.kind, row.items = body.name, body.kind, list(body.items)
-    db.commit()
+    try:
+        if row is None:
+            row = Collection(
+                id=collection_id, owner_id=user.id, name=body.name, kind=body.kind, items=list(body.items)
+            )
+            db.add(row)
+            db.flush()
+        else:
+            row.name, row.kind, row.items = body.name, body.kind, list(body.items)
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, detail="That id is not available") from exc
     return row
 
 

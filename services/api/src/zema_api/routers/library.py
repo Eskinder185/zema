@@ -13,6 +13,7 @@ from zema_api.auth import CurrentUser, DbSession
 from zema_api.config import Settings, get_settings
 from zema_api.jobs.queue import queue_from_settings
 from zema_api.models import LibraryItem, MediaAsset, ProcessingJob, User
+from zema_api.privacy import remove_item_media
 from zema_api.schemas import DuplicateUpload, LibraryItemMeta, LibraryItemPatch, LibraryItemRead
 from zema_api.storage import storage_from_settings
 from zema_api.storage.keys import FORMAT_MIME, original_key
@@ -227,20 +228,7 @@ def delete_item(item_id: uuid.UUID, user: CurrentUser, db: DbSession, settings: 
     item = _get_owned(db, user, item_id)
     storage = storage_from_settings(settings)
     now = datetime.now(UTC)
-    for asset_id in {item.media_asset_id, item.playback_asset_id} - {None}:
-        media = db.get(MediaAsset, asset_id)
-        if media is None:
-            continue
-        shared = db.scalar(
-            select(LibraryItem.id).where(
-                LibraryItem.id != item.id,
-                LibraryItem.deleted_at.is_(None),
-                (LibraryItem.media_asset_id == media.id) | (LibraryItem.playback_asset_id == media.id),
-            )
-        )
-        if shared is None:
-            storage.delete(media.storage_key)
-            media.deleted_at = now
+    remove_item_media(db, storage, item, now)
     if item.latest_job_id:
         job = db.get(ProcessingJob, item.latest_job_id)
         if job and job.status in {"queued", "running"}:

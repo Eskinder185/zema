@@ -1,0 +1,53 @@
+# Deployment to a self-hosted Linux server over SSH. It never runs on its own: a maintainer chooses the environment,
+# and the job waits for the approval configured on that GitHub Environment (staging, production). The server pulls the
+# already-published images (see release.yml), runs migrations, rolls out, and the job fails if the readiness check fails.
+# NOT EXERCISED: no server, secrets or remote repository exist yet — see docs/DEPLOYMENT.md before first use.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        type: choice
+        options: [staging, production]
+        required: true
+      version:
+        description: "Image tag to deploy (must already be published by release.yml)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }} # required reviewers = the approval gate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validate version string
+        env: { VERSION: "${{ inputs.version }}" }
+        run: printf '%s' "$VERSION" | grep -Eq '^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$' || { echo 'Invalid version tag'; exit 1; }
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Roll out
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER }}
+          VERSION: ${{ inputs.version }}
+        run: ssh -i ~/.ssh/id_deploy "$USER_NAME@$HOST" "cd /srv/zema && ZEMA_VERSION='$VERSION' ./scripts/deploy.sh"
+      - name: Readiness gate
+        env: { URL: "${{ vars.ZEMA_PUBLIC_URL }}" }
+        run: |
+          for i in $(seq 1 30); do curl -fsS "$URL/api/health/ready" && exit 0; sleep 10; done
+          echo "Not ready after 5 minutes: roll back with scripts/rollback.sh (see docs/DEPLOYMENT.md)"; exit 1

@@ -34,7 +34,14 @@
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
     "registry:check": "node scripts/check-registry.mjs",
-    "bench:audio": "vitest run --config packages/audio-engine/vitest.bench.config.ts && uv run python -m zema_audio.benchmark"
+    "bench:audio": "vitest run --config packages/audio-engine/vitest.bench.config.ts && uv run python -m zema_audio.benchmark",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "audit:deps": "node scripts/audit-deps.mjs",
+    "notices:generate": "node scripts/gen-notices.mjs",
+    "notices:check": "node scripts/gen-notices.mjs --check",
+    "readiness:generate": "node scripts/gen-readiness.mjs",
+    "readiness:check": "node scripts/gen-readiness.mjs --check",
+    "backup:drill": "node scripts/backup-drill.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

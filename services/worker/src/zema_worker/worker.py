@@ -1,10 +1,12 @@
 """Worker loop: atomic claim, isolated execution with timeout, retries with
 exponential backoff, dead-lettering, cancellation and stale-job recovery."""
 
+import json
 import logging
 import multiprocessing
 import signal
 import socket
+import time
 import uuid
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
@@ -198,6 +200,32 @@ class Worker:
         self.queue.ack(message.message_id)
         return status
 
+    def heartbeat(self) -> None:
+        """Tells operators this worker is alive (read by the admin operations status)."""
+        info = json.dumps(
+            {
+                "device": self.settings.worker_device,
+                "isolation": self.isolate,
+                "concurrency": self.settings.worker_concurrency,
+            }
+        )
+        self._exec(
+            "INSERT INTO worker_heartbeats (worker_id, seen_at, info) VALUES (:w, now(), CAST(:i AS jsonb)) "
+            "ON CONFLICT (worker_id) DO UPDATE SET seen_at = now(), info = EXCLUDED.info",
+            w=self.consumer,
+            i=info,
+        )
+
+    def purge_retention(self) -> None:
+        """Deletes imports older than each owner's chosen retention period (hourly)."""
+        from zema_api.privacy import purge_expired_recordings
+        from zema_api.storage import storage_from_settings
+
+        with self._session() as db, db.begin():
+            removed = purge_expired_recordings(db, storage_from_settings(self.settings))
+        if removed:
+            logger.info("retention purge removed %d recordings", removed)
+
     def run(self, block_ms: int = 2000, reconcile_every: int = 30) -> None:
         self.queue.ensure_group()
         self.reconcile()
@@ -210,8 +238,22 @@ class Worker:
             self.settings.worker_device,
         )
         loops = 0
+        last_beat = last_purge = 0.0
         try:
             while not self._stop:
+                now = time.monotonic()
+                if now - last_beat > 15:
+                    last_beat = now
+                    try:
+                        self.heartbeat()
+                    except Exception:
+                        logger.warning("heartbeat failed", exc_info=False)
+                if now - last_purge > 3600:
+                    last_purge = now
+                    try:
+                        self.purge_retention()
+                    except Exception:
+                        logger.warning("retention purge failed", exc_info=False)
                 for message in self.queue.read(self.consumer, count=1, block_ms=block_ms):
                     status = self.process(message)
                     logger.info(

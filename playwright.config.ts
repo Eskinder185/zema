@@ -13,6 +13,7 @@ const WEB_URL = `http://localhost:${WEB_PORT}`;
 /** Production build served by `vite preview` for the PWA / service-worker tests (the worker is not registered in dev). */
 const PREVIEW_PORT = process.env.ZEMA_E2E_PREVIEW_PORT ?? '4273';
 const PREVIEW_URL = `http://localhost:${PREVIEW_PORT}`;
+const crossBrowser = process.env.ZEMA_BROWSER_MATRIX === '1';
 const fakeMedia = [
   '--use-fake-ui-for-media-stream',
   '--use-fake-device-for-media-stream',
@@ -31,17 +32,30 @@ export default defineConfig({
   use: {
     baseURL: WEB_URL,
     trace: 'retain-on-failure',
-    permissions: ['microphone'],
     launchOptions: { args: fakeMedia },
-    ...(isCI ? {} : { channel: 'chrome' }),
   },
   projects: [
     {
       name: 'desktop',
       testIgnore: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...(isCI ? {} : { channel: 'chrome' }) },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, permissions: ['microphone'], ...(isCI ? {} : { channel: 'chrome' }) },
     },
-    { name: 'mobile', use: { ...devices['Pixel 7'], ...(isCI ? {} : { channel: 'chrome' }) }, testMatch: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/ },
+    // Cross-engine smoke tests (opt-in: `ZEMA_BROWSER_MATRIX=1 pnpm exec playwright test --project=firefox --project=webkit`).
+    ...(crossBrowser
+      ? [
+          {
+            name: 'firefox',
+            testMatch: /browsers\.spec\.ts/,
+            use: {
+              ...devices['Desktop Firefox'],
+              viewport: { width: 1280, height: 800 },
+              launchOptions: { firefoxUserPrefs: { 'media.navigator.streams.fake': true, 'media.navigator.permission.disabled': true } },
+            },
+          },
+          { name: 'webkit', testMatch: /browsers\.spec\.ts/, use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 }, launchOptions: {} } },
+        ]
+      : []),
+    { name: 'mobile', use: { ...devices['Pixel 7'], permissions: ['microphone'], ...(isCI ? {} : { channel: 'chrome' }) }, testMatch: /mobile\.spec\.ts|instruments-mobile\.spec\.ts/ },
   ],
   webServer: [
     {

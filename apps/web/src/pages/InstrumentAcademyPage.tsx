@@ -18,6 +18,7 @@ import { isInstrumentAcademy } from '../features/instruments/academies';
 import { exerciseDone } from '../features/instruments/history';
 import { PageHeader } from '../layout/PageHeader';
 import NotFoundPage from './NotFoundPage';
+import { createAudioContext } from '../features/audio/sharedContext';
 
 type Tab = 'learn' | 'play' | 'tune' | 'calibrate' | 'sounds' | 'author' | 'sources';
 
@@ -32,7 +33,7 @@ function FreePlay({ instrument }: { instrument: InstrumentId }) {
     setLast(h.string ? t('inst.pad.played', { what: t('inst.pad.string', { n: h.string }) }) : t('inst.pad.played', { what: t(`inst.type.${h.type}`) }));
     const { renderEventsAudio } = await import('@zema/audio-engine');
     const { stringHz } = await import('@zema/music-engine');
-    if (!audio.ctx) audio.ctx = new AudioContext();
+    if (!audio.ctx) audio.ctx = createAudioContext();
     const ctx = audio.ctx;
     if (ctx.state === 'suspended') await ctx.resume();
     const hz = h.string ? (profile ? (stringHz(profile, h.string) ?? 220) : 110 * 2 ** ((h.string - 1) * 2 / 12)) : undefined;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createApiClient } from '@zema/contracts';
 import type { HealthResponse } from '@zema/contracts';
 import { useProfile } from '../app/store';
+import { currentAccessToken } from '../features/auth/supabase';
 
 /**
  * API base URL. Empty in development (Vite proxies /api to FastAPI). For a
@@ -11,8 +12,12 @@ import { useProfile } from '../app/store';
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '';
 
 export function authHeaders(): Record<string, string> {
-  const dev = useProfile.getState().devIdentity;
-  return dev ? { 'X-Zema-Dev-User': dev.subject, 'X-Zema-Dev-Name': dev.displayName } : {};
+  const id = useProfile.getState().devIdentity;
+  if (id?.provider === 'supabase') {
+    const token = currentAccessToken();
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  }
+  return id ? { 'X-Zema-Dev-User': id.subject, 'X-Zema-Dev-Name': id.displayName } : {};
 }
 
 export const api = createApiClient({ baseUrl: API_BASE_URL, getHeaders: authHeaders });

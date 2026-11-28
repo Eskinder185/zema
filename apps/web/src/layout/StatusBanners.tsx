@@ -1,4 +1,5 @@
-import { CloudOff, RefreshCw, UserX } from 'lucide-react';
+import { CloudOff, KeyRound, RefreshCw, UserX } from 'lucide-react';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@zema/ui';
 import { useProfile } from '../app/store';
@@ -27,6 +28,15 @@ export function StatusBanners() {
       {online && subject && pending > 0 && status !== 'syncing' ? (
         <div role="status" className="border-b border-border bg-surface-2 px-4 py-1.5 text-xs text-muted lg:px-10" data-testid="pending-banner">
           {t('pwa.pending', { n: pending })}
+        </div>
+      ) : null}
+      {online && subject && status === 'expired' ? (
+        <div role="alert" className="flex flex-wrap items-center gap-3 border-b border-warning/40 bg-warning-soft px-4 py-2 text-sm text-warning lg:px-10" data-testid="session-expired-banner">
+          <KeyRound aria-hidden="true" className="size-4" />
+          <span>{t('pwa.sessionExpired')}</span>
+          <Link to="/account" className="font-medium underline underline-offset-4">
+            {t('pwa.signInAgain')}
+          </Link>
         </div>
       ) : null}
       {pwa.updateReady ? (

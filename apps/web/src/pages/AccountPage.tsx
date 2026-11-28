@@ -2,11 +2,13 @@ import { LogIn, LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MeResponse, MetaResponse } from '@zema/contracts';
-import { Button, Card, CardHeader, StatusBadge } from '@zema/ui';
+import { Button, Card, CardHeader } from '@zema/ui';
 import { routeById } from '../app/routes';
 import { useProfile, usePreferences } from '../app/store';
 import { api, useApiStatus } from '../lib/api';
+import { HostedAuthCard } from '../features/auth/HostedAuthCard';
 import { AccountExtras } from '../features/account/AccountExtras';
+import { PrivacyPanel } from '../features/account/PrivacyPanel';
 import { PageHeader } from '../layout/PageHeader';
 
 function randomSubject(): string {
@@ -78,14 +80,7 @@ export default function AccountPage() {
           {!online && status !== 'checking' ? <p className="text-sm text-muted">{t('account.apiUnavailable')}</p> : null}
         </Card>
 
-        <Card aria-labelledby="hosted">
-          <CardHeader
-            id="hosted"
-            title={t('account.hostedAuth')}
-            action={<StatusBadge status="planned">{t('common.plannedPhase', { phase: 5 })}</StatusBadge>}
-          />
-          <p className="text-sm text-muted">{t('account.hostedAuthPending')}</p>
-        </Card>
+        <HostedAuthCard />
 
         {devAllowed ? (
           <Card aria-labelledby="dev">
@@ -109,6 +104,7 @@ export default function AccountPage() {
           </Card>
         ) : null}
         <AccountExtras />
+        <PrivacyPanel />
       </div>
     </>
   );

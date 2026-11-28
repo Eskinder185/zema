@@ -78,6 +78,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/ops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Operations Status
+         * @description Operational status for administrators: no personal content, only counts, ages and timings.
+         */
+        get: operations["operations_status_api_v1_admin_ops_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/roles": {
         parameters: {
             query?: never;
@@ -577,7 +597,11 @@ export interface paths {
         get: operations["read_me_api_v1_me_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete My Account
+         * @description Erases the learner's personal data (recordings, history, lyrics, shares, AI keys); anonymises it.
+         */
+        delete: operations["delete_my_account_api_v1_me_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1186,6 +1210,14 @@ export interface components {
             sources?: string[];
             title: components["schemas"]["Localized"];
         };
+        /** DeleteAccount */
+        DeleteAccount: {
+            /**
+             * Confirm
+             * @constant
+             */
+            confirm: "DELETE MY ACCOUNT";
+        };
         /** DuplicateUpload */
         DuplicateUpload: {
             /** Detail */
@@ -1744,6 +1776,8 @@ export interface components {
             language: "en" | "am";
             /** Large Text */
             large_text: boolean;
+            /** Recording Retention Days */
+            recording_retention_days?: number | null;
             /** Reduced Motion */
             reduced_motion: boolean;
             /**
@@ -1765,6 +1799,8 @@ export interface components {
             language?: ("en" | "am") | null;
             /** Large Text */
             large_text?: boolean | null;
+            /** Recording Retention Days */
+            recording_retention_days?: number | null;
             /** Reduced Motion */
             reduced_motion?: boolean | null;
             /** Theme */
@@ -2184,6 +2220,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AcademyRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    operations_status_api_v1_admin_ops_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -3496,6 +3567,41 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["MeResponse"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_my_account_api_v1_me_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-zema-dev-user"?: string | null;
+                "x-zema-dev-name"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccount"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

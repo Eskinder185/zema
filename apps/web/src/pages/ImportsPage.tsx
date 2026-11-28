@@ -51,6 +51,7 @@ export default function ImportsPage() {
   const [items, setItems] = useState<LibraryItemRead[]>([]);
   const [jobs, setJobs] = useState<Record<string, JobRead>>({});
   const [dragging, setDragging] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [rejected, setRejected] = useState<string[]>([]);
   const [linkMeta, setLinkMeta] = useState<LibraryItemMeta>(defaultMeta(''));
   const [linkError, setLinkError] = useState<string | null>(null);
@@ -63,11 +64,13 @@ export default function ImportsPage() {
     try {
       const list = await api.libraryItems();
       setItems(list);
+      setLoadFailed(false);
       const active = list.filter((i) => i.latest_job_id && (i.processing_status === 'queued' || i.processing_status === 'processing'));
       const js = await Promise.all(active.map((i) => api.getJob(i.latest_job_id!).catch(() => null)));
       setJobs(Object.fromEntries(js.filter((j): j is JobRead => !!j).map((j) => [j.id, j])));
     } catch {
-      /* offline */
+      // The service is unreachable or erroring: say so (with a retry) instead of showing an empty library.
+      setLoadFailed(true);
     }
   }, [signedIn]);
 
@@ -198,6 +201,14 @@ export default function ImportsPage() {
               <input ref={inputRef} type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm" className="sr-only" aria-label={t('imports.chooseFiles')} onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ''; /* allow re-selecting the same file */ }} data-testid="file-input" />
               <p className="text-xs text-muted">{t('imports.limits')}</p>
             </div>
+            {loadFailed ? (
+              <div role="alert" className="mt-3 flex flex-wrap items-center gap-3 text-sm text-danger" data-testid="imports-load-failed">
+                <span>{t('imports.loadFailed')}</span>
+                <Button size="sm" variant="secondary" onClick={() => void refresh()}>
+                  {t('imports.retry')}
+                </Button>
+              </div>
+            ) : null}
             {rejected.length ? (
               <ul role="alert" className="mt-3 space-y-1 text-sm text-danger">
                 {rejected.map((r) => <li key={r}>{r}</li>)}

@@ -1,3 +1,6 @@
+# Continuous integration. Every job uses read-only permissions. Third-party actions are pinned to the commit SHA that
+# the version tag pointed to when this file was written (resolved with git ls-remote; the action source was NOT
+# audited line by line). Update with the script in docs/CI_CD.md.
 name: CI
 
 on:
@@ -12,23 +15,52 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  UV_VERSION: "0.13.6"
+
 jobs:
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm -r typecheck
       - run: pnpm exec eslint .
       - run: node scripts/check-registry.mjs
+      - run: node scripts/check-i18n-keys.mjs
+      - run: node scripts/gen-notices.mjs --check
+      - run: node scripts/gen-readiness.mjs --check
       - run: pnpm test:web
       - run: pnpm build
+      - name: Audio benchmark smoke test (fast subset; full benchmarks run on demand)
+        run: pnpm exec vitest run --config packages/audio-engine/vitest.config.ts packages/audio-engine/test
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { version: "${{ env.UV_VERSION }}", enable-cache: true }
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --frozen
+      - name: Secret scan (tracked files)
+        run: node scripts/scan-secrets.mjs
+      - name: JavaScript dependency audit (production)
+        run: node scripts/audit-deps.mjs
+      - name: Python dependency audit
+        run: uv run pip-audit --skip-editable
 
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:17-alpine
@@ -42,9 +74,9 @@ jobs:
     env:
       ZEMA_TEST_DATABASE_URL: postgresql+psycopg://zema_app:zema@localhost:5432/zema_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with: { version: "0.13.6", enable-cache: true }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { version: "${{ env.UV_VERSION }}", enable-cache: true }
       - name: Create non-superuser application role (RLS must apply)
         run: PGPASSWORD=postgres psql -h localhost -U postgres -f infrastructure/postgres/init-app-role.sql
       - run: uv sync --frozen
@@ -53,8 +85,15 @@ jobs:
       - run: uv run mypy
       - run: uv run pytest -m "not integration"
       - run: uv run pytest -m integration
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Migrations validate (head, drift, downgrade to base and back)
+        env: { ZEMA_DATABASE_URL: "postgresql+psycopg://zema_app:zema@localhost:5432/zema" }
+        run: |
+          uv run alembic -c services/api/alembic.ini upgrade head
+          uv run alembic -c services/api/alembic.ini check
+          uv run alembic -c services/api/alembic.ini downgrade base
+          uv run alembic -c services/api/alembic.ini upgrade head
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - name: OpenAPI contracts are up to date
@@ -62,7 +101,8 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
-    needs: [frontend]
+    needs: [frontend, backend]
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:17-alpine
@@ -75,11 +115,11 @@ jobs:
       ZEMA_AUTH_DEV_ENABLED: "true"
       ZEMA_DATABASE_URL: postgresql+psycopg://zema_app:zema@localhost:5432/zema
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with: { version: "0.13.6", enable-cache: true }
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { version: "${{ env.UV_VERSION }}", enable-cache: true }
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: pnpm }
       - run: PGPASSWORD=postgres psql -h localhost -U postgres -f infrastructure/postgres/init-app-role.sql
       - run: uv sync --frozen
@@ -87,6 +127,45 @@ jobs:
       - run: pnpm db:migrate && pnpm db:seed
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
-        with: { name: playwright-report, path: playwright-report }
+        with: { name: playwright-report, path: playwright-report, retention-days: 7 }
+
+  browsers:
+    # Cross-engine smoke (Firefox and WebKit): navigation, layout and the keyboard-operated virtual instruments.
+    runs-on: ubuntu-latest
+    needs: [frontend]
+    timeout-minutes: 30
+    env: { CI: "true", ZEMA_BROWSER_MATRIX: "1" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { version: "${{ env.UV_VERSION }}", enable-cache: true }
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, cache: pnpm }
+      - run: uv sync --frozen
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps firefox webkit
+      - run: pnpm exec playwright test --project=firefox --project=webkit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with: { name: playwright-report-browsers, path: playwright-report, retention-days: 7 }
+
+  containers:
+    # Builds the images (no push) so Dockerfile breakage is caught before a release.
+    runs-on: ubuntu-latest
+    needs: [frontend, backend]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with: { context: ., file: infrastructure/docker/python.Dockerfile, target: api, push: false, tags: "zema-api:ci" }
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with: { context: ., file: infrastructure/docker/python.Dockerfile, target: worker, push: false, tags: "zema-worker:ci" }
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with: { context: ., file: infrastructure/docker/web.Dockerfile, target: web, push: false, tags: "zema-web:ci" }
+      - name: Validate compose files
+        run: |
+          ZEMA_DOMAIN=ci.example.org ZEMA_ACME_EMAIL=ci@example.org ZEMA_DB_PASSWORD=x ZEMA_DB_SUPERUSER_PASSWORD=y ZEMA_MEDIA_SIGNING_KEY=k ZEMA_AI_SECRET_KEY=s docker compose -f docker-compose.prod.yml config -q

@@ -8,7 +8,7 @@ import { mergeSyncState, pickSyncable } from './merge';
 import type { SyncPayload } from './merge';
 import { flushOutbox, outboxSize } from './outbox';
 
-export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline' | 'error';
+export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline' | 'error' | 'expired';
 
 /** Read-only view of the sync runner for other screens (the single runner lives in the app shell). */
 export const useSyncInfo = create<{ status: SyncStatus; pending: number }>(() => ({ status: 'idle', pending: 0 }));
@@ -61,8 +61,9 @@ export function useSync() {
       lastPushed.current = JSON.stringify(pickSyncable(useProfile.getState()));
       useProfile.getState().set({ sync: { version: server.version, dirty: false, lastSyncedAt: new Date().toISOString(), ownerSubject: st.devIdentity.subject } });
       setStatus('synced');
-    } catch {
-      setStatus('error');
+    } catch (e) {
+      // 401: the account session is no longer valid. Practice keeps working locally; the banner explains how to sign in again.
+      setStatus(e instanceof ApiError && e.status === 401 ? 'expired' : 'error');
     } finally {
       busy.current = false;
       setPending(outboxSize());

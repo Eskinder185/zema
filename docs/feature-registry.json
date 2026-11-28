@@ -596,13 +596,16 @@
       "phase": 1,
       "status": "partial",
       "sourceFiles": [
-        "services/api/src/zema_api/auth.py"
+        "services/api/src/zema_api/auth.py",
+        "apps/web/src/features/auth/supabase.ts",
+        "apps/web/src/features/auth/HostedAuthCard.tsx"
       ],
       "tests": [
-        "services/api/tests/test_unit.py"
+        "services/api/tests/test_unit.py",
+        "apps/web/src/auth.test.ts"
       ],
       "knownLimitations": [
-        "Server-side JWT verification implemented and tested (HS256/JWKS); browser sign-in UI not implemented; not verified against a real Supabase project."
+        "Server-side JWT verification (HS256/JWKS) and the browser email/password client are tested with mocks only; never verified against a real Supabase project; no social login, MFA or password-reset UI."
       ],
       "dependencies": [
         "Supabase project credentials"
@@ -775,7 +778,7 @@
       "status": "partial",
       "sourceFiles": [
         "infrastructure/cloudflare/README.md",
-        "apps/web/public/_headers",
+        "apps/web/security-headers.mjs",
         "apps/web/public/_redirects"
       ],
       "tests": [],
@@ -1814,6 +1817,190 @@
       ],
       "knownLimitations": [
         "Automated checks do not replace a manual screen-reader and keyboard audit, which has not been performed."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "OPS-001",
+      "title": "Administrator operations status (queue, workers, storage, latency, alerts) and structured logs with correlation ids",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/observability.py",
+        "services/api/src/zema_api/middleware.py",
+        "services/api/src/zema_api/routers/admin.py",
+        "apps/web/src/pages/OperationsPage.tsx"
+      ],
+      "tests": [
+        "services/api/tests/test_phase5_integration.py",
+        "services/api/tests/test_unit_phase4.py"
+      ],
+      "knownLimitations": [
+        "Metrics are in-process per API replica; no external time-series store or alert delivery is configured (thresholds and runbooks are documented)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "SEC-HDR-001",
+      "title": "HTTP security headers, CSP and restrictive CORS (API and web)",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/security-headers.mjs",
+        "services/api/src/zema_api/middleware.py",
+        "infrastructure/docker/nginx.conf"
+      ],
+      "tests": [
+        "services/api/tests/test_phase5_integration.py",
+        "tests/e2e/pwa.spec.ts"
+      ],
+      "knownLimitations": [
+        "CSP keeps style-src unsafe-inline (Radix injects styles); scripts are strictly self. connect-src allows loopback for the optional local-AI helper."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "SEC-RATE-001",
+      "title": "Cost-based rate limits, failed-authentication lockout and request-size limits",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/ratelimit.py",
+        "services/api/src/zema_api/middleware.py"
+      ],
+      "tests": [
+        "services/api/tests/test_phase5_integration.py",
+        "services/api/tests/test_unit_phase4.py"
+      ],
+      "knownLimitations": [
+        "In-process windows: a multi-replica deployment needs an edge limiter or a shared store."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "SEC-AUTHZ-001",
+      "title": "Route authorisation inventory: every non-public endpoint rejects anonymous callers; two-user isolation tests",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/tests/test_phase5_integration.py"
+      ],
+      "tests": [
+        "services/api/tests/test_phase5_integration.py",
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_integration.py"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "PRIV-001",
+      "title": "Account deletion, retention of imports, export, private-by-default recordings",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/privacy.py",
+        "services/api/src/zema_api/routers/me.py",
+        "apps/web/src/features/account/PrivacyPanel.tsx",
+        "docs/PRIVACY_POLICY_DRAFT.md"
+      ],
+      "tests": [
+        "services/api/tests/test_phase5_integration.py",
+        "tests/e2e/phase5.spec.ts"
+      ],
+      "knownLimitations": [
+        "Backups retain deleted data until they rotate out (14 copies); legal review of the privacy and terms drafts is outstanding."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "INFRA-001",
+      "title": "Production containers (non-root, read-only), compose stack, reverse proxy, backups and restore drill",
+      "phase": 5,
+      "status": "partial",
+      "sourceFiles": [
+        "infrastructure/docker/web.Dockerfile",
+        "infrastructure/docker/python.Dockerfile",
+        "docker-compose.prod.yml",
+        "infrastructure/caddy/Caddyfile",
+        "scripts/backup.sh",
+        "scripts/restore.sh",
+        "scripts/backup-drill.mjs"
+      ],
+      "tests": [
+        "scripts/backup-drill.mjs"
+      ],
+      "knownLimitations": [
+        "Docker engine was unavailable: images were not built or run; compose files validated with `docker compose config` only. The restore drill ran against the local PostgreSQL cluster, not the compose stack."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "CI-001",
+      "title": "CI/CD workflows (lint, types, tests, migrations, audits, E2E, containers, release and approval-gated deploy)",
+      "phase": 5,
+      "status": "partial",
+      "sourceFiles": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/deploy.yml"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Workflows were written and YAML-validated but never executed: no remote repository exists. Action SHAs were resolved from tags, not source-audited."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "LIC-001",
+      "title": "Third-party notices, content rights register and dependency/secret scanning",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "THIRD_PARTY_NOTICES.md",
+        "scripts/gen-notices.mjs",
+        "scripts/audit-deps.mjs",
+        "scripts/scan-secrets.mjs",
+        "docs/CONTENT_RIGHTS_REGISTER.md"
+      ],
+      "tests": [],
+      "knownLimitations": [
+        "Licence metadata is as declared by packages; not legal advice."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "BROWSER-001",
+      "title": "Cross-engine smoke tests (Chromium, Firefox, WebKit) and viewport matrix 320–1440",
+      "phase": 5,
+      "status": "partial",
+      "sourceFiles": [
+        "tests/e2e/browsers.spec.ts",
+        "docs/BROWSER_COMPATIBILITY.md",
+        "docs/REAL_DEVICE_CHECKLIST.md"
+      ],
+      "tests": [
+        "tests/e2e/browsers.spec.ts"
+      ],
+      "knownLimitations": [
+        "Playwright WebKit on Windows has no Web Audio: microphone paths in Safari are not verified. No physical iOS/Android devices were available."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "BENCH-003",
+      "title": "System benchmark: leak-free start/stop cycles, 90 s session responsiveness and heap growth",
+      "phase": 5,
+      "status": "implemented",
+      "sourceFiles": [
+        "tests/e2e/long-session.spec.ts",
+        "docs/benchmarks/system-benchmark.md"
+      ],
+      "tests": [
+        "tests/e2e/long-session.spec.ts"
+      ],
+      "knownLimitations": [
+        "Synthetic input in desktop Chrome; no phones; acoustic round-trip latency not measured."
       ],
       "dependencies": []
     }
