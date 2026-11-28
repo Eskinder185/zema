@@ -2,14 +2,14 @@
 
 ## State
 
-Phases 1–4 are implemented and verified (see `CHECKPOINT.md`). Local commits on `main`; remote
+Phases 1–5 are implemented and verified locally (see `CHECKPOINT.md`; readiness and blockers in `docs/PRODUCTION_READINESS.md`). Local commits on `main`; remote
 `origin` = https://github.com/Eskinder185/zema (empty, nothing pushed). Local-only state: `.env` and the
 PostgreSQL cluster in `.data/pg` (port 54329; roles `zema` admin / `zema_app` app, dev passwords).
 
 ## Resume in 5 minutes
 
 ```bash
-pnpm db:local start && pnpm db:migrate && pnpm db:seed   # re-seed after upgrades (algorithm registry); head is migration 0004
+pnpm db:local start && pnpm db:migrate && pnpm db:seed   # re-seed after upgrades (algorithm registry); head is migration 0005
 pnpm dev -- --worker                                     # API :8000, web :5173, worker (PostgreSQL queue)
 # First administrator: sign in once, then
 #   uv run --package zema-api python -m zema_api.cli grant-role --subject <dev-subject> --role admin
@@ -95,10 +95,26 @@ Learner state (`store.ts`: tuningProfiles, strikeCalibrations, customPatterns, m
 fields on patterns/tuning profiles, the registry/i18n/RLS patterns, `compatible-config-hash` progress
 comparison, `Transport`, `Ensemble` mixer.
 
-## Next: Phase 5 (production engineering, security, QA, release)
+## Phase 5 architecture summary
 
-Threat model and security review (RLS, workflow trigger, AI proxy, share/media paths, uploads, packages), dependency and
-secret scanning, load/soak tests for the worker and API, backups and restore drills, observability and alerting, CI hardening
-(matrix incl. production-preview E2E), deployment evidence (Docker/Cloudflare adapters are untested), cross-browser/device
-matrix, privacy policy and account-deletion workflow, content-review process with real instructors, then a release checklist.
-Do not push, publish or tag without explicit authorisation, and do not invent a remote, deployment or release.
+* API: `HardeningMiddleware` (pure ASGI) wraps the app: request id → body limit → auth-failure lockout → cost-based rate limit →
+  security headers → sanitised access log + metrics. Limits are in `ratelimit.py` (`RULES`); thresholds for alerts in `routers/admin.py`
+  (`ALERTS`). Account deletion/retention in `privacy.py` (system RLS context). Worker: heartbeat every 15 s, retention purge hourly.
+* Web: CSP/headers come from `apps/web/security-headers.mjs` only (Vite plugin → `_headers`, `vite preview`, nginx via
+  `scripts/gen-web-headers.mjs`). No inline scripts (`public/theme-init.js`). Audio contexts via `createAudioContext()`.
+  Hosted sign-in client in `features/auth/` (Supabase email/password, sessionStorage tokens).
+* Delivery: `docker-compose.prod.yml`, `docker-compose.gpu-worker.yml`, Caddy, `scripts/{deploy,rollback,backup,restore}.*`,
+  `.github/workflows/{ci,release,deploy}.yml` (SHA-pinned; **never executed**).
+* Evidence tooling: `scripts/{scan-secrets,audit-deps,gen-notices,gen-readiness,backup-drill}.mjs`; `pnpm bench:audio`;
+  `tests/e2e/{browsers,long-session,phase5,phase5-denied-mic}.spec.ts`.
+
+## Next: owner-authorised steps (nothing below has been done)
+
+1. Decide: create the remote repository (`origin` is configured but empty), choose a software licence, choose hosting.
+2. Push only when you authorise it; configure GitHub environments/secrets/branch protection (`docs/CI_CD.md`); let CI run and fix what breaks.
+3. Stand up **staging** from `docs/DEPLOYMENT.md` (build images, Compose, Supabase project, R2 bucket); run the smoke checklist; exercise
+   backup/restore on staging data.
+4. Run `docs/REAL_DEVICE_CHECKLIST.md` and `docs/INSTRUMENT_VALIDATION.md` with real devices, instruments and instructors; add the
+   results next to the synthetic benchmarks and update the registry limitations.
+5. Legal review of the privacy/terms drafts; instructor and native-speaker content review; accessibility audit with assistive technology.
+6. Only then consider a public release; tag it yourself. Do not invent a remote, deployment, tag or release status.

@@ -1,18 +1,85 @@
 # Checkpoint
 
-Latest verified checkpoint: **Phase 4 — Learning platform, personalisation, content management and music intelligence** (2026-11-27).
+Latest verified checkpoint: **Phase 5 — Production engineering, security, QA and release preparation** (2026-11-28).
 Environment: Windows 11 Home, Node 22.18, pnpm 10.15, Python 3.13 (uv 0.13.6), PostgreSQL 17.9 (local
-cluster via `pnpm db:local`), Google Chrome with Playwright fake capture devices. Docker engine and Redis
-were unavailable. Nothing has been pushed or deployed.
+cluster via `pnpm db:local`), Google Chrome 158, Playwright 1.65.1 (Firefox 159, WebKit 27.2). Docker engine and Redis
+were unavailable. Nothing has been pushed, tagged, deployed or released.
 
-Software release status: **not production-ready** (Phase 5 gates not started). See limitations and production blockers.
+Software release status: **release candidate `0.5.0-rc.1` (label only) for a controlled staging deployment; not ready for public
+release.** See "Release status and honest blockers" below and `docs/PRODUCTION_READINESS.md`.
 
 **E2E note:** the dev build is served on port **5273** (`ZEMA_E2E_WEB_PORT`, with a wrong-app guard); PWA tests use a
 production build served by `vite preview` on **4273** (`ZEMA_E2E_PREVIEW_PORT`).
 
 ---
 
-## Phase 4 — verified results
+## Phase 5 — production engineering, security, QA and release preparation — verified results (2026-11-28)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| TypeScript types + mypy (59 files) | `pnpm typecheck` | ✅ |
+| ESLint + ruff (check + format) + registry + i18n keys | `pnpm lint` | ✅ registry 112 requirements (94 implemented, 16 partial, 1 pending), 28 routes cross-checked |
+| Frontend/unit tests | `pnpm test:web` | ✅ 311 passed (14 files; 6 new hosted-auth client tests with mocked fetch) |
+| Python unit tests | `pnpm test:py` | ✅ 69 passed |
+| Integration (PostgreSQL 17, non-superuser role, forced RLS) | `pnpm test:integration` | ✅ 41 passed (13 new in `test_phase5_integration.py`) |
+| Migrations | `alembic upgrade head` / `alembic check` / downgrade+upgrade | ✅ head **0005**, no drift |
+| API contracts | `node scripts/generate-contracts.mjs --check` | ✅ regenerated and up to date |
+| Production build | `pnpm build` | ✅ initial JS 263 kB (82.9 kB gzip) |
+| End-to-end, Chromium (desktop + Pixel 7 viewport, PWA on a production build, CSP, axe WCAG 2.2 AA tags on 18 pages × 2) | `pnpm test:e2e` | ✅ 66 passed (7.8 min) |
+| Cross-engine smoke | `ZEMA_BROWSER_MATRIX=1 playwright test tests/e2e/browsers.spec.ts --project=firefox --project=webkit` | ✅ Firefox 159 10/10, WebKit 27.2 10/10 (Windows WebKit: no Web Audio → graceful-failure path only) |
+| Long-session resource benchmark (synthetic input) | part of `pnpm test:e2e` | ✅ 12 start/stop cycles leak-free; 90 s: heap +0.7 MB, 1 long task (53 ms), frame gap p95 6 ms — `docs/benchmarks/system-benchmark.md` |
+| Secret scan | `node scripts/scan-secrets.mjs` | ✅ clean over 468 files (tracked + untracked, excluding ignored) |
+| Dependency audit (pnpm + pip-audit) | `node scripts/audit-deps.mjs` | ✅ no vulnerabilities (2 workspace-name false positives from `pnpm audit`, documented) |
+| Third-party notices / readiness matrix not stale | `gen-notices.mjs --check`, `gen-readiness.mjs --check` | ✅ |
+| Backup → restore drill (local dev cluster) | `node scripts/backup-drill.mjs` | ✅ 17 checks (row counts, revision, forced RLS on 29 tables, 47 policies, workflow trigger, role cannot bypass RLS) |
+| Compose files | `docker compose config -q` (both files) | ✅ syntax only — **images never built, stack never run (no Docker engine)** |
+| `pnpm bench:audio` | — | not re-run: no audio algorithm changed; Phase 2–4 synthetic numbers stand (`docs/AUDIO_BENCHMARK_REPORT.md`) |
+
+### What Phase 5 added
+
+* **API hardening** (`middleware.py`, `ratelimit.py`, `observability.py`): request ids, security headers + HSTS (non-dev), 1 MB body limit
+  for non-uploads, cost-based sliding-window rate limits per principal, failed-auth lockout, restrictive CORS, generic 500s, sanitised
+  JSON access logs, in-process metrics (p95, error rate, top routes).
+* **Privacy and data ownership** (`privacy.py`, `routers/me.py`, `PrivacyPanel`): per-item deletion, configurable retention (worker purge
+  hourly), account deletion that removes personal data and anonymises the account row, export (existing), draft policy and terms.
+* **Operations** (`routers/admin.py`, `OperationsPage`, worker heartbeat, migration 0005): alerts with thresholds, worker/queue/storage status.
+* **Web security**: strict CSP and headers from one source (`security-headers.mjs`) for Vite preview, `_headers` and nginx; no inline
+  scripts; graceful unsupported-browser handling for Web Audio; expired-session and API-outage states; Supabase email/password client.
+* **Infrastructure and delivery assets** (all unexecuted): non-root/read-only Dockerfiles, hardened production Compose, Caddy HTTPS,
+  outbound-only GPU worker profile, backup/restore/deploy/rollback scripts, three GitHub workflows with SHA-pinned actions and
+  environment approvals, runbooks.
+* **Documentation set**: quick start, developer/user/instructor guides, audio import and instrument calibration guides, environment
+  reference, security architecture, CI/CD, deployment, troubleshooting, benchmark/accessibility/browser reports, real-device checklist,
+  content rights register, known limitations, production readiness report, release notes.
+
+### Defects found and fixed during Phase 5
+
+1. `new AudioContext` unguarded: browsers without Web Audio crashed practice → `createAudioContext()` with a clear, announced error.
+2. Rate-limiter bug: `now or time()` treated `0.0` as missing (falsy-zero) → explicit `None` check, tested.
+3. Account deletion left unpublished content (no DELETE policy) → `content_items_delete` system policy in migration 0005.
+4. Collection `PUT` with an id owned by another user returned 500 → 409 (cross-user isolation test).
+5. Imports page showed nothing when the API failed → load-failed alert with retry.
+6. Playwright config: `permissions`/`channel` crashed Firefox → per-project settings; `launchOptions` inside `describe` → split spec.
+7. Route authorisation inventory initially tripped the failed-auth lockout → limiter disabled for that test (lockout has its own test).
+8. Secret scan covered only tracked files → now also untracked, non-ignored files.
+
+### Release status and honest blockers
+
+**Software: release candidate for controlled staging. Public release: blocked** (`docs/PRODUCTION_READINESS.md`, `docs/KNOWN_LIMITATIONS.md`):
+
+* *Evidence:* all audio results are synthetic; no recorded-reference or live-user data; no physical phones, instruments, Bluetooth or
+  acoustic loopback; Safari/iOS audio unverified; screen readers unverified.
+* *Never executed:* Docker image builds and Compose stack, CI/CD workflows (no remote), hosted sign-in against a real Supabase project,
+  S3/R2 against a real bucket, GPU worker.
+* *Human/legal:* instructor review of curriculum/exercises; native-speaker review of Amharic; Yaredic modes need experts; privacy policy
+  and terms are unreviewed drafts; no software licence chosen; no independent security review.
+* *Design limits:* rate limiter is per process; chords/polyphony not detected; no source separation.
+
+No git tag, release, remote, deployment or push exists or was made.
+
+---
+
+## Phase 4 — verified results (retained)
 
 | Check | Command | Result |
 | --- | --- | --- |

@@ -8,6 +8,9 @@
 | End-to-end | Playwright | `tests/e2e` | `pnpm test:e2e` | starts API + web; DB optional but recommended |
 | Static | tsc, mypy --strict, ESLint (+ jsx-a11y, react-hooks), ruff | — | `pnpm typecheck`, `pnpm lint` | none |
 | Contracts | openapi-typescript drift check | `scripts/generate-contracts.mjs --check` | in CI | none |
+| Security / supply chain | secret scan, pip-audit + pnpm audit, notices check | `scripts/scan-secrets.mjs`, `audit-deps.mjs`, `gen-notices.mjs --check` | `pnpm scan:secrets` · `pnpm audit:deps` · `pnpm notices:check` | none |
+| Cross-engine smoke | Playwright Firefox + WebKit | `tests/e2e/browsers.spec.ts` | `ZEMA_BROWSER_MATRIX=1 pnpm exec playwright test tests/e2e/browsers.spec.ts --project=firefox --project=webkit` | built preview |
+| Backup/restore drill | script | `scripts/backup-drill.mjs` | `pnpm backup:drill` | local PostgreSQL cluster |
 | Traceability | registry validator | `scripts/check-registry.mjs` | `pnpm registry:check` (part of lint) | none |
 
 ## Integration database
@@ -33,6 +36,18 @@ FK restrictions, and the job lifecycle through the worker with real pYIN.
   navigating away stops all live `MediaStreamTrack`s.
 - Not automated (manual checklist each phase): physical microphones, Bluetooth
   headsets, Safari/iOS gesture flow, Firefox permission UI.
+
+## Phase 5 additions
+
+* `services/api/tests/test_phase5_integration.py`: every OpenAPI route is classified (public/authenticated) and anonymous access is
+  asserted; two-user isolation across libraries, shares, sessions, collections; security headers, request ids, CORS, body limit,
+  rate limits and lockout, generic 500s, log hygiene (no tokens/ids/query strings), account deletion, retention purge, admin ops.
+* E2E: `phase5.spec.ts` (privacy and deletion journey, operations gating, expired session, API outage, corrupt/invalid files,
+  cross-user access, large text), `phase5-denied-mic.spec.ts`, `long-session.spec.ts` (resource benchmark, writes
+  `docs/benchmarks/system-benchmark.*`), `pwa.spec.ts` (CSP/headers on a production build), axe over 18 pages with WCAG 2.2 AA tags.
+* Reporting rule: synthetic, recorded-reference and live-user results are always reported separately
+  (`docs/AUDIO_BENCHMARK_REPORT.md`); automated accessibility results are never presented as conformance
+  (`docs/ACCESSIBILITY_REPORT.md`); emulated viewports are never presented as device testing (`docs/BROWSER_COMPATIBILITY.md`).
 
 ## Rules
 

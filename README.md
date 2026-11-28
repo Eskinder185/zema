@@ -13,12 +13,11 @@ Orthodox Tewahedo Church through five independent, interconnected academies:
 | Begena | በገና | Ten-string lyre of prayer: tuning and plucking |
 | Krar | ክራር | Bowl lyre: qenet tuning and melodies |
 
-> **Status: Phase 1 (foundation).** The application shell, onboarding, live
-> microphone setup with real metering and quality analysis, data model,
-> API, worker and tooling are built and tested. Lessons, scored practice and
-> instrument training arrive in Phases 2–5 and are labelled as such in the app.
-> See [CHECKPOINT.md](CHECKPOINT.md) for test evidence and
-> [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) for the roadmap.
+> **Status: release candidate engineering complete; not released.** Phases 1–5 are implemented and tested locally (see
+> [CHECKPOINT.md](CHECKPOINT.md) for evidence and [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) for what is and is
+> not verified). Audio analysis has only been validated with **synthetic** signals — no real recordings, instruments or phones —
+> and instructor, native-speaker and legal reviews are outstanding ([docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)).
+> Nothing has been deployed, pushed or published.
 
 ## Quick start
 
@@ -67,6 +66,10 @@ Linux/macOS: `./scripts/bootstrap.sh`.
 | Roles / first administrator | `uv run --package zema-api python -m zema_api.cli grant-role --subject <dev-subject> --role admin` (sign in once first) |
 | Local Postgres (no Docker) | `pnpm db:local init|start|stop|status|reset` |
 | Regenerate API contracts | `pnpm contracts:generate` |
+| Secret scan · dependency audit | `pnpm scan:secrets` · `pnpm audit:deps` |
+| Third-party notices · readiness report | `pnpm notices:generate` · `pnpm readiness:generate` (`:check` variants fail when stale) |
+| Backup/restore drill (local dev DB) | `pnpm backup:drill` |
+| Firefox + WebKit smoke tests | PowerShell: `$env:ZEMA_BROWSER_MATRIX=1; pnpm exec playwright test tests/e2e/browsers.spec.ts --project=firefox --project=webkit` · bash: `ZEMA_BROWSER_MATRIX=1 pnpm exec playwright test …` |
 
 ## Repository layout
 
@@ -90,7 +93,12 @@ tests/e2e             Playwright end-to-end tests
 - Rules for contributors and agents: [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
 - [Audio engine spec](docs/AUDIO_ENGINE_SPEC.md) · [Data model](docs/DATA_MODEL.md) · [Design system](docs/DESIGN_SYSTEM.md)
-- [Security](SECURITY.md) · [Content policy](docs/CONTENT_POLICY.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
+- [Security](SECURITY.md) · [Security architecture](docs/SECURITY_ARCHITECTURE.md) · [Content policy](docs/CONTENT_POLICY.md) · [Testing](docs/TESTING.md)
+- Run it: [Quick start](docs/QUICKSTART.md) · [Developer guide](docs/DEVELOPER_GUIDE.md) · [Environment](docs/ENVIRONMENT.md) · [Deployment](docs/DEPLOYMENT.md) · [CI/CD](docs/CI_CD.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+- Operate it: [Backup & restore](docs/runbooks/BACKUP_RESTORE.md) · [Incident response](docs/runbooks/INCIDENT_RESPONSE.md)
+- Use it: [Learner guide](docs/USER_GUIDE.md) · [Instructor guide](docs/INSTRUCTOR_GUIDE.md) · [Importing audio](docs/AUDIO_IMPORT_GUIDE.md) · [Instrument calibration](docs/INSTRUMENT_CALIBRATION_GUIDE.md)
+- Evidence: [Audio benchmarks](docs/AUDIO_BENCHMARK_REPORT.md) · [Instrument validation](docs/INSTRUMENT_VALIDATION.md) · [Accessibility](docs/ACCESSIBILITY_REPORT.md) · [Browsers](docs/BROWSER_COMPATIBILITY.md) · [Real-device checklist](docs/REAL_DEVICE_CHECKLIST.md)
+- Governance: [Production readiness](docs/PRODUCTION_READINESS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Content rights](docs/CONTENT_RIGHTS_REGISTER.md) · [Privacy draft](docs/PRIVACY_POLICY_DRAFT.md) · [Terms draft](docs/TERMS_DRAFT.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release notes](RELEASE_NOTES.md)
 - [Feature registry](docs/feature-registry.json) · [Checkpoint](CHECKPOINT.md) · [Handoff](HANDOFF.md)
 
 ## Principles
