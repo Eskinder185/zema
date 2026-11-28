@@ -503,18 +503,24 @@
     },
     {
       "id": "LRN-PATH-001",
-      "title": "Learning pathways",
-      "phase": 1,
-      "status": "partial",
+      "title": "Learning pathways per academy: levels, competencies, course completion, nothing locked",
+      "phase": 4,
+      "status": "implemented",
       "sourceFiles": [
-        "content/catalog/pathways.json",
-        "apps/web/src/pages/PathwaysPage.tsx"
+        "packages/music-engine/src/learning/curriculum.ts",
+        "packages/music-engine/src/learning/mastery.ts",
+        "apps/web/src/pages/LearnPage.tsx"
       ],
       "tests": [
-        "apps/web/src/app.test.tsx"
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
       ],
       "knownLimitations": [
-        "Only Phase-1 steps are actionable."
+        "All 44 competencies are original generic technique; traditional and instructor-reviewed pathways are empty until content is imported and approved.",
+        "Instructor-led confirmations are recorded locally by the learner; instructor-side confirmation of competencies is not yet exposed in the UI."
       ],
       "dependencies": []
     },
@@ -829,14 +835,27 @@
     },
     {
       "id": "LIB-001",
-      "title": "Mezmur Library",
+      "title": "Mezmur Library: Ethiopic-normalised search, filters, approved content, recently practised",
       "phase": 4,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "packages/music-engine/src/library/search.ts",
+        "apps/web/src/pages/LibraryPage.tsx",
+        "apps/web/src/features/library/useCatalog.ts"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "packages/music-engine/test/library.test.ts",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "ZEMA ships no mezmur content: the library shows the learner’s own imports and anything instructors have published.",
+        "Musical range is shown on the song page after analysis, not as a list filter.",
+        "Search is in-memory fuzzy matching, adequate for personal libraries but not a server-side index for large catalogues.",
+        "Published content currently carries text and metadata; rights-cleared reference audio for published items is not wired."
+      ],
       "dependencies": [
         "Rights-cleared content"
       ]
@@ -862,14 +881,22 @@
     },
     {
       "id": "FAV-001",
-      "title": "Favorites",
+      "title": "Favourites, collections and practice playlists",
       "phase": 4,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "apps/web/src/pages/FavoritesPage.tsx",
+        "apps/web/src/pages/LibraryPage.tsx",
+        "services/api/src/zema_api/routers/studio.py"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "apps/web/src/phase4.test.tsx",
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py"
+      ],
+      "knownLimitations": [
+        "Playlists are ordered lists; there is no continuous-play mode."
+      ],
       "dependencies": []
     },
     {
@@ -886,50 +913,86 @@
     },
     {
       "id": "HIST-001",
-      "title": "Performance History",
+      "title": "Progress Center: calendar, totals, per-academy progress, trends by compatible configuration, personal bests, before/after, weekly summary, goals",
       "phase": 4,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "packages/music-engine/src/learning/progress.ts",
+        "apps/web/src/pages/ProgressPage.tsx"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "Practice time counts recorded durations only; attempts without a duration add nothing.",
+        "History is per device unless the learner is signed in and the outbox has synchronised."
+      ],
       "dependencies": []
     },
     {
       "id": "ACH-001",
-      "title": "Achievements",
+      "title": "Achievements derived from real records (no streaks)",
       "phase": 4,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "packages/music-engine/src/learning/progress.ts",
+        "apps/web/src/pages/AchievementsPage.tsx"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx"
+      ],
+      "knownLimitations": [
+        "Nine achievements only; badge artwork and instructor-awarded achievements are not implemented."
+      ],
       "dependencies": []
     },
     {
       "id": "INS-001",
-      "title": "Instructor Workspace",
+      "title": "Instructor workspace: inbox, timestamped feedback, assignments",
       "phase": 4,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "apps/web/src/pages/InstructorPage.tsx",
+        "services/api/src/zema_api/routers/sharing.py"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "Instructor confirmation of competencies is not yet surfaced."
+      ],
       "dependencies": []
     },
     {
       "id": "CMS-001",
-      "title": "Content Management and publication workflow",
+      "title": "Content workflow with eight states, versions, reviews, scheduling, archive and audit",
       "phase": 4,
-      "status": "pending",
+      "status": "implemented",
       "sourceFiles": [
-        "apps/web/src/pages/PendingPage.tsx"
+        "services/api/src/zema_api/routers/content.py",
+        "services/api/migrations/versions/20261126_0004_phase4_content_workflow_studio_sharing_.py"
       ],
-      "tests": [],
-      "knownLimitations": [],
+      "tests": [
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "A database trigger enforces the state machine and required approvals; the “processing” state is entered by trusted system code only and no worker uses it yet.",
+        "Scheduled publication is evaluated at read time by row-level security."
+      ],
       "dependencies": []
     },
     {
@@ -1040,19 +1103,21 @@
     },
     {
       "id": "COACH-001",
-      "title": "Evidence-based coaching and compatible progress comparison",
-      "phase": 2,
+      "title": "Deterministic coaching rule engine with traceable inputs, trend and priority",
+      "phase": 4,
       "status": "implemented",
       "sourceFiles": [
-        "packages/music-engine/src/coaching.ts",
-        "apps/web/src/features/practice/ResultPanel.tsx",
-        "apps/web/src/features/practice/history.ts"
+        "packages/music-engine/src/learning/coach-rules.ts",
+        "apps/web/src/pages/ProgressPage.tsx"
       ],
       "tests": [
-        "packages/music-engine/test/phase2.test.ts",
-        "tests/e2e/singing-good.spec.ts"
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx"
       ],
-      "knownLimitations": [],
+      "knownLimitations": [
+        "Fires only when the same measured finding recurs; thresholds untested against real learners.",
+        "Never comments on posture, breathing, technique or tone."
+      ],
       "dependencies": []
     },
     {
@@ -1429,6 +1494,326 @@
       "tests": [],
       "knownLimitations": [
         "Synthetic only."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "LRN-CURR-001",
+      "title": "Curriculum manifest: competencies, prerequisites, lesson versions, mastery and course completion",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/learning/curriculum.ts",
+        "packages/music-engine/src/learning/mastery.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/learning.test.ts"
+      ],
+      "knownLimitations": [
+        "Mastery thresholds (score 70 under one scoring configuration) are engineering defaults awaiting instructor review."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "LRN-PROFILE-001",
+      "title": "Learner profile: language, experience, range, objectives, minutes, style, favourites, repertoire, track, difficulties",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/app/store.ts",
+        "apps/web/src/pages/LearnPage.tsx",
+        "packages/music-engine/src/learning/coach-rules.ts"
+      ],
+      "tests": [
+        "apps/web/src/phase4.test.tsx"
+      ],
+      "knownLimitations": [
+        "Stored on the device and synchronised for signed-in accounts as one JSON document, not as relational columns.",
+        "No attribute unrelated to learning is collected or inferred."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PLAN-001",
+      "title": "Deterministic daily practice planner (5/10/15/20/30 min) with skip and replace",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/learning/planner.ts",
+        "apps/web/src/pages/PlannerPage.tsx"
+      ],
+      "tests": [
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "Repertoire and independent-performance steps use only the learner’s own imports and completed exercises; with none, they are omitted and the reason is shown."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PLAN-002",
+      "title": "Spaced repetition of difficult exercises and phrases (1/2/4/8/16/32 days)",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/learning/spaced.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx"
+      ],
+      "knownLimitations": [
+        "Intervals are a fixed Leitner schedule; no adaptive model was validated."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PROG-001",
+      "title": "Compatible-configuration comparison: scores never compared across different scoring setups",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/learning/progress.ts",
+        "packages/music-engine/src/learning/coach-rules.ts"
+      ],
+      "tests": [
+        "packages/music-engine/test/learning.test.ts",
+        "apps/web/src/phase4.test.tsx"
+      ],
+      "knownLimitations": [],
+      "dependencies": []
+    },
+    {
+      "id": "LIB-002",
+      "title": "Song page: range, suggested personal key, favourites, lyrics editor link, previous attempts, private sharing",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/features/library/SongExtras.tsx",
+        "apps/web/src/pages/ImportDetailPage.tsx"
+      ],
+      "tests": [
+        "apps/web/src/phase4.test.tsx"
+      ],
+      "knownLimitations": [
+        "Suggested key uses the learner’s measured comfortable range and is a suggestion only."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "LYR-001",
+      "title": "Multilingual synchronised lyrics editor with history, undo, LRC/SRT/WebVTT import and export",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/library/lyrics.ts",
+        "apps/web/src/pages/LyricsEditorPage.tsx",
+        "services/api/src/zema_api/routers/studio.py"
+      ],
+      "tests": [
+        "packages/music-engine/test/library.test.ts",
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "No speech recognition runs: the only automatic help is an even-spread suggestion the user must accept.",
+        "Lyrics documents are synchronised by explicit save, with last-write conflict detection."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PKG-001",
+      "title": "Portable lesson packages (zema.lesson-package/1) with safe import and export",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "packages/music-engine/src/library/package.ts",
+        "docs/LESSON_PACKAGE_SCHEMA.md"
+      ],
+      "tests": [
+        "packages/music-engine/test/library.test.ts"
+      ],
+      "knownLimitations": [
+        "Packages carry text, patterns, tunings and lyrics only; audio is imported separately.",
+        "A package import UI exists inside the content workspace as a draft; direct drag-and-drop import in My Studio is not built."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "SHARE-001",
+      "title": "Private instructor sharing: explicit per-item shares, annotations, assignments, instant revocation",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/routers/sharing.py",
+        "services/api/migrations/versions/20261126_0004_phase4_content_workflow_studio_sharing_.py",
+        "apps/web/src/pages/InstructorPage.tsx",
+        "apps/web/src/pages/FeedbackPage.tsx",
+        "apps/web/src/features/sharing/ShareControl.tsx"
+      ],
+      "tests": [
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "Instructors identify learners by a share code (their user id); there is no directory or messaging by design.",
+        "Shared recordings stream through short-lived signed URLs that are re-checked against the share at every fetch."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "RBAC-001",
+      "title": "Roles (learner, instructor, content-editor, reviewer, admin) enforced in API and database",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/roles.py",
+        "services/api/src/zema_api/routers/admin.py",
+        "services/api/migrations/versions/20261126_0004_phase4_content_workflow_studio_sharing_.py"
+      ],
+      "tests": [
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "The first administrator is created with `python -m zema_api.cli grant-role` (no self-service path by design)."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "CMS-002",
+      "title": "Content workspace UI: create drafts, validate bodies, review, publish, archive, manage roles",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/pages/ContentPage.tsx"
+      ],
+      "tests": [
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts"
+      ],
+      "knownLimitations": [
+        "Demonstration media upload and a visual melody/pattern editor inside the workspace are not built; bodies are edited as validated JSON."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AI-001",
+      "title": "Optional AI provider setup (local model or server-side OpenAI-compatible provider) with consent",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/routers/ai.py",
+        "services/api/src/zema_api/ai/client.py",
+        "apps/web/src/pages/AiSettingsPage.tsx",
+        "apps/web/src/features/ai/useAiExplain.ts",
+        "packages/music-engine/src/ai/safety.ts"
+      ],
+      "tests": [
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/phase4.spec.ts",
+        "tests/e2e/phase4-collab.spec.ts",
+        "tests/e2e/phase4-ai.spec.ts",
+        "packages/music-engine/test/library.test.ts"
+      ],
+      "knownLimitations": [
+        "Tested against a local fake OpenAI-compatible server only; no real provider was contacted.",
+        "AI only paraphrases measured findings; plan generation from verified exercises is available as a filter but has no UI."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "AI-002",
+      "title": "AI safety: SSRF-guarded endpoints, encrypted keys, consent, untrusted output sanitised",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "services/api/src/zema_api/ai/client.py",
+        "packages/music-engine/src/ai/safety.ts"
+      ],
+      "tests": [
+        "services/api/tests/test_phase4_integration.py",
+        "services/api/tests/test_unit_phase4.py",
+        "packages/music-engine/test/library.test.ts"
+      ],
+      "knownLimitations": [
+        "DNS is resolved and validated at connection time, and the connection is pinned to the validated address; this was tested with a faked resolver, not against a live rebinding attacker."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PWA-001",
+      "title": "Installable PWA: manifest, build-generated service worker, offline app shell, update flow",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/public/manifest.webmanifest",
+        "apps/web/src/pwa/sw.template.js",
+        "apps/web/vite.config.ts",
+        "apps/web/src/pwa/pwa.ts"
+      ],
+      "tests": [
+        "tests/e2e/pwa.spec.ts"
+      ],
+      "knownLimitations": [
+        "Verified in Chrome against a production build; Safari/iOS install and Firefox were not tested.",
+        "The worker never touches /api, so offline use covers local content only."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "PWA-002",
+      "title": "Local progress buffering, account synchronisation and storage management",
+      "phase": 4,
+      "status": "implemented",
+      "sourceFiles": [
+        "apps/web/src/features/sync/outbox.ts",
+        "apps/web/src/features/sync/useSync.ts",
+        "apps/web/src/features/pwa/OfflineStoragePanel.tsx",
+        "services/api/src/zema_api/routers/studio.py"
+      ],
+      "tests": [
+        "apps/web/src/phase4.test.tsx",
+        "tests/e2e/pwa.spec.ts"
+      ],
+      "knownLimitations": [
+        "Merge keeps both sides’ lists; deletions made on one device can reappear from another.",
+        "Attempts reach other devices only as practice sessions."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "A11Y-001",
+      "title": "Accessibility: automated axe checks, text alternatives for trends, basic/advanced modes, undo and confirmations",
+      "phase": 4,
+      "status": "partial",
+      "sourceFiles": [
+        "apps/web/src/pages/ProgressPage.tsx",
+        "apps/web/src/features/learning/Sparkline.tsx"
+      ],
+      "tests": [
+        "tests/e2e/phase4.spec.ts"
+      ],
+      "knownLimitations": [
+        "Automated checks do not replace a manual screen-reader and keyboard audit, which has not been performed."
       ],
       "dependencies": []
     }

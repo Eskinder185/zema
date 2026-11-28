@@ -292,3 +292,35 @@ export function markReviewed(doc: LyricsDoc, by: string, note?: string): LyricsD
   log(d, { action: 'review', by, note });
   return d;
 }
+
+/** Inserts a new empty-timed line after `afterIndex` (-1 = at the start). Logged in the history. */
+export function insertLine(doc: LyricsDoc, afterIndex: number, text: string, by: string): LyricsDoc {
+  const d = clone(doc);
+  if (d.lines.length >= MAX_LINES) throw new Error('Too many lines');
+  const used = new Set(d.lines.map((l) => l.id));
+  let n = d.lines.length + 1;
+  while (used.has(`l${n}`)) n += 1;
+  const safe = sanitizeText(text);
+  d.lines.splice(afterIndex + 1, 0, { id: `l${n}`, start: null, end: null, text: safe, original: safe });
+  log(d, { action: 'edit-text', lineId: `l${n}`, after: safe, by, note: 'line added' });
+  return d;
+}
+
+/** Removes a line (and any repetition markers that referred to it). The removal is kept in the history with its text. */
+export function removeLine(doc: LyricsDoc, lineId: string, by: string): LyricsDoc {
+  const d = clone(doc);
+  const l = d.lines.find((x) => x.id === lineId);
+  if (!l) throw new Error('Unknown line');
+  log(d, { action: 'edit-text', lineId, before: l.text, by, note: 'line removed' });
+  d.lines = d.lines.filter((x) => x.id !== lineId).map((x) => (x.section?.repeatOf === lineId ? { ...x, section: { ...x.section, repeatOf: undefined } } : x));
+  return d;
+}
+
+export function setSection(doc: LyricsDoc, lineId: string, section: TimedLyricLine['section'], by: string): LyricsDoc {
+  const d = clone(doc);
+  const l = d.lines.find((x) => x.id === lineId);
+  if (!l) throw new Error('Unknown line');
+  l.section = section;
+  log(d, { action: 'edit-text', lineId, by, note: 'section changed' });
+  return d;
+}

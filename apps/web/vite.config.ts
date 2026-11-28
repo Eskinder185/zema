@@ -1,6 +1,27 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
+import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+
+/** Emits precache-manifest.json and sw.js (with a content-derived build id so every deploy updates the worker). */
+function pwaPlugin(): Plugin {
+  return {
+    name: 'zema-pwa',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const emitted = Object.keys(bundle).filter((f) => !f.endsWith('.map')).map((f) => `/${f}`);
+      const extras = ['/favicon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/manifest.webmanifest'];
+      const files = [...new Set([...emitted, ...extras])].sort();
+      const build = createHash('sha256').update(files.join('|')).digest('hex').slice(0, 12);
+      this.emitFile({ type: 'asset', fileName: 'precache-manifest.json', source: JSON.stringify({ build, files }, null, 2) });
+      const template = readFileSync(resolve(import.meta.dirname, 'src/pwa/sw.template.js'), 'utf8');
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: template.replaceAll('__BUILD_ID__', build) });
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '../../', 'ZEMA_');
@@ -8,7 +29,7 @@ export default defineConfig(({ mode }) => {
   return {
     envDir: '../../',
     envPrefix: ['VITE_'],
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), pwaPlugin()],
     worker: { format: 'es' },
     server: {
       port: Number(process.env.ZEMA_WEB_PORT ?? 5173),

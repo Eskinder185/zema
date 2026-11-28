@@ -7,6 +7,7 @@ import { routeById } from '../app/routes';
 import { useProfile, usePreferences } from '../app/store';
 import type { ThemePreference } from '../app/store';
 import { LanguageToggle } from '../layout/Controls';
+import { OfflineStoragePanel } from '../features/pwa/OfflineStoragePanel';
 import { PageHeader } from '../layout/PageHeader';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
@@ -123,6 +124,7 @@ export default function SettingsPage() {
             </p>
           ) : null}
         </Card>
+        <OfflineStoragePanel />
       </div>
     </>
   );

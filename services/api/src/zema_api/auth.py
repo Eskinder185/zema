@@ -17,6 +17,7 @@ from typing import Annotated, Literal
 import jwt
 from fastapi import Depends, Header, HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from zema_api.config import NON_PRODUCTION, Settings, get_settings
@@ -102,6 +103,15 @@ def require_principal(principal: Annotated[Principal | None, Depends(get_princip
 
 
 def provision_user(db: Session, principal: Principal) -> User:
+    """Find or create the user row for ``principal``; safe if two requests provision one new user at once."""
+    try:
+        return _provision_once(db, principal)
+    except IntegrityError:
+        # A concurrent request created the same user first (its transaction committed): look it up again.
+        return _provision_once(db, principal)
+
+
+def _provision_once(db: Session, principal: Principal) -> User:
     """Find or create the user row for ``principal`` (system context; user rows are RLS protected)."""
     previous = (db.info.get("zema_user_id"), db.info.get("zema_system"))
     if db.in_transaction():

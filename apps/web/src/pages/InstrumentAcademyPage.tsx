@@ -1,6 +1,6 @@
 import { Check, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { getAcademy, getInstrument, sourceRegistry, sourceRegistryNote } from '@zema/content';
 import { ALL_INSTRUMENT_EXERCISES, TRADITIONAL_COLLECTION, getInstrumentExercise, patternPreview } from '@zema/music-engine';
@@ -68,7 +68,9 @@ export default function InstrumentAcademyPage({ instrument }: { instrument: Inst
   const attempts = useProfile((s) => s.attempts);
   const manualDone = useProfile((s) => s.manualDone);
   const custom = useProfile((s) => s.customPatterns).filter((p) => p.instrument === instrument);
-  const [tab, setTab] = useState<Tab>('learn');
+  const [params] = useSearchParams();
+  const requested = params.get('tab');
+  const [tab, setTab] = useState<Tab>(() => (requested && ['learn', 'play', 'tune', 'calibrate', 'sounds', 'author', 'sources'].includes(requested) ? (requested as Tab) : 'learn'));
   const isString = instrument === 'begena' || instrument === 'krar';
   const tabs: Tab[] = ['learn', 'play', ...(isString ? (['tune'] as Tab[]) : (['calibrate'] as Tab[])), 'sounds', 'author', 'sources'];
   const list = ALL_INSTRUMENT_EXERCISES[instrument];

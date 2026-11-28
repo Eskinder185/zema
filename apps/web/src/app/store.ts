@@ -5,7 +5,18 @@ import { detectPreferredLanguage } from '@zema/i18n';
 import type { Language } from '@zema/i18n';
 import type { AcademyId } from '@zema/content';
 import type { MicQualityIssue, StrikeClassifier } from '@zema/audio-engine';
-import type { RhythmPatternDef, TuningProfile } from '@zema/music-engine';
+import type {
+  AcademyKey,
+  AiConsent,
+  AttemptRecord,
+  LearningGoal,
+  LessonPackage,
+  LyricsDoc,
+  ManualMark,
+  RhythmPatternDef,
+  SessionMinutes,
+  TuningProfile,
+} from '@zema/music-engine';
 
 /** localStorage can throw (private mode, blocked storage); never let that break the app. */
 const safeStorage: StateStorage = {
@@ -104,14 +115,8 @@ export interface VocalRangeSummary {
   measuredAt: string;
 }
 
-export interface LocalAttempt {
-  key: string;
-  configHash: string;
-  overall: number | null;
-  status: 'scored' | 'insufficient-evidence';
-  createdAt: string;
-  findingKinds: string[];
-}
+/** One recorded attempt (measured facts only). See AttemptRecord in the music engine. */
+export type LocalAttempt = AttemptRecord;
 
 export interface StrikeCalibration {
   classifier: StrikeClassifier | null;
@@ -121,6 +126,55 @@ export interface StrikeCalibration {
   /** Raised in noisy rooms. */
   thresholdMultiplier: number;
   measuredAt: string;
+}
+
+export const LEARNING_STYLES = ['listen-first', 'try-first', 'visual', 'guided'] as const;
+export type LearningStyle = (typeof LEARNING_STYLES)[number];
+
+/** Learning-related facts only. Nothing here is inferred; every field is chosen by the learner or measured. */
+export interface LearnerProfile {
+  practiceMinutes: SessionMinutes;
+  learningStyle: LearningStyle | null;
+  /** Academies the learner wants in daily plans (all academies stay open regardless). */
+  focusAcademies: AcademyKey[];
+  favoriteInstruments: AcademyKey[];
+  instrumentExperience: Partial<Record<AcademyKey, ExperienceLevel>>;
+  /** Library item ids the learner chose as repertoire. */
+  selectedRepertoire: string[];
+  /** Pathway track the learner prefers to follow. */
+  track: 'independent' | 'instructor-led';
+}
+
+export interface PlanState {
+  date: string;
+  minutes: SessionMinutes;
+  skipped: string[];
+  replacements: Record<string, string>;
+  done: string[];
+}
+
+export interface LocalCollection {
+  id: string;
+  name: string;
+  kind: 'collection' | 'playlist';
+  items: Array<{ type: 'library_item' | 'exercise'; id: string }>;
+}
+
+export interface LocalAiSettings {
+  /** A model server on the learner's own machine, called directly from the browser (no key involved). */
+  localEndpoint: string | null;
+  localModel: string | null;
+  /** Which route to use for AI wording: none (default), the local endpoint, or the server-side provider. */
+  mode: 'off' | 'local' | 'server';
+}
+
+export interface SyncState {
+  /** Server state version this device last saw (0 = never synchronised). */
+  version: number;
+  dirty: boolean;
+  lastSyncedAt: string | null;
+  /** Subject of the account the local data belongs to (shared-device safety). */
+  ownerSubject: string | null;
 }
 
 export interface DevIdentity {
@@ -148,6 +202,20 @@ export interface ProfileState {
   customPatterns: RhythmPatternDef[];
   /** Exercises the learner marked complete manually (assessment never blocks progress). */
   manualDone: string[];
+  /** Whole-competency confirmations (self or instructor). */
+  manualMarks: ManualMark[];
+  learner: LearnerProfile;
+  learningGoals: LearningGoal[];
+  planState: PlanState | null;
+  favorites: string[];
+  collections: LocalCollection[];
+  /** Lyrics documents by library item id (local first; synced when signed in). */
+  lyrics: Record<string, LyricsDoc>;
+  /** Imported lesson packages (always unverified drafts). */
+  lessonPackages: LessonPackage[];
+  aiConsent: AiConsent;
+  ai: LocalAiSettings;
+  sync: SyncState;
   devIdentity: DevIdentity | null;
   set: (patch: Partial<Omit<ProfileState, 'set' | 'reset'>>) => void;
   reset: () => void;
@@ -167,6 +235,25 @@ const defaultProfile = () => ({
   strikeCalibrations: {} as Partial<Record<'kebero' | 'tsenatsil', StrikeCalibration>>,
   customPatterns: [] as RhythmPatternDef[],
   manualDone: [] as string[],
+  manualMarks: [] as ManualMark[],
+  learner: {
+    practiceMinutes: 10,
+    learningStyle: null,
+    focusAcademies: [],
+    favoriteInstruments: [],
+    instrumentExperience: {},
+    selectedRepertoire: [],
+    track: 'independent',
+  } as LearnerProfile,
+  learningGoals: [] as LearningGoal[],
+  planState: null as PlanState | null,
+  favorites: [] as string[],
+  collections: [] as LocalCollection[],
+  lyrics: {} as Record<string, LyricsDoc>,
+  lessonPackages: [] as LessonPackage[],
+  aiConsent: { shareMeasuredFindings: false, shareLyricsAndTitles: false, shareRecordingMetadata: false } as AiConsent,
+  ai: { localEndpoint: null, localModel: null, mode: 'off' } as LocalAiSettings,
+  sync: { version: 0, dirty: false, lastSyncedAt: null, ownerSubject: null } as SyncState,
   devIdentity: null,
 });
 

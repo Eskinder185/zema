@@ -6,6 +6,7 @@ import { Button, Card, CardHeader, StatusBadge } from '@zema/ui';
 import { routeById } from '../app/routes';
 import { useProfile, usePreferences } from '../app/store';
 import { api, useApiStatus } from '../lib/api';
+import { AccountExtras } from '../features/account/AccountExtras';
 import { PageHeader } from '../layout/PageHeader';
 
 function randomSubject(): string {
@@ -107,6 +108,7 @@ export default function AccountPage() {
             ) : null}
           </Card>
         ) : null}
+        <AccountExtras />
       </div>
     </>
   );

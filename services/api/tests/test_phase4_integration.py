@@ -123,6 +123,9 @@ def test_full_workflow_and_publication_rules(client: TestClient, team: dict[str,
     assert pub.json()["published_version"] == 1
     listing = client.get("/api/v1/content/published").json()  # anonymous
     assert [i["id"] for i in listing] == [item]
+    # A learner can read published content but cannot change it, and no phantom event is recorded.
+    assert move(client, learner, item, "archived").status_code == 403
+    assert client.get("/api/v1/content/published").json()[0]["state"] == "published"
     slug = pub.json()["slug"]
     assert client.get(f"/api/v1/content/published/{slug}", headers=learner).status_code == 200
     # Published content is read-only history: no new version while published.

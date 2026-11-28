@@ -7,6 +7,9 @@ import '@fontsource-variable/noto-serif-ethiopic';
 import './index.css';
 import './app/i18n';
 import App from './App';
+import { registerServiceWorker } from './pwa/pwa';
+
+registerServiceWorker();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

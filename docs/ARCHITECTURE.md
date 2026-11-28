@@ -112,3 +112,25 @@ separately hosted API through `VITE_API_BASE_URL`.
 | Instrument attempts reuse the existing attempts API (metrics and findings only) plus a local copy; no new migration | Offline-first, no audio leaves the device; richer instrument-specific tables can follow the Phase 4 review design |
 | E2E port 5273 with a wrong-app guard | A different local app owned 5173 and was tested by mistake once |
 
+## Phase 4 decisions
+
+| Decision | Rationale |
+| --- | --- |
+| Learning logic (curriculum, mastery, planner, spaced repetition, coaching rules, progress) is pure TypeScript in `packages/music-engine/src/learning` | Deterministic, versioned, unit-tested without a browser or server; works offline and for guests |
+| Everything is derived from recorded attempts (`AttemptRecord`); nothing is stored as a score the learner did not earn | No fabricated progress; recompute is always consistent with history |
+| Prerequisites order recommendations but never lock content; manual and instructor confirmation are first-class | Microphone limits must not block learning |
+| Trends, personal bests and coaching compare only attempts with the same configuration hash | A scoring or reference change cannot masquerade as improvement |
+| Content workflow rules live in the database (trigger + RLS) as well as the API | A bug or direct SQL access cannot publish unreviewed content |
+| Sharing is per item, per instructor, active-only, with the share re-checked on every media fetch | Revocation is immediate; nothing is public |
+| AI is a replaceable, optional layer: prompts are built from measured findings only; replies are untrusted plain text | Deterministic mode is the default and the product never depends on a model |
+| External AI calls go through the API with encrypted keys, endpoint validation and address pinning | Keys stay out of browsers and bundles; no server-side request forgery |
+| Local-first with an outbox and optimistic-version sync (`learner_state`) | Offline practice never loses results; devices never silently overwrite each other |
+| The service worker is generated at build time and never handles `/api/` | Nothing private is cached; a content-hashed build id updates the worker on every deploy |
+| Local data records its owner; a different account on the same device is held apart until the learner removes it | Shared-device safety |
+
+### Learning data flow
+
+`ExercisePlayer` / `useInstrumentRun` / `TuningStudio` → `saveAttempt` (local `AttemptRecord` with duration, dimensions,
+findings, score version) → outbox → `/practice/sessions` (when signed in). `useLearning` derives competency progress;
+`PlannerPage`, `ProgressPage`, `HomePage` and coaching read only that record.
+

@@ -8,6 +8,7 @@ import { Button, StatusBadge, cn } from '@zema/ui';
 import { usePreferences, useProfile } from '../../app/store';
 import { useLiveTracker } from '../audio/useLiveTracker';
 import { MicBar } from '../practice/MicBar';
+import { saveTuneAttempt } from './history';
 
 type Instr = 'begena' | 'krar';
 const MAX = { begena: 10, krar: 6 } as const;
@@ -33,6 +34,8 @@ export function TuningStudio({ instrument }: { instrument: Instr }) {
   const [error, setError] = useState<string | null>(null);
   const ring = useRef<Float32Array>(new Float32Array(0));
   const sr = useRef(48000);
+  const targetRef = useRef(1);
+  const stable = useRef<{ hz: number; ticks: number; lastSaved: number }>({ hz: 0, ticks: 0, lastSaved: 0 });
 
   const save = (p: TuningProfile) => {
     const state = useProfile.getState();
@@ -47,7 +50,8 @@ export function TuningStudio({ instrument }: { instrument: Instr }) {
   const activeRef = useRef<TuningProfile | null>(active);
   useEffect(() => {
     activeRef.current = active;
-  }, [active]);
+    targetRef.current = target;
+  }, [active, target]);
   const { running: trackerRunning, subscribeBlocks } = tracker;
 
   // Live tuning from raw sample-clock blocks (≈6000-sample window, estimate every ~250 ms).
@@ -70,13 +74,32 @@ export function TuningStudio({ instrument }: { instrument: Instr }) {
       if (peak < 0.02) return setReading(null);
       const p = estimateHarmonicPitch(seg, sr.current, 50, 1000);
       setReading({ hz: p.hz, confidence: p.confidence, octave: p.octaveAmbiguous, nearest: p.hz && activeRef.current ? nearestString(activeRef.current, p.hz) : null });
+      // Record a tuning check once a confident reading has been steady for ~1.25 s (at most every 15 s).
+      const prof = activeRef.current;
+      if (prof && p.hz) {
+        const dev = centsFromTarget(prof, targetRef.current, p.hz);
+        const tolerance = prof.strings.find((x) => x.string === targetRef.current)?.toleranceCents ?? 15;
+        const st = stable.current;
+        if (dev !== null && tuningVerdict(dev, p.confidence, tolerance) !== 'unmeasurable' && (st.hz === 0 || Math.abs(1200 * Math.log2(p.hz / st.hz)) < 25)) {
+          st.hz = p.hz;
+          st.ticks += 1;
+          if (st.ticks >= 5 && Date.now() - st.lastSaved > 15_000) {
+            st.lastSaved = Date.now();
+            st.ticks = 0;
+            saveTuneAttempt(instrument, targetRef.current, Math.abs(dev), tolerance);
+          }
+        } else {
+          st.hz = 0;
+          st.ticks = 0;
+        }
+      } else stable.current = { ...stable.current, hz: 0, ticks: 0 };
     }, 250);
     return () => {
       off();
       clearInterval(id);
       ring.current = new Float32Array(0);
     };
-  }, [trackerRunning, subscribeBlocks]);
+  }, [trackerRunning, subscribeBlocks, instrument]);
 
   const dev = active && reading?.hz ? centsFromTarget(active, target, reading.hz) : null;
   const tol = active?.strings.find((s) => s.string === target)?.toleranceCents ?? 15;

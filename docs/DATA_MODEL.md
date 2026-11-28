@@ -106,3 +106,38 @@ policies stay simple and index-friendly.
 Storage layout: `users/{owner}/media/{sha256}/original.<ext>` and `playback.mp3`;
 `users/{owner}/analyses/{sha256}/{config_hash}/{melody,waveform,report}.json`. Deleting an item removes
 the original and playback from storage; analysis artifacts remain only while referenced by history.
+
+## Phase 4 additions (migration 0004)
+
+New tables (all user-owned tables use FORCE row-level security; see §6 for the context settings):
+
+| Table | Purpose | Access |
+| --- | --- | --- |
+| `content_items` | Authored content moving through the workflow (`course`, `exercise`, `rhythm-pattern`, `tuning-profile`, `lyrics`, `mezmur`, `lesson-package`, `demonstration`) | Owner; content editors and reviewers read all; **published** (and not scheduled for later) rows are public |
+| `content_versions` | Immutable snapshots (title, body, rights, sources, `has_audio`) | Insert only; no UPDATE policy and an append-only trigger |
+| `content_reviews` | Append-only reviews (`technical`, `content`, `rights`, `audio-quality`) against a specific version | Reviewers only, never on their own content |
+| `lyrics_documents` | Synchronised lyrics (`zema.lyrics/1`) with history | Owner |
+| `collections` | Collections and playlists | Owner |
+| `shares`, `share_annotations` | A learner's explicit, revocable share of ONE practice session or recording with ONE instructor, plus timestamped comments | Learner always; instructor only while `status = 'active'` |
+| `assignments` | Instructor → learner lesson assignments | Both parties |
+| `ai_provider_configs` | Optional AI provider; API key encrypted (Fernet) and never returned | Owner |
+| `learner_state` | One JSON document of synchronised learner settings with an optimistic version | Owner |
+
+Changed: `user_roles.role` gains `reviewer`; publication states are now `draft`, `processing`, `needs-technical-review`,
+`needs-content-review`, `approved`, `published`, `archived`, `rejected` (legacy `in-review` rows become
+`needs-content-review`); status columns widened to 24 characters; `publication_events.entity_type` gains `content_item`.
+
+### Workflow guard (database level)
+
+`zema_content_guard()` (a `BEFORE UPDATE` trigger on `content_items`) enforces, independently of the API:
+
+* the legal transition table (no jump from draft to published; archived/rejected return to draft only);
+* role requirements (`zema_has_role()` reads `user_roles` for the current user; administrators imply every role);
+* required evidence: technical approval of the current version before content review; content **and** rights approvals
+  (plus audio-quality when the version has audio) before approval;
+* separation of duties: a reviewer cannot move or review their own content (also enforced by the review insert policy);
+* `published_version` can only be set to the approved current version; new versions only while the item is a draft.
+
+Instructors read a learner's data only through additional permissive SELECT policies that require an **active** share
+for exactly that session (`practice_sessions`, `performance_metrics`, `mistake_events`) or recording (`library_items`).
+Shared audio is served through short-lived signed URLs and the media endpoint re-checks the share on every fetch.

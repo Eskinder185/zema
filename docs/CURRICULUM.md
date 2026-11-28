@@ -63,3 +63,26 @@ Separate tracks (vocal reference from the learner's own imports, kebero guide, t
 independent volume/mute/solo, shared tempo, count-in, looping and exportable configuration. Imports marked *formal
 liturgical zema* disable instrument tracks entirely; unspecified context warns. The studio is a practice aid for one player;
 assessment stays per-instrument.
+
+## Phase 4: competency curriculum (`zema.curriculum@1.0.0`)
+
+44 original competencies across the five academies (mezmur 11, kebero 8, tsenatsil 9, begena 7, krar 9) in four levels —
+foundations, beginner, intermediate, advanced — plus the *independent* and *instructor-led* tracks. Each competency lists
+the exercises that can demonstrate it, the prerequisites that make it the natural next step, a lesson `version`, and the
+evidence rule: scored attempts reaching 70 under **one** scoring configuration (per exercise), criterion evidence
+(a tuning check inside the profile's own tolerance), or manual/instructor confirmation. `validateCurriculum` checks unique
+ids, existing prerequisites and exercises, acyclicity and that prerequisites never sit at a higher level;
+`curriculumManifest` gives a hashable manifest.
+
+Nothing is locked. A level ("course") is complete when every competency in it is demonstrated or confirmed. Insufficient-
+evidence attempts count as practice only. Competency thresholds are engineering defaults awaiting instructor review.
+Instructor-authored courses and traditional pathways enter through the content workflow (`docs/LESSON_PACKAGE_SCHEMA.md`).
+
+### Daily planner and spaced repetition
+
+`buildSessionPlan` creates 5/10/15/20/30-minute sessions: gentle start (or tuning check / pulse preparation for
+instruments), ear training, next-competency technique, a spaced review of something measured as difficult, the learner's own
+repertoire, an independent performance of something already demonstrated, and a progress review. Slots that cannot be filled
+from the learner's own material are omitted with the reason shown. Spaced repetition uses Leitner boxes (1/2/4/8/16/32
+days) derived from recorded attempts only, for whole exercises and for individual phrases.
+

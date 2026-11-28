@@ -64,6 +64,7 @@ Linux/macOS: `./scripts/bootstrap.sh`.
 | End-to-end tests | `pnpm test:e2e` (Playwright, real Chrome with fake audio device) |
 | Docker services | `pnpm docker:up` · `pnpm docker:down` |
 | Migrations | `pnpm db:migrate` · seed: `pnpm db:seed` |
+| Roles / first administrator | `uv run --package zema-api python -m zema_api.cli grant-role --subject <dev-subject> --role admin` (sign in once first) |
 | Local Postgres (no Docker) | `pnpm db:local init|start|stop|status|reset` |
 | Regenerate API contracts | `pnpm contracts:generate` |
 

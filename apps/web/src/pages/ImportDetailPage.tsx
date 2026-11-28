@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { LibraryItemMeta } from '@zema/contracts';
 import { midiToNote } from '@zema/music-engine';
 import { Button, Card, CardHeader, StatusBadge, buttonClasses } from '@zema/ui';
+import { SongExtras } from '../features/library/SongExtras';
 import { useLibraryItem } from '../features/library/useLibraryItem';
 import type { LoadedItem } from '../features/library/useLibraryItem';
 import { PageHeader } from '../layout/PageHeader';
@@ -115,6 +116,7 @@ function ImportDetail({ data, reload }: { data: LoadedItem; reload: () => Promis
               </Button>
             </div>
           </Card>
+          <SongExtras itemId={item.id} range={range} />
         </div>
         <Card aria-labelledby="report">
           <CardHeader id="report" title={t('imports.detail.report')} />

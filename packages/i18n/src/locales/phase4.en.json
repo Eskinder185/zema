@@ -1,0 +1,1039 @@
+{
+  "curr": {
+    "comp": {
+      "voc.hear-direction": {
+        "title": "Hear higher and lower",
+        "obj": "Tell whether a second note is higher or lower than the first."
+      },
+      "voc.hold-note": {
+        "title": "Hold a comfortable note",
+        "obj": "Sing one steady, comfortable note for several seconds."
+      },
+      "voc.match-start": {
+        "title": "Match a starting pitch",
+        "obj": "Hear a reference note and begin singing on it."
+      },
+      "voc.pulse": {
+        "title": "Keep a steady pulse",
+        "obj": "Sing short syllables on a steady beat."
+      },
+      "voc.step-intervals": {
+        "title": "Move by steps",
+        "obj": "Sing neighbouring notes up and down while staying in tune."
+      },
+      "voc.repeat-phrase": {
+        "title": "Repeat a short phrase",
+        "obj": "Listen to a short melodic phrase and sing it back."
+      },
+      "voc.leaps": {
+        "title": "Sing larger intervals",
+        "obj": "Sing thirds and fifths accurately."
+      },
+      "voc.phrase-memory": {
+        "title": "Remember a longer phrase",
+        "obj": "Repeat and answer longer melodic phrases."
+      },
+      "voc.steady-voice": {
+        "title": "Keep a note steady",
+        "obj": "Hold a pitch without drifting."
+      },
+      "voc.own-phrase": {
+        "title": "Practise a phrase from your own music",
+        "obj": "Practise phrases from a recording you imported, at your own pace."
+      },
+      "voc.wide-leaps": {
+        "title": "Sing wide leaps",
+        "obj": "Sing an octave leap and return."
+      },
+      "keb.pulse": {
+        "title": "Keep a steady pulse",
+        "obj": "Play a steady beat on one side of the kebero."
+      },
+      "keb.alternate": {
+        "title": "Alternate the two sides",
+        "obj": "Alternate left and right strikes evenly."
+      },
+      "keb.rests-accents": {
+        "title": "Place rests and accents",
+        "obj": "Leave silences in time and play louder accented strikes."
+      },
+      "keb.eighths": {
+        "title": "Play in eighths",
+        "obj": "Split the beat into two even strikes."
+      },
+      "keb.offbeat": {
+        "title": "Answer on the off-beat",
+        "obj": "Place strikes between the beats and answer a pattern."
+      },
+      "keb.meter": {
+        "title": "Three-beat and triplet feel",
+        "obj": "Play three-beat bars and groups of three."
+      },
+      "keb.fast-subdivision": {
+        "title": "Faster subdivisions",
+        "obj": "Play sixteenth-note runs and accented eighths."
+      },
+      "keb.displaced-accent": {
+        "title": "Shifted accents",
+        "obj": "Move the accent to different places in the bar."
+      },
+      "tsn.steady": {
+        "title": "Keep a steady shake",
+        "obj": "Shake the tsenatsil on a steady beat."
+      },
+      "tsn.rests": {
+        "title": "Place rests",
+        "obj": "Leave silences in time."
+      },
+      "tsn.accents": {
+        "title": "Play accents",
+        "obj": "Make some shakes stronger than others."
+      },
+      "tsn.pairs": {
+        "title": "Pairs and long–short",
+        "obj": "Play pairs of shakes and long–short groups."
+      },
+      "tsn.offbeat": {
+        "title": "Answer on the off-beat",
+        "obj": "Place shakes between the beats."
+      },
+      "tsn.meter": {
+        "title": "Three-beat and triplet feel",
+        "obj": "Play three-beat bars and groups of three."
+      },
+      "tsn.accent-shift": {
+        "title": "Shifted accents",
+        "obj": "Move the accent within the bar."
+      },
+      "tsn.fast": {
+        "title": "Faster shakes",
+        "obj": "Keep control at higher speed."
+      },
+      "tsn.syncopation": {
+        "title": "Syncopation and longer forms",
+        "obj": "Play off-beat gaps and longer phrases."
+      },
+      "beg.tune": {
+        "title": "Tune a selected string",
+        "obj": "Bring a chosen string close to your target tuning using the tuner."
+      },
+      "beg.single-strings": {
+        "title": "Pluck individual strings",
+        "obj": "Pluck single strings cleanly and listen to each."
+      },
+      "beg.order": {
+        "title": "Play strings in order",
+        "obj": "Play the first strings up and down in order."
+      },
+      "beg.pairs-runs": {
+        "title": "Pairs and runs",
+        "obj": "Alternate two strings and play short runs."
+      },
+      "beg.low-high": {
+        "title": "Low–high pairing",
+        "obj": "Pair a low and a high string and answer a pattern."
+      },
+      "beg.accent": {
+        "title": "Accented runs",
+        "obj": "Accent notes inside a run and skip strings."
+      },
+      "beg.motif": {
+        "title": "Play a short generic motif",
+        "obj": "Play a short original practice motif across several strings."
+      },
+      "kra.tune": {
+        "title": "Tune a selected string",
+        "obj": "Bring a chosen string close to your target tuning using the tuner."
+      },
+      "kra.single-strings": {
+        "title": "Pluck individual strings",
+        "obj": "Pluck single strings cleanly and listen to each."
+      },
+      "kra.order": {
+        "title": "Play strings in order",
+        "obj": "Play the strings up and down in order."
+      },
+      "kra.strum": {
+        "title": "Strum and mute",
+        "obj": "Strum on a steady beat and mute the strings."
+      },
+      "kra.pairs-runs": {
+        "title": "Pairs and runs",
+        "obj": "Alternate two strings and play five-string runs."
+      },
+      "kra.motif": {
+        "title": "Repeat a motif",
+        "obj": "Repeat a short motif, with rests and call-and-rest."
+      },
+      "kra.strum-mix": {
+        "title": "Mix plucking and strumming",
+        "obj": "Combine plucked notes with accented strums."
+      },
+      "kra.six-strings": {
+        "title": "Use all six strings",
+        "obj": "Play six-string runs and accented motifs."
+      },
+      "kra.syncopation": {
+        "title": "Syncopated strums",
+        "obj": "Play off-beat strums and motifs with strums."
+      }
+    }
+  },
+  "nav": {
+    "planner": "Practice plan",
+    "feedback": "Teacher feedback",
+    "aiSettings": "AI assistance (optional)"
+  },
+  "learn": {
+    "intro": "Open any academy and any lesson at any time. ZEMA only suggests what to try next, based on what you have shown in practice — nothing is locked.",
+    "profileTitle": "Your learning profile",
+    "profileNote": "Only things that help your practice. Stored on this device. Nothing about you is guessed.",
+    "minutes": "Time for a daily session",
+    "style": "How you like to learn",
+    "styles": {
+      "listen-first": "Listen first, then try",
+      "try-first": "Try first, then listen",
+      "visual": "Watch the pattern or pitch line",
+      "guided": "Step-by-step guidance"
+    },
+    "focus": "Academies in my daily plan",
+    "favorites": "Favourite instruments",
+    "experience": "Experience",
+    "track": "Learning track",
+    "tracks": {
+      "independent": "Independent practice",
+      "instructor-led": "Instructor-led practice"
+    },
+    "trackNote": "Both tracks use the same lessons. Instructor-led practice lets an instructor confirm competencies after you share a report with them.",
+    "academyTabs": "Academies",
+    "level": {
+      "foundations": "Foundations",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "state": {
+      "not-started": "Not started",
+      "practising": "Practising",
+      "demonstrated": "Demonstrated",
+      "confirmed-manually": "Confirmed by you",
+      "confirmed-by-instructor": "Confirmed by an instructor"
+    },
+    "current": "Working on: {{level}}",
+    "allComplete": "Every level demonstrated",
+    "curriculumVersion": "Curriculum {{version}}",
+    "genericNote": "Original practice material — not traditional repertoire.",
+    "recommended": "Suggested next",
+    "recommendedNote": "Based on what you have practised. You can open anything else whenever you like.",
+    "reason": {
+      "resume": "You have started this — pick it up again",
+      "next-step": "Builds on what you have demonstrated",
+      "starter": "A good place to begin"
+    },
+    "prereqNote": "Usually done after: {{names}}. You can open it any time.",
+    "evidence": "{{n}} scored attempts · best {{best}}",
+    "practisedUnscored": "Practised, not yet scored",
+    "noEvidence": "No attempts yet",
+    "exerciseCount": "{{done}} of {{need}} exercises demonstrated",
+    "openTuner": "Open the tuner",
+    "openMyStudio": "Open My Studio",
+    "markDone": "Mark as done myself",
+    "undoDone": "Undo",
+    "courseProgress": "{{done}} of {{total}} competencies",
+    "courseDone": "Level complete",
+    "instructorLed": "Automatic assessment is optional. If a microphone cannot assess an exercise, you can confirm it yourself or ask an instructor to review it."
+  },
+  "plan": {
+    "intro": "A short session built from your own practice record: a gentle start, what to learn next, what is worth repeating, and a quick review.",
+    "settings": "Session",
+    "minutes": "Session length",
+    "minuteOption": "{{m}} minutes",
+    "total": "About {{m}} of {{budget}} minutes planned",
+    "progress": "{{done}} of {{n}} done",
+    "reset": "Reset my changes",
+    "listLabel": "Practice plan steps",
+    "itemMinutes": "{{m}} min",
+    "start": "Start",
+    "markDone": "Mark done",
+    "undone": "Undo done",
+    "skip": "Skip",
+    "replace": "Replace",
+    "replaceWith": "Replace with…",
+    "spaced": "Spaced review",
+    "replaced": "Your choice",
+    "tuneCheck": "Tuning check ({{instrument}})",
+    "ownSong": "A recording you imported",
+    "reviewTitle": "Review your progress",
+    "deterministic": "Built by fixed rules from your own practice record. No AI is used, and nothing is invented.",
+    "slot": {
+      "warmup": "Gentle start",
+      "ear": "Ear training",
+      "technique": "Technique",
+      "difficult": "Worth repeating",
+      "repertoire": "Your repertoire",
+      "performance": "Independent performance",
+      "review": "Progress review"
+    },
+    "reason": {
+      "warmupGentle": "A relaxed first exercise before anything demanding.",
+      "tuneFirst": "Check your string tuning before practising.",
+      "pulsePrep": "A steady pulse to settle your timing.",
+      "earTraining": "Train your ear: higher or lower?",
+      "nextCompetency": "The next skill in your pathway.",
+      "dueSpaced": "Your last score was {{score}} — a good time to repeat it ({{days}} days since it was due).",
+      "dueSpacedPhrase": "Phrase {{phrase}} needed work last time (score {{score}}) — due for another try.",
+      "ownRepertoire": "A recording from your own library, practised at your pace.",
+      "independentPerformance": "Play something you already demonstrated, without hints.",
+      "reviewProgress": "Look at what changed this week.",
+      "chosenByLearner": "You chose this."
+    },
+    "omittedTitle": "Not included today",
+    "omitted": {
+      "instrument-only": "Your plan has no voice academy, so there is no ear-training step.",
+      "all-competencies-complete": "You have demonstrated every competency in the selected academies.",
+      "nothing-measured-as-difficult": "Nothing is due for repeating yet — only measured difficulties are scheduled.",
+      "mezmur-not-selected": "The Mezmur academy is not part of your plan.",
+      "no-imported-material": "You have not imported any recordings yet.",
+      "no-completed-exercise": "No completed exercise yet to perform independently."
+    }
+  },
+  "coachx": {
+    "voc-start-low": {
+      "what": "You started phrase {{phrase}} below the reference in {{count}} of your last {{window}} attempts (about {{mean}} cents).",
+      "why": "Starting on the right note sets up everything after it; a consistently low start is measurable and fixable.",
+      "how": "Listen to the starting note, hum it quietly, then sing the phrase again. The start-note exercise is a good warm-up."
+    },
+    "voc-start-high": {
+      "what": "You started phrase {{phrase}} above the reference in {{count}} of your last {{window}} attempts (about {{mean}} cents).",
+      "why": "A consistently high start usually carries into the rest of the phrase.",
+      "how": "Listen to the starting note, hum it softly, then sing the phrase again."
+    },
+    "voc-flat": {
+      "what": "Phrase {{phrase}} was sung below the reference pitch in {{count}} of your last {{window}} attempts.",
+      "why": "Singing flat across several attempts means the whole line sits under the target.",
+      "how": "Listen to the phrase, then sing it with the guide at a slower speed."
+    },
+    "voc-sharp": {
+      "what": "Phrase {{phrase}} was sung above the reference pitch in {{count}} of your last {{window}} attempts.",
+      "why": "Singing sharp across several attempts means the whole line sits over the target.",
+      "how": "Listen to the phrase, then sing it with the guide at a slower speed."
+    },
+    "voc-unstable": {
+      "what": "Your held notes wavered in {{count}} of your last {{window}} attempts.",
+      "why": "A steady pitch is easier to judge and to blend with others.",
+      "how": "Practise one long note at a time with the steady-hold exercise."
+    },
+    "voc-early": {
+      "what": "You began phrases earlier than the reference in {{count}} of your last {{window}} attempts.",
+      "why": "Entering early shifts the timing of the entire phrase.",
+      "how": "Practise the pulse exercise, then sing along with the count-in."
+    },
+    "voc-late": {
+      "what": "You began phrases later than the reference in {{count}} of your last {{window}} attempts.",
+      "why": "Entering late shifts the timing of the entire phrase.",
+      "how": "Practise the pulse exercise, then sing along with the count-in."
+    },
+    "voc-incomplete": {
+      "what": "Part of phrase {{phrase}} was not sung in {{count}} of your last {{window}} attempts.",
+      "why": "Missing sections lower both accuracy and completion.",
+      "how": "Slow the phrase to 75% and repeat it until you can finish it."
+    },
+    "inst-early": {
+      "what": "You struck early in {{count}} of your last {{window}} attempts (about {{mean}} ms).",
+      "why": "Consistently early strikes mean your pulse is running ahead of the beat.",
+      "how": "Slow the exercise to 75% and match the pulse; then return to full speed."
+    },
+    "inst-late": {
+      "what": "You struck late in {{count}} of your last {{window}} attempts (about {{mean}} ms).",
+      "why": "Consistently late strikes mean your pulse is lagging the beat.",
+      "how": "Slow the exercise to 75% and match the pulse; then return to full speed."
+    },
+    "inst-missed-shake": {
+      "what": "Some of the expected shakes were missed in {{count}} of your last {{window}} attempts.",
+      "why": "Missed events usually mean the pattern is faster than your current control.",
+      "how": "Play the pattern alone at 70% speed until every shake lands, then speed up."
+    },
+    "inst-missed": {
+      "what": "Some expected events were missed in {{count}} of your last {{window}} attempts.",
+      "why": "Missed events usually mean the pattern is faster than your current control.",
+      "how": "Slow the pattern to 75% and play it until every event lands."
+    },
+    "inst-extra": {
+      "what": "Extra sounds were detected in {{count}} of your last {{window}} attempts.",
+      "why": "Echo, a speaker playing the guide, or room noise can add sounds that are not yours.",
+      "how": "Use headphones for the guide and practise in a quieter spot."
+    },
+    "inst-speeding-up": {
+      "what": "Your tempo crept up during {{count}} of your last {{window}} attempts.",
+      "why": "Speeding up makes later events early.",
+      "how": "Practise at 85% speed and listen to the click to keep it steady."
+    },
+    "inst-slowing-down": {
+      "what": "Your tempo slowed during {{count}} of your last {{window}} attempts.",
+      "why": "Slowing down makes later events late.",
+      "how": "Practise at 85% speed and listen to the click to keep it steady."
+    },
+    "inst-wrong-type": {
+      "what": "The wrong side or string was detected in {{count}} of your last {{window}} attempts.",
+      "why": "Mixing up sides or strings changes the pattern you are playing.",
+      "how": "Slow the pattern to 70% and watch the highway for which side or string is next."
+    },
+    "inst-out-of-tune": {
+      "what": "A string sounded out of tune in {{count}} of your last {{window}} attempts.",
+      "why": "A detuned string makes the exercise harder to hear and the pitch results meaningless.",
+      "how": "Run a tuning check before the next assessment."
+    },
+    "inst-detuned-string": {
+      "what": "Your tuning checks were about {{cents}} cents away from your own target.",
+      "why": "The target and tolerance come from your tuning profile, so the check says nothing about tradition.",
+      "how": "Tune the string again with the tuner, then repeat the exercise."
+    },
+    "setup-insufficient": {
+      "what": "The last two attempts could not be scored.",
+      "why": "ZEMA needs enough clear sound to measure fairly; this is about the recording, not about you.",
+      "how": "Check your microphone setup, or confirm the exercise yourself if assessment is not possible."
+    }
+  },
+  "ach": {
+    "intro": "Earned from your real practice records. Nothing here is awarded for logging in or for streaks.",
+    "count": "{{earned}} of {{total}} earned",
+    "earned": "Earned {{date}}",
+    "progress": "Progress: {{have}} of {{need}}",
+    "note": "Skipping a day never removes an achievement.",
+    "items": {
+      "first-scored": {
+        "title": "First measured attempt",
+        "desc": "Complete one attempt that could be scored."
+      },
+      "five-days": {
+        "title": "Five days of practice",
+        "desc": "Practise on five different days (they do not have to be in a row)."
+      },
+      "first-competency": {
+        "title": "First competency",
+        "desc": "Demonstrate or confirm one competency."
+      },
+      "five-competencies": {
+        "title": "Five competencies",
+        "desc": "Demonstrate or confirm five competencies."
+      },
+      "all-academies-tried": {
+        "title": "All five academies",
+        "desc": "Try at least one exercise in every academy."
+      },
+      "measured-improvement": {
+        "title": "A measured improvement",
+        "desc": "Improve an exercise by 10 points or more between compatible attempts."
+      },
+      "first-tuned-string": {
+        "title": "A string in tune",
+        "desc": "Hold a string within your own tuning tolerance."
+      },
+      "course-complete": {
+        "title": "A level complete",
+        "desc": "Demonstrate every competency of one level in one academy."
+      },
+      "twenty-sessions": {
+        "title": "Twenty attempts",
+        "desc": "Record twenty practice attempts."
+      }
+    }
+  },
+  "progress": {
+    "intro": "Your real practice record. Scores are compared only when the evaluation setup was the same, and nothing is estimated or filled in.",
+    "emptyTitle": "No practice recorded yet",
+    "emptyBody": "Your first completed attempt will appear here — with its date, what was measured, and how to improve. Nothing is shown until it really happened.",
+    "openPlan": "Open today's plan",
+    "summary": "Summary",
+    "statDays": "Days practised (last 28)",
+    "statAttempts": "Attempts",
+    "statScored": "Scored attempts",
+    "statTime": "Recorded practice time",
+    "statDaysShort": "Days practised",
+    "notRecorded": "not recorded",
+    "minutes": "{{m}} min",
+    "statNote": "{{insufficient}} attempts had too little sound to score and are not counted as scores. Time is the sum of recorded durations only ({{unknown}} attempts have none).",
+    "noStreaks": "There are no streaks to lose: a skipped day costs nothing.",
+    "coachTitle": "Coaching from your measurements",
+    "coachNote": "Each tip appears only when the same measured issue repeats, and shows what, where, why, how and whether it is improving.",
+    "coachNone": "No repeated issue found yet. Tips appear when the same measured finding shows up in several attempts.",
+    "advice": {
+      "where": "Where",
+      "why": "Why it matters",
+      "how": "How to practise",
+      "trend": "Is it improving?",
+      "phrase": "phrase {{n}}",
+      "trendUnknown": "Not enough comparable attempts yet.",
+      "trends": {
+        "improved": "Improved by {{delta}} points against earlier comparable attempts.",
+        "unchanged": "About the same as earlier comparable attempts.",
+        "worse": "Lower by {{delta}} points than earlier comparable attempts."
+      },
+      "traceable": "How this was worked out",
+      "rule": "Rule",
+      "confidence": "Confidence",
+      "priority": "Priority",
+      "action": {
+        "exercise": "Open the suggested exercise",
+        "tune-check": "Open the tuner",
+        "slower-practice": "Practise at {{speed}}% speed",
+        "listen-first": "Listen, then sing it again",
+        "check-setup": "Check microphone setup"
+      },
+      "aiExplain": "Explain in plain words (AI)",
+      "aiLabel": "AI-generated wording. Your measured results are unchanged.",
+      "aiUnavailable": "The AI helper is unavailable right now. The explanation above is unchanged and complete."
+    },
+    "week": "Week of",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "newCompetencies": "New competencies",
+    "none": "none",
+    "improved": "Improved",
+    "calendar": "Practice calendar",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "calendarCaption": "Days practised in {{month}}",
+    "dayPracticed": "Day {{day}}: {{n}} attempts, {{min}} recorded minutes",
+    "dayEmpty": "Day {{day}}: no practice recorded",
+    "calendarNote": "Highlighted days have recorded practice. Empty days are just days off.",
+    "goals": "Learning goals",
+    "goalsNote": "Goals you set yourself, measured from your recorded practice this week.",
+    "noGoals": "No goals yet.",
+    "addGoal": "Add goal",
+    "removeGoal": "Remove goal",
+    "goalType": "Goal",
+    "goalTarget": "Target",
+    "goalAcademy": "Academy",
+    "goalKind": {
+      "days-per-week": "Practise on {{target}} days this week",
+      "minutes-per-week": "Practise {{target}} minutes this week",
+      "competencies": "Demonstrate {{target}} competencies ({{academy}})"
+    },
+    "goalKindShort": {
+      "days-per-week": "Days per week",
+      "minutes-per-week": "Minutes per week",
+      "competencies": "Competencies"
+    },
+    "goalProgress": "{{have}} of {{target}}",
+    "goalMet": "goal met",
+    "allAcademies": "All academies",
+    "perAcademy": "Progress by academy",
+    "academyLine": "{{done}} of {{total}} competencies · {{n}} attempts",
+    "competencyCount": "{{n}} competencies demonstrated or confirmed in total.",
+    "trends": "Trends",
+    "trendsNote": "Each line uses one evaluation setup only. If the scoring rules or reference changed, you will see a separate line — they are never mixed.",
+    "metric": "Measure",
+    "scope": "Academy",
+    "series": "Setup {{n}}",
+    "seriesNote": "({{count}} attempts)",
+    "configHash": "Configuration",
+    "scoreVersion": "Score version",
+    "referenceVersion": "Reference version",
+    "sparkLabel": "{{metric}}: from {{from}} to {{to}}",
+    "showValues": "Show the values",
+    "noSeries": "No attempts with this measure yet.",
+    "metrics": {
+      "overall": "Overall score",
+      "pitchAccuracy": "Pitch accuracy",
+      "startNote": "Starting note",
+      "direction": "Direction",
+      "stability": "Stability",
+      "timing": "Timing",
+      "completion": "Completion",
+      "precision": "Precision",
+      "recall": "Recall",
+      "medianTimingMs": "Median timing error (ms)",
+      "signedTimingMs": "Average early/late (ms)",
+      "tempoRatio": "Tempo ratio",
+      "tuneAbsCents": "Tuning error (cents)",
+      "string": "String"
+    },
+    "bests": "Personal bests",
+    "bestsNote": "Highest score per exercise and scoring setup.",
+    "noBests": "No scored attempts yet.",
+    "beforeAfter": "Before and after",
+    "beforeAfterNote": "First and latest attempt under the same scoring setup.",
+    "exercise": "Exercise",
+    "baLine": "First {{first}} ({{d1}}) → latest {{latest}} ({{d2}}) over {{n}} attempts. Change:",
+    "noComparison": "Needs two scored attempts of one exercise under the same scoring setup.",
+    "phrases": "Difficult phrase history",
+    "phrasesNote": "Phrases that needed work, with when to repeat them.",
+    "noPhrases": "No difficult phrases recorded.",
+    "reviewDue": "repeat from {{date}} (step {{box}} of 6)",
+    "recurring": "Recurring difficulties",
+    "recurringNote": "The same measured finding in at least two of your last five attempts.",
+    "noRecurring": "None right now.",
+    "recurringLine": "{{kind}} · {{n}} of {{of}}",
+    "findings": {
+      "start-low": "Low start",
+      "start-high": "High start",
+      "flat": "Flat",
+      "sharp": "Sharp",
+      "unstable": "Unsteady",
+      "early": "Early",
+      "late": "Late",
+      "incomplete": "Incomplete",
+      "missed": "Missed events",
+      "extra": "Extra sounds",
+      "speeding-up": "Speeding up",
+      "slowing-down": "Slowing down",
+      "wrong-type": "Wrong side or string",
+      "out-of-tune": "Out of tune",
+      "flat-contour": "Flat contour",
+      "not-sustained": "Not sustained",
+      "accent-flat": "Flat accents"
+    },
+    "seeAchievements": "See your achievements"
+  },
+  "home": {
+    "todayPlan": "Open today's practice plan",
+    "daysPracticed": "You practised on {{n}} of the last {{days}} days.",
+    "reviewsDue": "{{n}} exercises are ready to repeat, starting with {{first}}.",
+    "noReviewsDue": "Nothing is due for repeating today."
+  },
+  "library": {
+    "intro": "Search your own imports and instructor-approved content by title, lyrics, performer, theme and spelling variants. Nothing is added to this library without review.",
+    "searchLabel": "Search the library",
+    "search": "Search",
+    "searchHint": "Title, lyrics, performer…",
+    "source": "Source",
+    "sourceAll": "All",
+    "sourceMine": "My imports",
+    "sourceApproved": "Approved by instructors",
+    "difficulty": "Difficulty",
+    "any": "Any",
+    "maxMinutes": "Up to (minutes)",
+    "sort": "Sort by",
+    "sorts": {
+      "relevance": "Relevance",
+      "title": "Title",
+      "recent": "Recently practised",
+      "difficulty": "Difficulty"
+    },
+    "favoritesOnly": "Favourites only",
+    "collection": "Collection",
+    "recent": "Recently practised",
+    "count": "{{n}} results",
+    "untitled": "Untitled",
+    "emptyTitle": "The library is empty",
+    "emptyBody": "ZEMA ships no unreviewed recordings or lyrics. Import your own recordings in My Studio; instructor-approved content appears here once it is published ({{published}} published so far).",
+    "noMatches": "Nothing matches your search and filters.",
+    "favorite": "Favourite: {{title}}",
+    "badgeApproved": "Approved",
+    "badgeMine": "My import",
+    "difficultyLine": "Difficulty {{d}}",
+    "durationLine": "{{m}} min",
+    "rights": "Rights: {{r}}",
+    "reviewedContext": "Reviewed context",
+    "noReviewedContext": "No religious or liturgical context has been reviewed for this item, so none is stated.",
+    "mineNote": "Private to you. No cultural or religious classification is claimed.",
+    "addToCollection": "Add to collection",
+    "unavailable": "No longer available"
+  },
+  "favorites": {
+    "intro": "Your favourites, collections and practice playlists. They stay private to you.",
+    "favorites": "Favourites",
+    "none": "No favourites yet. Use the heart on a library entry or a recording.",
+    "remove": "Remove {{title}} from favourites",
+    "collections": "Collections and playlists",
+    "collectionsNote": "Group your imports for study. A playlist is an ordered list for practice.",
+    "name": "Name",
+    "kind": "Type",
+    "kinds": {
+      "collection": "Collection",
+      "playlist": "Playlist"
+    },
+    "create": "Create",
+    "itemCount": "{{n}} items",
+    "deleteCollection": "Delete {{name}}",
+    "deleteConfirm": "Delete “{{name}}”? The recordings in it are not deleted.",
+    "removeItem": "Remove",
+    "emptyCollection": "Empty. Add recordings from the library."
+  },
+  "song": {
+    "extrasTitle": "Range and key",
+    "requiredRange": "Range this recording needs",
+    "rangeUnknown": "Not measured yet",
+    "suggestedKey": "Suggested personal key",
+    "keyAsIs": "Sing it as recorded",
+    "keyShift": "Shift {{n}} semitones",
+    "keyNoFit": "still wider than your comfortable range",
+    "keyUnknown": "Cannot be worked out yet",
+    "keyNeedRange": "Run Voice Discovery to find your comfortable range",
+    "keyNote": "A suggestion from your measured comfortable range — you can choose any key in the practice studio.",
+    "favorite": "Add to favourites",
+    "unfavorite": "Remove from favourites",
+    "lyricsEditor": "Edit synchronised lyrics",
+    "attempts": "Previous attempts",
+    "noAttempts": "No attempts recorded yet.",
+    "notScored": "not scored"
+  },
+  "share": {
+    "title": "Share with an instructor",
+    "note": "Only this recording, only the instructor you name, and you can stop at any time. Nothing is public.",
+    "code": "Instructor's share code or e-mail",
+    "message": "Message (optional)",
+    "send": "Share",
+    "created": "Shared. The instructor can now see this and add comments.",
+    "notFound": "No instructor was found for that code or address.",
+    "already": "You have already shared this with that instructor.",
+    "failed": "Sharing failed. Check your connection and try again.",
+    "sharedWith": "Shared with {{name}}",
+    "anInstructor": "an instructor",
+    "revoke": "Stop sharing",
+    "none": "Not shared with anyone."
+  },
+  "lyrics": {
+    "title": "Synchronised lyrics",
+    "back": "Back to the recording",
+    "player": "Player",
+    "noAudio": "This recording has no playable audio yet.",
+    "noActive": "Play the recording to follow the lyrics.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "shiftNote": "Shifts line {{n}} and every line after it.",
+    "translationTabs": "Parallel text",
+    "langs": {
+      "english": "English",
+      "translit": "Latin transliteration",
+      "geez": "Ge'ez"
+    },
+    "lines": "Lyric lines",
+    "original": "Original",
+    "edited": "Edited. Original text: {{original}}",
+    "start": "Start (s)",
+    "setNow": "Set to current time",
+    "section": "Section",
+    "sections": {
+      "verse": "Verse",
+      "chorus": "Chorus",
+      "refrain": "Refrain",
+      "intro": "Intro",
+      "other": "Other"
+    },
+    "repeatOf": "Repeats",
+    "notRepeat": "Not a repeat",
+    "lineN": "Line {{n}}",
+    "addAfter": "Add a line after line {{n}}",
+    "remove": "Remove line {{n}}",
+    "removeConfirm": "Remove line {{n}}? It stays in the history.",
+    "tools": "Save, import and export",
+    "save": "Save",
+    "import": "Import LRC / SRT / WebVTT",
+    "savedLocal": "Saved on this device.",
+    "savedServer": "Saved on this device and to your account.",
+    "savedLocalOnly": "Saved on this device. Your account could not be reached.",
+    "importedTimes": "Applied timings from {{n}} lines. Your text was kept.",
+    "importReplaceConfirm": "The file has {{n}} lines, which differs from your lyrics. Replace your lyrics with the file? (You can undo.)",
+    "importedReplace": "Replaced with {{n}} imported lines.",
+    "importFailed": "That file could not be read as LRC, SRT or WebVTT.",
+    "startTitle": "Add lyrics",
+    "startNote": "Paste the text exactly as it appears in your source. ZEMA never changes religious text automatically.",
+    "pasteLabel": "Lyrics (one line per row)",
+    "create": "Create lyrics document",
+    "unsafeText": "That text contains hidden control or direction-override characters and was rejected.",
+    "alignTitle": "Alignment help",
+    "alignNote": "Align by hand with “Set to current time”. The only automatic help is a rough even spread that you must accept.",
+    "suggest": "Suggest a rough even spread",
+    "suggestionPreview": "Suggested timings",
+    "suggestionLabel": "Suggestion — not measured",
+    "suggestionBody": "Spreads {{n}} lines evenly over the recording. Your text is not changed.",
+    "accept": "Accept",
+    "discard": "Discard",
+    "asrNote": "Speech recognition for Amharic and Ge’ez singing is an uncertain research capability. ZEMA does not run it, and would only ever offer rough timestamps — never replace your text.",
+    "reviewTitle": "Review history",
+    "reviewStatus": {
+      "unreviewed": "Not reviewed",
+      "in-review": "In review",
+      "reviewed": "Reviewed"
+    },
+    "reviewNote": "Marking as reviewed records who confirmed the text against its source. Any later edit returns it to “not reviewed”.",
+    "markReviewed": "Mark as reviewed",
+    "reviewedByLearner": "confirmed by the learner",
+    "history": "Edit history",
+    "actions": {
+      "import": "Imported",
+      "create": "Created",
+      "edit-text": "Text edited",
+      "retime": "Timing changed",
+      "translate": "Translation changed",
+      "review": "Reviewed",
+      "asr-suggestion-applied": "Suggested timings accepted"
+    }
+  },
+  "instructor": {
+    "intro": "See the practice reports and recordings learners chose to share with you, add timestamped comments and assign lessons. You only ever see what a learner shared, and only while they keep sharing.",
+    "needAccount": "Sign in to use the instructor workspace",
+    "needAccountBody": "The instructor workspace needs an account. Create or sign in to one first.",
+    "notInstructor": "This account is not an instructor",
+    "notInstructorBody": "An administrator grants the instructor role. Ask them to enable it for your account.",
+    "codeTitle": "Your share code",
+    "codeNote": "Give this code to a learner. They enter it to choose what to share with you.",
+    "copy": "Copy code",
+    "inbox": "Shared with you",
+    "inboxNote": "Only items learners chose to share, until they stop sharing.",
+    "aLearner": "A learner",
+    "targets": {
+      "practice_session": "practice report",
+      "library_item": "recording"
+    },
+    "open": "Open",
+    "noShares": "Nothing has been shared with you yet.",
+    "assignTitle": "Assign a lesson",
+    "assignNote": "You can assign lessons to learners who have shared something with you.",
+    "assigned": "Lesson assigned.",
+    "assignForbidden": "You can only assign to learners who currently share something with you.",
+    "assignFailed": "The lesson could not be assigned.",
+    "learner": "Learner",
+    "chooseLearner": "Choose a learner",
+    "lesson": "Lesson",
+    "noteLabel": "Note",
+    "due": "Due date",
+    "assign": "Assign",
+    "assignStatus": {
+      "assigned": "Assigned",
+      "done": "Done",
+      "dismissed": "Dismissed"
+    },
+    "shareGone": "This share is no longer available. The learner may have stopped sharing.",
+    "shareTitle": "Shared item",
+    "shareNote": "Visible only while the learner keeps sharing it.",
+    "back": "Back to the workspace",
+    "report": "Practice report",
+    "score": "Score {{n}}",
+    "insufficient": "Not enough clear sound to score",
+    "recording": "Shared recording",
+    "noRecordingAudio": "This recording has no playable audio yet.",
+    "annotations": "Comments",
+    "you": "You",
+    "otherParty": "The other person",
+    "noAnnotations": "No comments yet.",
+    "comment": "Comment",
+    "atTime": "At time (seconds, optional)",
+    "addComment": "Add comment"
+  },
+  "feedback": {
+    "intro": "Lessons assigned by an instructor and what you have chosen to share. Sharing is private, specific and yours to stop at any time.",
+    "needAccount": "Sign in to use feedback",
+    "needAccountBody": "Sharing with an instructor needs an account.",
+    "assigned": "Assigned lessons",
+    "assignedNote": "Assignments never block your other practice.",
+    "markDone": "Mark done",
+    "dismiss": "Dismiss",
+    "noAssignments": "No lessons assigned.",
+    "shared": "What you shared",
+    "sharedNote": "Stop sharing at any time and the instructor loses access straight away.",
+    "sharedWith": "Your {{what}} · {{name}}",
+    "status": {
+      "active": "Shared",
+      "revoked": "Stopped"
+    },
+    "noShares": "You have not shared anything. Use “Share with an instructor” on a recording."
+  },
+  "content": {
+    "intro": "Create and review lessons, patterns, tunings and lyrics. Nothing is published because it was uploaded or analysed: every item passes technical, content and rights review first.",
+    "noRole": "You do not have a content role",
+    "noRoleBody": "Instructors, content editors, reviewers and administrators can use this workspace. Ask an administrator for access.",
+    "needAccount": "Sign in to use the content workspace",
+    "needAccountBody": "The content workspace needs an account.",
+    "created": "Draft created.",
+    "failed": "That did not work. Check the details and your permissions.",
+    "items": "Content items",
+    "state": "State",
+    "mineOnly": "Only mine",
+    "empty": "No items match.",
+    "selectTitle": "Select an item",
+    "selectBody": "Choose an item to see its versions, reviews and the actions available to you.",
+    "states": {
+      "draft": "Draft",
+      "processing": "Processing",
+      "needs-technical-review": "Needs technical review",
+      "needs-content-review": "Needs content review",
+      "approved": "Approved",
+      "published": "Published",
+      "archived": "Archived",
+      "rejected": "Rejected"
+    },
+    "create": "New content",
+    "createNote": "Everything starts as a private draft. Imported or authored traditional material is unverified until reviewers approve it.",
+    "kind": "Type",
+    "kinds": {
+      "rhythm-pattern": "Rhythm pattern",
+      "tuning-profile": "Tuning profile",
+      "lyrics": "Lyrics",
+      "lesson-package": "Lesson package",
+      "course": "Course",
+      "exercise": "Exercise",
+      "mezmur": "Mezmur",
+      "demonstration": "Demonstration media"
+    },
+    "slug": "Identifier (letters, digits, hyphens)",
+    "titleEn": "Title (English)",
+    "titleAm": "Title (Amharic)",
+    "body": "Content (JSON)",
+    "bodyHelp": "Patterns, tunings, lyrics and packages are checked with the same validators the app uses. Audio is attached through the import pipeline, not pasted here.",
+    "rights": "Source and rights",
+    "holder": "Rights holder",
+    "license": "Licence",
+    "statement": "Rights statement",
+    "evidence": "Evidence of permission (where it is kept)",
+    "hasAudio": "Includes audio (requires an audio-quality review)",
+    "createDraft": "Create draft",
+    "badJson": "The content is not valid JSON.",
+    "publishedVersion": "published v{{v}}",
+    "neverAuto": "Publication is always a separate, deliberate step by a content editor.",
+    "actions": "Actions available to you",
+    "note": "Note",
+    "publishAt": "Publish at (optional)",
+    "noActions": "No actions are available to you in this state.",
+    "moveTo": {
+      "draft": "Return to draft",
+      "processing": "Mark as processing",
+      "needs-technical-review": "Submit for technical review",
+      "needs-content-review": "Pass to content review",
+      "approved": "Approve",
+      "published": "Publish",
+      "archived": "Archive",
+      "rejected": "Reject"
+    },
+    "addReview": "Add a review",
+    "reviewType": "Review",
+    "reviewTypes": {
+      "technical": "Technical",
+      "content": "Cultural and content accuracy",
+      "rights": "Source rights",
+      "audio-quality": "Audio quality"
+    },
+    "decision": "Decision",
+    "decisions": {
+      "approve": "Approve",
+      "request-changes": "Request changes",
+      "reject": "Reject"
+    },
+    "submitReview": "Record review",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "editNewVersion": "Edit as a new version",
+    "saveVersion": "Save new version",
+    "versions": "Versions",
+    "roles": "Roles",
+    "rolesNote": "Administrators grant or remove roles. Every change is audited.",
+    "rolesNow": "Roles now: {{roles}}",
+    "userId": "User id",
+    "role": "Role",
+    "roleNames": {
+      "instructor": "Instructor",
+      "content-editor": "Content editor",
+      "reviewer": "Reviewer",
+      "admin": "Administrator"
+    },
+    "action": "Action",
+    "grant": "Grant",
+    "revoke": "Revoke",
+    "apply": "Apply"
+  },
+  "ai": {
+    "intro": "ZEMA never needs AI. Measured pitch, rhythm and tuning always come from signal processing. If you like, an AI helper can put already-measured findings into friendlier words.",
+    "modeTitle": "AI helper",
+    "modes": {
+      "off": "Off (default)",
+      "local": "A model on this computer",
+      "server": "An online provider (OpenAI-compatible)"
+    },
+    "modeNotes": {
+      "off": "Everything works with fixed, explainable rules.",
+      "local": "Your browser talks to a model running on your own machine, such as Ollama. No key is needed and nothing leaves your computer.",
+      "server": "Requests go through ZEMA’s server to a provider you choose. Your key is encrypted on the server and never sent to this browser."
+    },
+    "worksWithout": "If the helper is off or unavailable, every lesson, practice and coaching feature keeps working.",
+    "localTitle": "Local model setup",
+    "localNote": "Works with servers that follow the OpenAI chat format. Your browser must be allowed to reach it (CORS).",
+    "serverTitle": "Online provider setup",
+    "serverNote": "Only providers reachable on the public internet over https are allowed. Private and local addresses are refused by the server.",
+    "endpoint": "Endpoint address",
+    "discover": "Find available models",
+    "model": "Model",
+    "chooseModel": "Choose a model",
+    "typeModel": "Type a model name",
+    "test": "Test the connection",
+    "save": "Save",
+    "remove": "Remove this provider",
+    "apiKey": "API key",
+    "keyStored": "A key is stored (…{{hint}}). Leave blank to keep it.",
+    "keyNote": "Write-only. The key is encrypted on the server and cannot be read back.",
+    "found": "{{n}} models found.",
+    "noneFound": "The provider did not list any models. You can type a model name.",
+    "testOk": "The connection works.",
+    "testOkMs": "The connection works ({{ms}} ms).",
+    "saved": "Saved.",
+    "removed": "Provider removed.",
+    "failed": "That did not work. Check the address, key and network.",
+    "endpointErrors": {
+      "invalid-url": "That is not a valid address.",
+      "scheme": "Use an http or https address.",
+      "credentials": "Do not put a user name or password in the address.",
+      "private-host": "Private and local addresses are not allowed here.",
+      "insecure-public": "Online providers must use https.",
+      "fragment-or-query": "Remove everything after the path (no ? or #)."
+    },
+    "consentTitle": "What may be shared",
+    "consentNote": "Nothing is sent to any provider unless you agree.",
+    "consent": {
+      "findings": "Share measured findings",
+      "findingsNote": "Numbers such as “started 40 cents low in 3 of 5 attempts”, never your recordings."
+    },
+    "neverSent": "Never sent: your recordings, lyrics, titles, device names, or anything that identifies you. The helper only receives anonymous measured findings, and its reply is shown as plain text, labelled as AI-generated."
+  },
+  "account": {
+    "extrasTitle": "Roles, sharing and your data",
+    "roles": "Roles",
+    "learnerRole": "Learner",
+    "shareCode": "Your share code",
+    "shareCodeNote": "Instructors give this code to learners so a learner can choose what to share. Learners do not need it.",
+    "export": "Export my data",
+    "exportNote": "A JSON file with your profile, lessons progress, lyrics, collections and practice results. Audio is downloaded from each recording.",
+    "exportFailed": "The export could not be created. Check your connection."
+  },
+  "pwa": {
+    "offlineBanner": "You are offline. Lessons, practice, your history and your tunings keep working on this device. Importing recordings, shared items, instructor features, the online library and AI need a connection.",
+    "pending": "{{n}} practice results are saved here and will be sent when you are back online.",
+    "updateReady": "A new version of ZEMA is ready.",
+    "updateNow": "Update now",
+    "foreignTitle": "This device holds data from a different account",
+    "foreignBody": "Syncing is paused so that data from another account is never mixed with yours. Remove it from this device to continue, or sign out.",
+    "foreignRemove": "Remove it and continue",
+    "foreignSignOut": "Sign out",
+    "title": "Offline use and storage",
+    "intro": "ZEMA can run without a connection once its files are saved on this device. Your recordings and account data are never stored in the app cache.",
+    "status": {
+      "ready": "The app can start offline.",
+      "notReady": "The app is not saved for offline use yet.",
+      "unsupported": "Offline use is not available in this browser or build."
+    },
+    "install": "Install ZEMA on this device",
+    "installed": "Running as an installed app.",
+    "usage": "Storage used: {{used}} of about {{quota}}.",
+    "usageUnknown": "This browser does not report storage use.",
+    "cacheEntries": "{{n}} app files saved for offline use.",
+    "clearCache": "Delete saved app files",
+    "cacheCleared": "Saved app files deleted.",
+    "needsNetwork": "Needs a connection",
+    "needsNetworkList": "Importing and analysing recordings · shared items and instructor feedback · the online library of approved content · AI helper · signing in.",
+    "worksOffline": "Works offline",
+    "worksOfflineList": "All original technique exercises for every academy · the virtual instruments · microphone practice · tuning · the practice plan · your progress · lyrics you have already saved.",
+    "localData": "Data on this device",
+    "localSummary": "{{attempts}} practice attempts · {{lyrics}} lyrics documents · {{patterns}} drafted patterns · {{profiles}} tuning profiles · {{samples}} imported sounds.",
+    "syncStatus": {
+      "idle": "Not signed in: your data stays on this device.",
+      "syncing": "Syncing…",
+      "synced": "In step with your account.",
+      "offline": "Offline: changes are kept here and will sync later.",
+      "error": "Sync could not finish. It will retry."
+    },
+    "syncNow": "Sync now",
+    "deleteAll": "Delete all data on this device",
+    "deleteConfirm": "Delete all practice history, drafts, tunings, calibrations and imported sounds from this device? Your account data on the server is not affected. This cannot be undone.",
+    "deleted": "Data on this device deleted."
+  }
+}

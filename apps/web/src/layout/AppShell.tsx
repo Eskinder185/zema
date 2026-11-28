@@ -7,17 +7,19 @@ import { MotifBand, ZemaMark, cn } from '@zema/ui';
 import { MOBILE_TABS } from '../app/routes';
 import { ApiStatusPill, LanguageToggle, ThemeToggle } from './Controls';
 import { NavItems } from './NavItems';
+import { StatusBanners } from './StatusBanners';
 
 function Brand() {
   const { t } = useTranslation();
   return (
-    <Link to="/" className="flex items-center gap-3 rounded-lg" aria-label={`${t('app.name')} — ${t('nav.home')}`}>
+    <Link to="/" className="flex items-center gap-3 rounded-lg">
       <ZemaMark />
       <span className="leading-tight">
         <span className="block font-display text-lg font-semibold tracking-wide">ZEMA</span>
         <span className="block font-ethiopic text-xs text-muted" lang="am">
           ዜማ
         </span>
+      <span className="sr-only">{` — ${t('nav.home')}`}</span>
       </span>
     </Link>
   );
@@ -153,6 +155,7 @@ export function AppShell() {
             <ThemeToggle />
           </div>
         </div>
+        <StatusBanners />
         <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 px-4 pt-6 pb-28 outline-none sm:px-6 lg:px-10 lg:pb-14">
           <div className="mx-auto w-full max-w-6xl">
             <Outlet />

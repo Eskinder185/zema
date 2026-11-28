@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   NO_CONSENT, PACKAGE_SCHEMA, activeLineIndex, applySuggestions, buildExplainPrompt, buildSearchIndex, coachForKey, editDistance, editLineText, exportLessonPackage, filterAiPlan, foldTransliteration,
-  groupSections, isPrivateHost, markReviewed, newLyrics, normalizeForSearch, parseLessonPackage, parseLrc, parseModelList, parseSrt, parseVtt, resolveRepeats, sanitizeModelOutput,
+  groupSections, insertLine, isPrivateHost, removeLine, setSection, markReviewed, newLyrics, normalizeForSearch, parseLessonPackage, parseLrc, parseModelList, parseSrt, parseVtt, resolveRepeats, sanitizeModelOutput,
   sanitizeText, search, setLineTime, setTranslation, shiftTimestamps, suggestEvenAlignment, toLrc, toSrt, toVtt, validateAiEndpoint, validateLyrics, withEnds,
 } from '../src/index';
 import type { AttemptRecord } from '../src/index';
@@ -116,6 +116,21 @@ describe('lyrics', () => {
     expect(applied.lines.map((l) => l.start)).toEqual([0, 10, 20]);
     expect(applied.lines.map((l) => l.text)).toEqual(d.lines.map((l) => l.text));
     expect(applied.review.history.at(-1)!.action).toBe('asr-suggestion-applied');
+  });
+});
+
+describe('line operations', () => {
+  it('adds, removes and re-sections lines with history and without dangling repeats', () => {
+    let d = newLyrics('d', 'am', ['ሀ', 'ለ'], 'u');
+    d = insertLine(d, 0, 'ሐ', 'u');
+    expect(d.lines.map((l) => l.text)).toEqual(['ሀ', 'ሐ', 'ለ']);
+    expect(new Set(d.lines.map((l) => l.id)).size).toBe(3);
+    d = setSection(d, 'l3', { kind: 'chorus', repeatOf: 'l1' }, 'u');
+    d = removeLine(d, 'l1', 'u');
+    expect(d.lines.find((l) => l.id === 'l3')!.section!.repeatOf).toBeUndefined();
+    expect(d.review.history.at(-1)).toMatchObject({ note: 'line removed', before: 'ሀ' });
+    expect(validateLyrics(d)).toEqual([]);
+    expect(() => insertLine(d, 0, 'a‮b', 'u')).toThrow();
   });
 });
 

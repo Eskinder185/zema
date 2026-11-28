@@ -10,6 +10,9 @@ const isCI = !!process.env.CI;
 /** Dedicated port so a different app on 5173 is never mistaken for ZEMA. */
 const WEB_PORT = process.env.ZEMA_E2E_WEB_PORT ?? '5273';
 const WEB_URL = `http://localhost:${WEB_PORT}`;
+/** Production build served by `vite preview` for the PWA / service-worker tests (the worker is not registered in dev). */
+const PREVIEW_PORT = process.env.ZEMA_E2E_PREVIEW_PORT ?? '4273';
+const PREVIEW_URL = `http://localhost:${PREVIEW_PORT}`;
 const fakeMedia = [
   '--use-fake-ui-for-media-stream',
   '--use-fake-device-for-media-stream',
@@ -46,6 +49,12 @@ export default defineConfig({
       url: 'http://127.0.0.1:8000/api/health',
       reuseExistingServer: !isCI,
       timeout: 120_000,
+    },
+    {
+      command: `pnpm --filter @zema/web build && pnpm --filter @zema/web exec vite preview --port ${PREVIEW_PORT} --strictPort`,
+      url: PREVIEW_URL,
+      reuseExistingServer: !isCI,
+      timeout: 300_000,
     },
     {
       command: 'pnpm --filter @zema/web dev',

@@ -4,6 +4,7 @@ import type { PracticeSessionCreate } from '@zema/contracts';
 import { useProfile } from '../../app/store';
 import type { LocalAttempt } from '../../app/store';
 import { api } from '../../lib/api';
+import { enqueueSession } from '../sync/outbox';
 
 export interface SaveAttemptInput {
   key: string;
@@ -18,6 +19,8 @@ export interface SaveAttemptInput {
 export async function saveAttempt({ key, score, session }: SaveAttemptInput) {
   const profile = useProfile.getState();
   const createdAt = new Date().toISOString();
+  const started = Date.parse(session.started_at);
+  const ended = Date.parse(session.ended_at ?? '');
   const attempt: LocalAttempt = {
     key,
     configHash: score?.configHash ?? 'unscored',
@@ -25,13 +28,18 @@ export async function saveAttempt({ key, score, session }: SaveAttemptInput) {
     status: score?.status ?? 'insufficient-evidence',
     createdAt,
     findingKinds: score?.findings.map((f) => f.kind) ?? [],
+    academy: 'mezmur',
+    // Recorded only when both timestamps exist; durations are never estimated.
+    ...(Number.isFinite(started) && Number.isFinite(ended) && ended >= started ? { durationSec: Math.round((ended - started) / 1000) } : {}),
+    ...(score ? { dimensions: score.dimensions, scoreVersion: `${score.algorithm.id}@${score.algorithm.version}` } : {}),
+    ...(score ? { findings: score.findings.map((f) => ({ kind: f.kind, phraseIndex: f.phraseIndex, magnitude: f.magnitude })) } : {}),
+    ...(session.melody_version_id ? { referenceVersion: String(session.melody_version_id) } : {}),
   };
   const history = profile.attempts.filter((a) => a.key === key);
   const comparison = score ? compareCompatible({ configHash: attempt.configHash, overall: attempt.overall, createdAt }, history) : null;
   profile.set({ attempts: [attempt, ...profile.attempts].slice(0, 300) });
   if (profile.devIdentity) {
-    try {
-      await api.createPracticeSession({
+    const body: PracticeSessionCreate = {
         ...session,
         config_hash: score?.configHash ?? null,
         score: score
@@ -46,9 +54,12 @@ export async function saveAttempt({ key, score, session }: SaveAttemptInput) {
               findings: score.findings.map((f) => ({ ...f, evidence: undefined, ...f.evidence })),
             }
           : null,
-      });
+    };
+    try {
+      await api.createPracticeSession(body);
     } catch {
-      /* offline or API unavailable: the local copy remains */
+      /* offline or API unavailable: the local copy remains and the result waits in the outbox */
+      enqueueSession(body);
     }
   }
   return comparison;

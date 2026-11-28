@@ -7,11 +7,11 @@ so a direct SQL write cannot skip a review. Nothing is ever published because a 
 import re
 import uuid
 from datetime import UTC, datetime
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, cast
 
 from fastapi import APIRouter, HTTPException, Query, status
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select, update
+from sqlalchemy import CursorResult, select, update
 from sqlalchemy.exc import DBAPIError
 
 from zema_api.audit import record_audit
@@ -431,7 +431,14 @@ def transition(
             )
             if clone_from is not None:
                 values["current_version"] = item.current_version + 1
-        db.execute(update(ContentItem).where(ContentItem.id == item.id).values(**values))
+        result = cast(
+            CursorResult[Any],
+            db.execute(update(ContentItem).where(ContentItem.id == item.id).values(**values)),
+        )
+        if result.rowcount != 1:
+            # Row-level security filtered the update: this account may see the item but may not change it.
+            db.rollback()
+            raise HTTPException(status.HTTP_403_FORBIDDEN, detail="You are not allowed to change this item")
         if clone_from is not None:
             db.add(
                 ContentVersion(

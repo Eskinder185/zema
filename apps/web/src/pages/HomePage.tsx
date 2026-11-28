@@ -2,9 +2,12 @@ import { ArrowRight, Mic } from 'lucide-react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { academies, getAcademy } from '@zema/content';
+import { coachOverview, consistency, dueReviews } from '@zema/music-engine';
 import { Card, CardHeader, MotifBand, StatusBadge, buttonClasses } from '@zema/ui';
 import { routeById } from '../app/routes';
 import { useProfile, usePreferences } from '../app/store';
+import { adviceRoute, keyLabel } from '../features/learning/labels';
+import { useLearning } from '../features/learning/useLearning';
 
 export default function HomePage() {
   const { t } = useTranslation();
@@ -12,6 +15,10 @@ export default function HomePage() {
   const profile = useProfile();
   const preferred = profile.preferredAcademy ? getAcademy(profile.preferredAcademy) : undefined;
   const started = profile.onboardingStep > 0;
+  const { attempts } = useLearning();
+  const due = dueReviews(attempts);
+  const tip = coachOverview(attempts, 1)[0];
+  const cons = consistency(attempts);
 
   return (
     <div className="space-y-8">
@@ -99,7 +106,26 @@ export default function HomePage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card aria-labelledby="practice-title">
           <CardHeader id="practice-title" title={t('home.practiceTitle')} />
-          <p className="text-sm text-muted">{t('home.noSessions')}</p>
+          <p className="text-sm">
+            <Link to="/practice-plan" className="font-medium text-accent-strong underline underline-offset-4">
+              {t('home.todayPlan')}
+            </Link>
+          </p>
+          {attempts.length ? (
+            <ul className="mt-3 space-y-2 text-sm text-muted" data-testid="home-practice">
+              <li>{t('home.daysPracticed', { n: cons.daysPracticed, days: cons.windowDays })}</li>
+              <li>{due.length ? t('home.reviewsDue', { n: due.length, first: keyLabel(t, due[0]!.key) }) : t('home.noReviewsDue')}</li>
+              {tip ? (
+                <li>
+                  <Link to={adviceRoute(tip)} className="underline underline-offset-4">
+                    {t(tip.what, tip.params)}
+                  </Link>
+                </li>
+              ) : null}
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-muted">{t('home.noSessions')}</p>
+          )}
         </Card>
         <Card aria-labelledby="next-title">
           <CardHeader id="next-title" title={t('home.nextStepsTitle')} />

@@ -40,3 +40,21 @@ FK restrictions, and the job lifecycle through the worker with real pYIN.
 - Do not mock the thing under test; mock only external boundaries.
 - E2E tests fail on any browser console error (`tests/e2e/fixtures.ts`).
 - Record actual results (counts, durations, failures) in `CHECKPOINT.md`.
+
+## Phase 4 test notes
+
+* **End-to-end ports:** the dev build is served on `ZEMA_E2E_WEB_PORT` (default 5273; `global-setup` refuses to run if
+  the page there is not ZEMA). The PWA tests use a **production build** served by `vite preview` on
+  `ZEMA_E2E_PREVIEW_PORT` (default 4273) — the Playwright `webServer` builds it first. The service worker is not registered
+  in development.
+* **Roles:** specs create separate browser sessions with their own identities and grant roles through the real
+  `python -m zema_api.cli grant-role` command (see `signedInContext` in `tests/e2e/helpers.ts`).
+* **Accessibility:** `tests/e2e/phase4.spec.ts` runs axe (WCAG 2.0/2.1 A and AA) on thirteen pages at desktop and phone
+  width and fails on serious/critical violations or horizontal overflow. This does **not** replace a manual keyboard and
+  screen-reader audit.
+* **AI:** the browser-side local-model flow is tested with route-mocked responses; the server-side proxy is tested
+  against a local fake OpenAI-compatible server (`services/api/tests/test_phase4_integration.py`). No real AI provider is
+  contacted by any test.
+* **Seeded fixtures:** two specs seed a fixed attempt record into local storage to give the screen under test something to
+  explain; the guest journey asserts that without such a record nothing is shown.
+* **Database permission tests** run as the non-superuser application role and also attempt direct SQL bypasses.

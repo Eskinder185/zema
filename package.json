@@ -37,6 +37,7 @@
     "bench:audio": "vitest run --config packages/audio-engine/vitest.bench.config.ts && uv run python -m zema_audio.benchmark"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "9.39.5",
     "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.7",
