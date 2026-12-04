@@ -80,7 +80,7 @@ and no dependence on an external service, hardware or human review.
 | ARC-001 | Shared audio architecture interfaces (analysers, scorers, sync, jobs) | 1 | Fully implemented and verified | 2 files | 1 | See limitations | Eligible with documented limitations |
 | AUD-TB-001 | Documented audio timebase (sample clock authoritative) | 1 | Fully implemented and verified | 2 files | 1 |  | Eligible |
 | AUD-CAP-001 | Capability detection (secure context, worklet, recorder, permissions, iOS/mobile) | 1 | Fully implemented and verified | 2 files | 1 |  | Eligible |
-| AUD-MIC-001 | Microphone acquisition, lifecycle and automatic release | 1 | Implemented but insufficiently verified | 2 files | 2 | Chrome fake capture device only; no physical microphones, Bluetooth or phones | Eligible as software; accuracy claims withheld |
+| AUD-MIC-001 | Microphone acquisition, lifecycle and automatic release | 1 | Implemented but insufficiently verified | 2 files | 3 | Chrome fake capture device only; no physical microphones, Bluetooth or phones | Eligible as software; accuracy claims withheld |
 | AUD-DEV-001 | Device enumeration, selection, hot-plug, Bluetooth heuristics | 1 | Fully implemented and verified | 2 files | 1 | See limitations | Eligible with documented limitations |
 | AUD-LVL-001 | Level metering, waveform and spectrum canvas visualisations | 1 | Fully implemented and verified | 3 files | 3 |  | Eligible |
 | AUD-QC-001 | Two-phase microphone quality check | 1 | Fully implemented and verified | 2 files | 2 | See limitations | Eligible with documented limitations |
@@ -134,7 +134,7 @@ and no dependence on an external service, hardware or human review.
 | CMS-001 | Content workflow with eight states, versions, reviews, scheduling, archive and audit | 4 | Fully implemented and verified | 2 files | 5 | See limitations | Eligible with documented limitations |
 | RT-001 | Off-main-thread real-time pitch tracking (worklet ring buffer → MessageChannel → Web Worker) | 2 | Implemented but insufficiently verified | 3 files | 2 | Synthetic signals and analytic latency bound; no loopback measurement | Eligible as software; accuracy claims withheld |
 | AUD-MPM-001 | McLeod pitch method + benchmark vs YIN (MPM default) | 2 | Fully implemented and verified | 2 files | 1 |  | Eligible |
-| AUD-PITCH-002 | Tracker: decimation, hysteresis voicing, adaptive noise gate, octave mitigation, median smoothing | 2 | Implemented but insufficiently verified | 3 files | 1 | Synthetic tones, vibrato and noise; no recorded voices | Eligible as software; accuracy claims withheld |
+| AUD-PITCH-002 | Tracker: decimation, hysteresis voicing, adaptive noise gate, octave mitigation, median smoothing | 2 | Implemented but insufficiently verified | 3 files | 2 | Synthetic tones, vibrato and noise; no recorded voices | Eligible as software; accuracy claims withheld |
 | AUD-ONSET-001 | Spectral-flux + energy onset detection | 2 | Implemented but insufficiently verified | 1 files | 1 | Synthetic percussion; no physical instruments | Eligible as software; accuracy claims withheld |
 | EX-001 | Exercise engine: 20 original technique exercises, learn/listen/imitate/assess modes, personalised tonic | 2 | Fully implemented and verified | 2 files | 2 |  | Eligible |
 | SCORE-001 | Confidence-aware vocal scoring (DTW pitch, separate timing, tolerance profiles, insufficient evidence) | 2 | Fully implemented and verified | 2 files | 4 | See limitations | Eligible with documented limitations |
