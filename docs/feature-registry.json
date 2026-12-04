@@ -115,6 +115,7 @@
       ],
       "tests": [
         "packages/audio-engine/test/platform.test.ts",
+        "packages/audio-engine/test/resume.test.ts",
         "tests/e2e/microphone.spec.ts"
       ],
       "knownLimitations": [
@@ -1043,9 +1044,11 @@
         "packages/audio-engine/src/dsp/noise-floor.ts"
       ],
       "tests": [
-        "packages/audio-engine/test/engine.test.ts"
+        "packages/audio-engine/test/engine.test.ts",
+        "packages/audio-engine/test/tracker-lockout.test.ts"
       ],
       "knownLimitations": [
+        "The learned noise floor is capped at -45 dBFS (1.1.0), so very loud steady noise is rejected by confidence rather than by level.",
         "Smoothing adds ~12–20 cents median lag error on fast vibrato/sweeps (synthetic benchmark).",
         "At 0 dB SNR the tracker refuses to voice (by design: no fabricated pitch)."
       ],

@@ -1,6 +1,6 @@
 # Audio benchmark report
 
-Date: 2026-11-28. Software: `zema.pitch-tracker@1.0.0` (YIN, MPM), `zema.pyin@1.0.0` via `zema.reference-pipeline@1.0.0`,
+Date: 2026-11-28. Software: `zema.pitch-tracker@1.1.0` (YIN, MPM; accuracy rows identical to 1.0.0, re-run 2026-12-03), `zema.pyin@1.0.0` via `zema.reference-pipeline@1.0.0`,
 `zema.percussion-onset@1.0.0`, `zema.string-pitch@1.0.0`.
 
 ## Read this first: three kinds of evidence, never blended

@@ -65,6 +65,22 @@ interface BlockMessage {
  * Lifecycle: idle → requesting → running ⇄ suspended/interrupted → ended | released | error.
  * `release()` is idempotent and frees tracks, nodes and the AudioContext.
  */
+/**
+ * `AudioContext.resume()` can stay pending indefinitely (no output device, autoplay policy). Wait only briefly: the
+ * session then reports `suspended`, which the UI offers to resume, instead of looking hung.
+ */
+export async function resumeWithin(ctx: Pick<AudioContext, 'resume'>, timeoutMs = 3000): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<void>((done) => {
+    timer = setTimeout(done, timeoutMs);
+  });
+  try {
+    await Promise.race([ctx.resume(), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export class MicrophoneSession {
   private readonly options: MicrophoneSessionOptions;
   private listeners: { [K in keyof Events]: Set<Listener<K>> } = {
@@ -173,7 +189,7 @@ export class MicrophoneSession {
       }
       this.ctx = this.options.context ?? this.options.createAudioContext?.() ?? new AudioContext({ latencyHint: 'interactive' });
       await this.ctx.audioWorklet.addModule(this.options.workletUrl);
-      if (this.ctx.state === 'suspended') await this.ctx.resume();
+      if (this.ctx.state === 'suspended') await resumeWithin(this.ctx);
 
       this.source = this.ctx.createMediaStreamSource(this.stream);
       this.analyserNode = this.ctx.createAnalyser();

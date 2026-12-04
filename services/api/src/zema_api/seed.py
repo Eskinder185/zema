@@ -68,6 +68,20 @@ ALGORITHMS: list[dict[str, Any]] = [
         "description": "Real-time tracker: decimation, hysteresis voicing, octave mitigation, median smoothing.",
     },
     {
+        "key": "zema.pitch-tracker",
+        "version": "1.1.0",
+        "kind": "pitch",
+        "parameters": {
+            "estimator": "mpm",
+            "decimate_to_hz": 16000,
+            "voiced_on": 0.86,
+            "voiced_off": 0.72,
+            "smoothing": 3,
+            "max_noise_floor_dbfs": -45,
+        },
+        "description": "As 1.0.0, with a ceiling on the learned noise floor so a loud start cannot gate out a steady note.",
+    },
+    {
         "key": "zema.vocal-score",
         "version": "1.0.0",
         "kind": "scoring",

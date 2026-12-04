@@ -13,7 +13,7 @@ const base = {
     nativeName: 'ዜማ',
     tagline: 'Ethiopian Orthodox music education',
     skipToContent: 'Skip to main content',
-    phaseBanner: 'Phase 1 foundation build — some areas are still being built and are labelled as such.',
+    phaseBanner: 'Pre-release: audio scoring is not yet validated on real voices or instruments, and lessons await instructor review.',
   },
   nav: {
     primary: 'Primary navigation',
@@ -110,10 +110,10 @@ const base = {
     academiesTitle: 'Five academies',
     academiesIntro: 'Each academy works on its own. Start anywhere.',
     practiceTitle: 'Your practice',
-    noSessions: 'No practice sessions recorded yet. Scored practice arrives with the pitch engine in Phase 2.',
+    noSessions: 'No practice sessions recorded yet. Start any exercise and your results will appear here.',
     nextStepsTitle: 'Suggested next step',
     nextStepAudio: 'Run the microphone quality check so ZEMA can hear you clearly.',
-    nextStepVoice: 'Explore Voice Discovery to see how range testing will work.',
+    nextStepVoice: 'Use Voice Discovery to estimate your comfortable range.',
   },
   academy: {
     focusAreas: 'What you will learn',
@@ -121,8 +121,8 @@ const base = {
     curriculum: 'Curriculum',
     curriculumPending:
       'The curriculum outline exists, but lessons are not published until a qualified instructor reviews them.',
-    lessonsPhase: 'Lessons: Phase {{phase}}',
-    practicePhase: 'Interactive practice: Phase {{phase}}',
+    lessonsPending: 'Lessons: in review',
+    practiceAvailable: 'Interactive practice: available',
     instrument: 'Instrument',
     tuningProfiles: 'Tuning profiles',
     tuningApproximation: '12-TET approximation — real practice varies',
@@ -289,7 +289,7 @@ const base = {
     trackLabel: 'Active device',
     latency: 'Reported latency',
     latencyUnknown: 'Not reported by this browser',
-    latencyNote: 'Browser-reported values. Active calibration arrives in Phase 2.',
+    latencyNote: 'Browser-reported values. Audio setup has a click calibration for a measured value.',
     highLatency: 'High output latency detected — possibly Bluetooth.',
     quality: {
       title: 'Quality check',

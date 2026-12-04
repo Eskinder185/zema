@@ -24,6 +24,11 @@ export interface TrackerOptions {
   gateAboveNoiseDb?: number;
   /** Absolute minimum level for voicing (dBFS). */
   minLevelDbfs?: number;
+  /**
+   * Ceiling for the learned noise floor (dBFS). Without it, one loud unpitched block at start-up teaches the floor the
+   * level of the signal itself, and a steady note after it is gated out for as long as it lasts.
+   */
+  maxNoiseFloorDbfs?: number;
   smoothingFrames?: number;
   /** A jump of ~±1200 cents shorter than this many frames is folded back. */
   octaveConfirmFrames?: number;
@@ -48,7 +53,7 @@ export interface TrackedFrame {
   centroidRatio: number | null;
 }
 
-export const TRACKER_ALGORITHM = { id: 'zema.pitch-tracker', version: '1.0.0' } as const;
+export const TRACKER_ALGORITHM = { id: 'zema.pitch-tracker', version: '1.1.0' } as const;
 
 const cents = (a: number, b: number) => 1200 * Math.log2(a / b);
 
@@ -73,6 +78,7 @@ export class PitchTracker {
       voicedOff: 0.72,
       gateAboveNoiseDb: 10,
       minLevelDbfs: -62,
+      maxNoiseFloorDbfs: -45,
       smoothingFrames: 3,
       octaveConfirmFrames: 5,
       ...options,
@@ -118,7 +124,7 @@ export class PitchTracker {
       clipped: level.clippedSamples > 0,
       noiseFloorDbfs,
     };
-    const gate = Math.max(this.opts.minLevelDbfs, noiseFloorDbfs + this.opts.gateAboveNoiseDb);
+    const gate = Math.max(this.opts.minLevelDbfs, Math.min(noiseFloorDbfs, this.opts.maxNoiseFloorDbfs) + this.opts.gateAboveNoiseDb);
     this.pendingLevel = { db: level.rmsDbfs, time };
     if (level.rmsDbfs < gate) return this.unvoiced(base, null, 0);
 

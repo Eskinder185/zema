@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import frameProcessorUrl from '@zema/audio-engine/worklets/frame-processor?worker&url';
-import { MicrophoneSession, toAudioEngineError } from '@zema/audio-engine';
+import { MicrophoneSession, resumeWithin, toAudioEngineError } from '@zema/audio-engine';
 import type { AudioEngineError, AudioFrame, MicrophoneState, MicrophoneTrackInfo, PitchWorkerFrameMessage, TrackedFrame } from '@zema/audio-engine';
 import type { MeterSample } from '@zema/ui';
 import { acquireAudioContext, releaseAudioContext } from './sharedContext';
@@ -76,7 +76,7 @@ export function useLiveTracker(deviceId: string | null) {
       meter.current = { rmsDbfs: l.rmsDbfs, peakDbfs: l.peakDbfs, clipping: l.clippedSamples > 0, time: l.time };
     });
     try {
-      if (ctx.state === 'suspended') await ctx.resume();
+      if (ctx.state === 'suspended') await resumeWithin(ctx);
       await session.start();
       if (sessionRef.current !== session) return;
       const worker = new Worker(new URL('@zema/audio-engine/workers/pitch-worker', import.meta.url), { type: 'module' });

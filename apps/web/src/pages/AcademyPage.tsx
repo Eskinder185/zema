@@ -61,8 +61,8 @@ export default function AcademyPage() {
               ))}
             </ol>
             <div className="mt-4 flex flex-wrap gap-2">
-              <StatusBadge status="planned">{t('academy.lessonsPhase', { phase: academy.lessonsPlannedPhase })}</StatusBadge>
-              <StatusBadge status="planned">{t('academy.practicePhase', { phase: academy.practicePlannedPhase })}</StatusBadge>
+              <StatusBadge status="review">{t('academy.lessonsPending')}</StatusBadge>
+              <StatusBadge status="available">{t('academy.practiceAvailable')}</StatusBadge>
             </div>
           </Card>
         </div>

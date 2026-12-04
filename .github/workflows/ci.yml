@@ -165,6 +165,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate && pnpm db:seed
       - run: pnpm exec playwright install --with-deps firefox webkit
+      - name: Virtual audio output (runners have no sound card; real devices do)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ci
+          pactl set-default-sink ci
       - run: pnpm exec playwright test --project=firefox --project=webkit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()

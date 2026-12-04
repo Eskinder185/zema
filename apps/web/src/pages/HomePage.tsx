@@ -94,7 +94,7 @@ export default function HomePage() {
                   <span className="mt-4 font-display text-lg font-semibold">{a.name[lang]}</span>
                   <span className="mt-1 flex-1 text-sm text-muted">{a.tagline[lang]}</span>
                   <span className="mt-3">
-                    <StatusBadge status="planned">{t('academy.lessonsPhase', { phase: a.lessonsPlannedPhase })}</StatusBadge>
+                    <StatusBadge status="review">{t('academy.lessonsPending')}</StatusBadge>
                   </span>
                 </Link>
               </li>

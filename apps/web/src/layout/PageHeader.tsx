@@ -6,13 +6,7 @@ import type { RouteStatus } from '../app/routes';
 export function RouteStatusBadge({ status, phase }: { status: RouteStatus; phase?: number }) {
   const { t } = useTranslation();
   if (status === 'available') return <StatusBadge status="available">{t('common.availableNow')}</StatusBadge>;
-  if (status === 'partial')
-    return (
-      <StatusBadge status="partial">
-        {t('common.inProgress')}
-        {phase ? ` · ${t('common.plannedPhase', { phase })}` : ''}
-      </StatusBadge>
-    );
+  if (status === 'partial') return <StatusBadge status="partial">{t('common.inProgress')}</StatusBadge>;
   return <StatusBadge status="planned">{t('common.plannedPhase', { phase })}</StatusBadge>;
 }
 
